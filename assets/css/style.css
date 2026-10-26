@@ -4,6 +4,15 @@
    areia #E0DABA · pedra #807A6E · bronze #977E56 · cobre #B4763B
    ========================================================== */
 
+/* Fonte hospedada no próprio site (SIL OFL, ver assets/fonts/OFL-Jost.txt) */
+@font-face {
+  font-family: "Jost";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../fonts/jost-latin.woff2") format("woff2");
+}
+
 :root {
   --gutter: 24px;
 
