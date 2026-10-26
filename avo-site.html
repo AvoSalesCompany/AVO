@@ -406,6 +406,9 @@ p { margin: 0; }
 .custom p { color: var(--ink-soft); max-width: 640px; }
 .custom .btn { flex-shrink: 0; }
 
+.carrossel-dica { display: none; }
+.carrossel-dica svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
 /* Método */
 .method { position: relative; overflow: hidden; }
 .steps {
@@ -588,6 +591,9 @@ p { margin: 0; }
 .header--legal { background: rgba(245, 242, 230, .92); box-shadow: 0 1px 0 var(--line); }
 .legal { padding: calc(var(--header-h) + 56px) 0 96px; background: var(--cream); }
 .legal__inner { max-width: 760px; }
+.legal__voltar-topo { margin-bottom: 28px; }
+/* Tela de privacidade embutida no avo-site.html: ocupa o lugar do conteúdo principal */
+.ver-privacidade #conteudo { display: none; }
 .legal h1 { margin: 18px 0 12px; font-size: clamp(34px, 5vw, 52px); font-weight: 400; letter-spacing: -.02em; text-wrap: balance; }
 .legal__meta { color: var(--ink-soft); font-size: 15px; }
 .legal__resumo {
@@ -605,8 +611,8 @@ p { margin: 0; }
 .legal dt { font-weight: 600; color: var(--ink); }
 .legal dd { margin: 0; color: var(--ink-soft); min-width: 0; overflow-wrap: anywhere; }
 .legal__voltar { margin-top: 48px; }
-.legal + .footer { padding: 0 0 28px; }
-.legal + .footer .footer__bottom { margin-top: 0; }
+.footer--simples { padding: 0 0 28px; }
+.footer--simples .footer__bottom { margin-top: 0; }
 
 /* WhatsApp flutuante */
 .wa-float {
@@ -697,17 +703,48 @@ p { margin: 0; }
   .stats { padding: 44px 0; }
   .stats__grid { gap: 28px 18px; }
   .stat { padding-left: 14px; }
+  .stat strong { font-size: 30px; }
   .stat span { font-size: 14px; }
 
-  .problem__grid, .solutions__grid, .audience__grid, .why__list, .form__row { grid-template-columns: 1fr; }
-  .steps { grid-template-columns: 1fr; }
+  .problem__grid, .audience__grid, .why__list, .form__row { grid-template-columns: 1fr; }
+  .problem__grid { gap: 12px; }
+  .pain { display: grid; grid-template-columns: 36px 1fr; gap: 4px 14px; padding: 20px; }
+  .pain__x { grid-row: span 2; width: 36px; height: 36px; margin: 0; font-size: 20px; }
+  .pain h3 { font-size: 18px; margin: 6px 0 4px; }
   .card, .custom { padding: 28px 24px; }
-  .segment { padding: 28px 24px; }
+  .segment { padding: 24px 20px; }
 
-  .compare__head span, .compare__row p { padding-left: 20px; padding-right: 16px; }
-  .compare__head span { font-size: 11px; letter-spacing: .12em; }
-  .compare__row p { padding-top: 54px; font-size: 15px; }
-  .compare__row p::before { left: 20px; top: 20px; }
+  /* Soluções e método viram carrosséis de deslizar, com o próximo card aparecendo */
+  .solutions__grid, .steps {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 14px;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * max(var(--gutter), env(safe-area-inset-left, 0px)));
+    padding: 4px max(var(--gutter), env(safe-area-inset-left, 0px)) 16px;
+    scroll-padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px));
+    scrollbar-width: none;
+  }
+  .solutions__grid::-webkit-scrollbar, .steps::-webkit-scrollbar { display: none; }
+  .solutions__grid > *, .steps > * { scroll-snap-align: start; }
+  .solutions__grid > .reveal.is-pending, .steps > .reveal.is-pending { opacity: 1; transform: none; }
+  .carrossel-dica {
+    display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+    margin: -24px 0 14px; font-size: 13.5px; font-weight: 500; color: var(--ink-soft);
+  }
+  .dark .carrossel-dica { color: #BDB6A3; }
+  .card:hover, .step:hover { transform: none; }
+
+  /* Antes x depois: cada linha vira um par empilhado, com rótulo */
+  .compare__head { display: none; }
+  .compare__row { grid-template-columns: 1fr; }
+  .compare__row + .compare__row { border-top: 6px solid var(--sand); }
+  .compare__row p { padding: 44px 20px 18px; font-size: 15.5px; border-top: 0; }
+  .compare__row p::before { left: 20px; top: 15px; }
+  .compare__row p::after {
+    position: absolute; left: 52px; top: 17px;
+    font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  }
+  .compare__row .before::after { content: "Antes"; color: var(--ink-soft); }
+  .compare__row .after::after { content: "Depois da AVO"; color: var(--copper-glow); }
 
   .form { padding: 26px 20px; }
   .faq summary { padding: 18px 20px; font-size: 16.5px; }
@@ -919,7 +956,8 @@ p { margin: 0; }
           <p>Criamos cada solução sob medida, com a identidade da sua marca e um único objetivo: trazer mais clientes para você.</p>
         </header>
 
-        <div class="solutions__grid">
+        <p class="carrossel-dica" aria-hidden="true">Deslize para ver mais <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+        <div class="solutions__grid" data-carrossel="Soluções AVO">
           <article class="card reveal">
             <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg></span>
             <h3>Sites profissionais</h3>
@@ -1006,7 +1044,8 @@ p { margin: 0; }
           <p>Um processo claro, em linguagem simples, para você saber exatamente o que está acontecendo em cada etapa.</p>
         </header>
 
-        <ol class="steps">
+        <p class="carrossel-dica" aria-hidden="true">Deslize para ver as etapas <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+        <ol class="steps" data-carrossel="Etapas do método AVO">
           <li class="step reveal">
             <span class="step__num">01</span>
             <h3>Diagnóstico</h3>
@@ -1211,7 +1250,7 @@ p { margin: 0; }
             Quero falar com a AVO
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
-          <p class="form__note">Ao enviar, o WhatsApp abre com a sua mensagem pronta. Usamos esses dados só para responder ao seu contato. Veja a <a href="avo-privacidade.html">Política de privacidade</a>.</p>
+          <p class="form__note">Ao enviar, o WhatsApp abre com a sua mensagem pronta. Usamos esses dados só para responder ao seu contato. Veja a <a href="#privacidade">Política de privacidade</a>.</p>
 
           <div class="form__done" hidden>
             <p><strong>Sua mensagem está pronta.</strong> Se o WhatsApp não abriu sozinho, toque no botão abaixo para enviar.</p>
@@ -1273,6 +1312,72 @@ p { margin: 0; }
     </section>
   </main>
 
+<section class="legal" id="privacidade" data-tela-privacidade hidden aria-label="Privacidade e condições">
+    <div class="container legal__inner">
+      <a href="#topo" class="btn btn--ghost btn--sm legal__voltar-topo">← Voltar ao site</a>
+      <span class="eyebrow">Transparência</span>
+      <h1>Privacidade e condições</h1>
+      <p class="legal__meta">Atualizado em 26 de outubro de 2026.</p>
+
+      <div class="legal__resumo">
+        <strong>Em resumo</strong>
+        <ul>
+          <li>O site pede só o necessário para responder ao seu contato.</li>
+          <li>Nada do formulário fica gravado no site: a mensagem vai pelo WhatsApp, e só se você enviar.</li>
+          <li>Não usamos cookies, ferramentas de análise nem pixels de anúncio.</li>
+          <li>Você pode pedir a qualquer momento para ver, corrigir ou apagar seus dados.</li>
+        </ul>
+      </div>
+
+      <h2>Quem é responsável pelos seus dados</h2>
+      <p>A AVO cria sites, landing pages, cardápios digitais e sistemas de agendamento e cadastro. Ela é a controladora dos dados enviados por este site, nos termos da Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
+      <dl>
+        <dt>Empresa</dt><dd>AVO</dd>
+        <dt>Razão social</dt><dd data-campo="razaoSocial">a informar</dd>
+        <dt>CNPJ</dt><dd data-campo="cnpj">a informar</dd>
+        <dt>E-mail</dt><dd data-campo="email">a informar</dd>
+        <dt>WhatsApp</dt><dd><a href="#" data-whatsapp>Falar com a AVO</a></dd>
+      </dl>
+
+      <h2>Que dados o site pede e por quê</h2>
+      <p>O formulário de contato pede <strong>nome, WhatsApp, nome do negócio e segmento</strong>. Os campos de interesse e mensagem são opcionais. Não pedimos CPF, endereço, data de nascimento nem dados de pagamento.</p>
+      <p>Usamos essas informações só para responder ao seu contato, entender o que o seu negócio precisa e preparar uma proposta. A base legal é o atendimento a um pedido seu antes de um possível contrato (LGPD, art. 7º, V). Não enviamos propagandas sem a sua autorização.</p>
+
+      <h2>Como o envio funciona</h2>
+      <p>O site não grava o formulário em nenhum servidor. Ao tocar em "Quero falar com a AVO", o seu navegador abre o WhatsApp com a mensagem pronta, e você decide se envia. A partir daí, a conversa acontece no WhatsApp, um serviço da Meta com política de privacidade própria.</p>
+
+      <h2>Cookies e rastreadores</h2>
+      <p>Este site não usa cookies, ferramentas de análise, pixels de anúncio, mapas, vídeos nem fontes ou scripts de outras empresas. Por isso não exibe aviso de cookies. Como em qualquer site, a empresa de hospedagem pode registrar dados técnicos de acesso (como endereço IP, data e hora) por segurança.</p>
+
+      <h2>Com quem compartilhamos</h2>
+      <p>Não vendemos nem cedemos seus dados. Eles passam apenas pelos serviços necessários para a conversa acontecer, como o WhatsApp, e pela hospedagem do site.</p>
+
+      <h2>Por quanto tempo guardamos</h2>
+      <p>Guardamos as informações enquanto durar a conversa ou a prestação do serviço. Depois disso, mantemos só o que a lei obriga, como dados de contratos e notas fiscais. Você pode pedir a exclusão antes, quando não houver obrigação legal de guardar.</p>
+
+      <h2>Seus direitos</h2>
+      <p>Pela LGPD (art. 18), você pode pedir a qualquer momento:</p>
+      <ul>
+        <li>confirmação de que tratamos seus dados e acesso a eles;</li>
+        <li>correção de dados incompletos ou desatualizados;</li>
+        <li>exclusão dos dados ou revogação de uma autorização dada;</li>
+        <li>informação sobre com quem os dados foram compartilhados.</li>
+      </ul>
+      <p>Faça o pedido pelo WhatsApp ou pelo e-mail acima. Respondemos de forma completa em até 15 dias (LGPD, art. 19). Se não ficar satisfeito, você também pode procurar a Autoridade Nacional de Proteção de Dados (ANPD).</p>
+
+      <h2>Condições comerciais</h2>
+      <p>O que está incluído, os prazos, os valores e as condições de pagamento, cancelamento e reembolso de cada projeto são definidos por escrito na proposta, antes de começar, respeitando o Código de Defesa do Consumidor quando aplicável. Os exemplos e telas mostrados neste site são ilustrativos.</p>
+
+      <h2>Acessibilidade</h2>
+      <p>Este site foi feito para funcionar com teclado, leitores de tela e zoom, com contraste de cores conferido. Se encontrar alguma dificuldade para usar, fale com a gente pelo WhatsApp e corrigimos.</p>
+
+      <h2>Mudanças nesta página</h2>
+      <p>Podemos atualizar este texto quando o site ou a lei mudarem. A data no topo mostra a versão em vigor.</p>
+
+      <a href="#contato" class="btn btn--primary legal__voltar">Falar com a AVO</a>
+    </div>
+  </section>
+
   <!-- ========== RODAPÉ ========== -->
   <footer class="footer dark">
     <div class="container footer__grid">
@@ -1294,7 +1399,7 @@ p { margin: 0; }
         <a href="#para-quem">Para quem é</a>
         <a href="#resultados">Resultados</a>
         <a href="#faq">Dúvidas</a>
-        <a href="avo-privacidade.html">Privacidade e condições</a>
+        <a href="#privacidade">Privacidade e condições</a>
       </nav>
       <div class="footer__col">
         <h4>Contato</h4>
@@ -1389,6 +1494,68 @@ if (toggle && menu) {
   toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
   menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+}
+
+// Links internos (#secao) tratados no JS: funcionam também quando o site
+// abre dentro de uma prévia, e "Voltar ao topo" sobe mesmo com o header fixo.
+// No avo-site.html, a tela de privacidade vem embutida e abre pelo #privacidade.
+const telaPrivacidade = document.querySelector('[data-tela-privacidade]');
+const conteudo = document.getElementById('conteudo');
+const comportamento = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+
+function mostrarPrivacidade(ativa) {
+  if (!telaPrivacidade) return;
+  telaPrivacidade.hidden = !ativa;
+  document.body.classList.toggle('ver-privacidade', ativa);
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('a[href^="#"]');
+  if (!link) return;
+  const id = link.getAttribute('href').slice(1);
+
+  if (id === 'privacidade' && telaPrivacidade) {
+    e.preventDefault();
+    mostrarPrivacidade(true);
+    return;
+  }
+  if (telaPrivacidade && !telaPrivacidade.hidden) mostrarPrivacidade(false);
+
+  if (id === '' || id === 'topo') {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: comportamento });
+    return;
+  }
+  const alvo = document.getElementById(id);
+  if (!alvo) return;
+  e.preventDefault();
+  alvo.scrollIntoView({ behavior: comportamento });
+  if (alvo === conteudo) {
+    conteudo.setAttribute('tabindex', '-1');
+    conteudo.focus({ preventScroll: true });
+  }
+});
+
+if (location.hash === '#privacidade') mostrarPrivacidade(true);
+
+// Carrosséis do celular: focáveis pelo teclado só quando rolam de lado
+const carrosseis = document.querySelectorAll('[data-carrossel]');
+function ajustarCarrosseis() {
+  carrosseis.forEach((el) => {
+    const rola = el.scrollWidth > el.clientWidth + 1;
+    if (rola) {
+      el.setAttribute('tabindex', '0');
+      if (el.tagName !== 'OL') el.setAttribute('role', 'region'); // lista mantém a semântica de lista
+      el.setAttribute('aria-label', el.dataset.carrossel);
+    } else {
+      ['tabindex', 'role', 'aria-label'].forEach((a) => el.removeAttribute(a));
+    }
+  });
+}
+if (carrosseis.length) {
+  ajustarCarrosseis();
+  window.addEventListener('resize', ajustarCarrosseis);
 }
 
 // Animação de entrada: só anima o que ainda está abaixo da dobra,

@@ -72,6 +72,68 @@ if (toggle && menu) {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 }
 
+// Links internos (#secao) tratados no JS: funcionam também quando o site
+// abre dentro de uma prévia, e "Voltar ao topo" sobe mesmo com o header fixo.
+// No avo-site.html, a tela de privacidade vem embutida e abre pelo #privacidade.
+const telaPrivacidade = document.querySelector('[data-tela-privacidade]');
+const conteudo = document.getElementById('conteudo');
+const comportamento = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+
+function mostrarPrivacidade(ativa) {
+  if (!telaPrivacidade) return;
+  telaPrivacidade.hidden = !ativa;
+  document.body.classList.toggle('ver-privacidade', ativa);
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('a[href^="#"]');
+  if (!link) return;
+  const id = link.getAttribute('href').slice(1);
+
+  if (id === 'privacidade' && telaPrivacidade) {
+    e.preventDefault();
+    mostrarPrivacidade(true);
+    return;
+  }
+  if (telaPrivacidade && !telaPrivacidade.hidden) mostrarPrivacidade(false);
+
+  if (id === '' || id === 'topo') {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: comportamento });
+    return;
+  }
+  const alvo = document.getElementById(id);
+  if (!alvo) return;
+  e.preventDefault();
+  alvo.scrollIntoView({ behavior: comportamento });
+  if (alvo === conteudo) {
+    conteudo.setAttribute('tabindex', '-1');
+    conteudo.focus({ preventScroll: true });
+  }
+});
+
+if (location.hash === '#privacidade') mostrarPrivacidade(true);
+
+// Carrosséis do celular: focáveis pelo teclado só quando rolam de lado
+const carrosseis = document.querySelectorAll('[data-carrossel]');
+function ajustarCarrosseis() {
+  carrosseis.forEach((el) => {
+    const rola = el.scrollWidth > el.clientWidth + 1;
+    if (rola) {
+      el.setAttribute('tabindex', '0');
+      if (el.tagName !== 'OL') el.setAttribute('role', 'region'); // lista mantém a semântica de lista
+      el.setAttribute('aria-label', el.dataset.carrossel);
+    } else {
+      ['tabindex', 'role', 'aria-label'].forEach((a) => el.removeAttribute(a));
+    }
+  });
+}
+if (carrosseis.length) {
+  ajustarCarrosseis();
+  window.addEventListener('resize', ajustarCarrosseis);
+}
+
 // Animação de entrada: só anima o que ainda está abaixo da dobra,
 // então o primeiro quadro da página já aparece completo.
 const reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

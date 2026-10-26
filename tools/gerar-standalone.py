@@ -6,8 +6,11 @@
 
 CSS, JavaScript, fonte e favicon vão embutidos, então cada arquivo abre
 com duplo clique, funciona sem internet e pode ser enviado por WhatsApp,
-e-mail ou pendrive. Os links entre as páginas apontam para as versões
-geradas.
+e-mail ou pendrive.
+
+O avo-site.html também leva a privacidade como uma tela interna
+(#privacidade), para o link funcionar mesmo quando o arquivo abre sozinho,
+por exemplo numa prévia no celular.
 
 Uso (na raiz do projeto):
     python3 tools/gerar-standalone.py
@@ -33,6 +36,17 @@ def substituir(texto, antigo, novo):
     return texto.replace(antigo, novo)
 
 
+def tela_privacidade():
+    """O <main> da privacidade.html como uma seção oculta do avo-site.html."""
+    html = (RAIZ / "privacidade.html").read_text(encoding="utf-8")
+    miolo = re.search(r'<main id="conteudo" class="legal">(.*?)</main>', html, re.S)
+    if not miolo:
+        raise SystemExit("privacidade.html: <main> não encontrado")
+    miolo = miolo.group(1).replace('href="index.html#', 'href="#').replace('href="index.html"', 'href="#topo"')
+    return ('<section class="legal" id="privacidade" data-tela-privacidade hidden '
+            f'aria-label="Privacidade e condições">{miolo}</section>')
+
+
 css = (RAIZ / "assets/css/style.css").read_text(encoding="utf-8")
 css = substituir(css, 'url("../fonts/jost-latin.woff2")',
                  f'url("{data_uri("assets/fonts/jost-latin.woff2", "font/woff2")}")')
@@ -47,8 +61,11 @@ for origem, destino in PAGINAS.items():
                       f"<style>\n{css}</style>")
     html = substituir(html, '<script src="assets/js/main.js"></script>',
                       f"<script>\n{js}</script>")
-    for pagina, gerada in PAGINAS.items():
-        html = re.sub(rf'href="{re.escape(pagina)}(#[^"]*)?"', rf'href="{gerada}\1"', html)
+    if origem == "index.html":
+        html = substituir(html, "</main>", "</main>\n\n" + tela_privacidade())
+        html = html.replace('href="privacidade.html"', 'href="#privacidade"')
+    else:
+        html = re.sub(r'href="index\.html(#[^"]*)?"', r'href="avo-site.html\1"', html)
 
     restante = re.findall(r'(?:src|href)="(assets/[^"]+)"', html)
     if restante:

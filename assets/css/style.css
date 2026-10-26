@@ -392,6 +392,9 @@ p { margin: 0; }
 .custom p { color: var(--ink-soft); max-width: 640px; }
 .custom .btn { flex-shrink: 0; }
 
+.carrossel-dica { display: none; }
+.carrossel-dica svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
 /* Método */
 .method { position: relative; overflow: hidden; }
 .steps {
@@ -574,6 +577,9 @@ p { margin: 0; }
 .header--legal { background: rgba(245, 242, 230, .92); box-shadow: 0 1px 0 var(--line); }
 .legal { padding: calc(var(--header-h) + 56px) 0 96px; background: var(--cream); }
 .legal__inner { max-width: 760px; }
+.legal__voltar-topo { margin-bottom: 28px; }
+/* Tela de privacidade embutida no avo-site.html: ocupa o lugar do conteúdo principal */
+.ver-privacidade #conteudo { display: none; }
 .legal h1 { margin: 18px 0 12px; font-size: clamp(34px, 5vw, 52px); font-weight: 400; letter-spacing: -.02em; text-wrap: balance; }
 .legal__meta { color: var(--ink-soft); font-size: 15px; }
 .legal__resumo {
@@ -591,8 +597,8 @@ p { margin: 0; }
 .legal dt { font-weight: 600; color: var(--ink); }
 .legal dd { margin: 0; color: var(--ink-soft); min-width: 0; overflow-wrap: anywhere; }
 .legal__voltar { margin-top: 48px; }
-.legal + .footer { padding: 0 0 28px; }
-.legal + .footer .footer__bottom { margin-top: 0; }
+.footer--simples { padding: 0 0 28px; }
+.footer--simples .footer__bottom { margin-top: 0; }
 
 /* WhatsApp flutuante */
 .wa-float {
@@ -683,17 +689,48 @@ p { margin: 0; }
   .stats { padding: 44px 0; }
   .stats__grid { gap: 28px 18px; }
   .stat { padding-left: 14px; }
+  .stat strong { font-size: 30px; }
   .stat span { font-size: 14px; }
 
-  .problem__grid, .solutions__grid, .audience__grid, .why__list, .form__row { grid-template-columns: 1fr; }
-  .steps { grid-template-columns: 1fr; }
+  .problem__grid, .audience__grid, .why__list, .form__row { grid-template-columns: 1fr; }
+  .problem__grid { gap: 12px; }
+  .pain { display: grid; grid-template-columns: 36px 1fr; gap: 4px 14px; padding: 20px; }
+  .pain__x { grid-row: span 2; width: 36px; height: 36px; margin: 0; font-size: 20px; }
+  .pain h3 { font-size: 18px; margin: 6px 0 4px; }
   .card, .custom { padding: 28px 24px; }
-  .segment { padding: 28px 24px; }
+  .segment { padding: 24px 20px; }
 
-  .compare__head span, .compare__row p { padding-left: 20px; padding-right: 16px; }
-  .compare__head span { font-size: 11px; letter-spacing: .12em; }
-  .compare__row p { padding-top: 54px; font-size: 15px; }
-  .compare__row p::before { left: 20px; top: 20px; }
+  /* Soluções e método viram carrosséis de deslizar, com o próximo card aparecendo */
+  .solutions__grid, .steps {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 14px;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * max(var(--gutter), env(safe-area-inset-left, 0px)));
+    padding: 4px max(var(--gutter), env(safe-area-inset-left, 0px)) 16px;
+    scroll-padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px));
+    scrollbar-width: none;
+  }
+  .solutions__grid::-webkit-scrollbar, .steps::-webkit-scrollbar { display: none; }
+  .solutions__grid > *, .steps > * { scroll-snap-align: start; }
+  .solutions__grid > .reveal.is-pending, .steps > .reveal.is-pending { opacity: 1; transform: none; }
+  .carrossel-dica {
+    display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+    margin: -24px 0 14px; font-size: 13.5px; font-weight: 500; color: var(--ink-soft);
+  }
+  .dark .carrossel-dica { color: #BDB6A3; }
+  .card:hover, .step:hover { transform: none; }
+
+  /* Antes x depois: cada linha vira um par empilhado, com rótulo */
+  .compare__head { display: none; }
+  .compare__row { grid-template-columns: 1fr; }
+  .compare__row + .compare__row { border-top: 6px solid var(--sand); }
+  .compare__row p { padding: 44px 20px 18px; font-size: 15.5px; border-top: 0; }
+  .compare__row p::before { left: 20px; top: 15px; }
+  .compare__row p::after {
+    position: absolute; left: 52px; top: 17px;
+    font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  }
+  .compare__row .before::after { content: "Antes"; color: var(--ink-soft); }
+  .compare__row .after::after { content: "Depois da AVO"; color: var(--copper-glow); }
 
   .form { padding: 26px 20px; }
   .faq summary { padding: 18px 20px; font-size: 16.5px; }
