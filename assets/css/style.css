@@ -621,6 +621,14 @@ p { margin: 0; }
 .reveal { transition: opacity .8s ease, transform .8s ease; }
 .reveal.is-pending { opacity: 0; transform: translateY(24px); }
 
+/* Troca entre a página e as telas (contato, privacidade) */
+.tela-saindo { opacity: 0; transform: translateY(-10px); transition: opacity .22s ease, transform .22s ease; }
+.tela-entrando { animation: tela-entra .52s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes tela-entra {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal, .reveal.is-pending { opacity: 1; transform: none; transition: none; }

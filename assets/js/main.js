@@ -77,8 +77,38 @@ if (toggle && menu) {
 // Telas próprias ([data-tela]): o contato e, no avo-site.html, a privacidade.
 // Elas ocupam o lugar da página e o "Voltar ao site" leva ao início do site.
 const conteudo = document.getElementById('conteudo');
-const comportamento = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+const rodape = document.querySelector('.footer');
+const semAnimacao = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const comportamento = semAnimacao ? 'instant' : 'smooth';
+const SAIDA_MS = 220;
+const ENTRADA_MS = 520;
 let telaAberta = null;
+let emTroca = false;
+
+// Troca com animação: a tela atual some e a nova entra subindo, sem corte seco.
+// O header fica parado, dando continuidade entre as telas.
+function trocarTela(acao) {
+  if (emTroca) return;
+  if (semAnimacao) {
+    acao();
+    return;
+  }
+  emTroca = true;
+  const visiveis = () => [telaAberta || conteudo, rodape].filter(Boolean);
+  const saindo = visiveis();
+  saindo.forEach((el) => el.classList.add('tela-saindo'));
+
+  setTimeout(() => {
+    saindo.forEach((el) => el.classList.remove('tela-saindo'));
+    acao();
+    const entrando = visiveis();
+    entrando.forEach((el) => el.classList.add('tela-entrando'));
+    setTimeout(() => {
+      entrando.forEach((el) => el.classList.remove('tela-entrando'));
+      emTroca = false;
+    }, ENTRADA_MS);
+  }, SAIDA_MS);
+}
 
 function abrirTela(tela) {
   if (telaAberta) telaAberta.hidden = true;
@@ -108,29 +138,42 @@ document.addEventListener('click', (e) => {
 
   if (destino && destino.hasAttribute('data-tela')) {
     e.preventDefault();
-    abrirTela(destino);
+    if (destino !== telaAberta) trocarTela(() => abrirTela(destino));
     return;
   }
   if (id === 'voltar') {
     e.preventDefault();
-    fecharTela();
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    trocarTela(() => {
+      fecharTela();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    });
     return;
   }
-  fecharTela();
 
-  if (id === '' || id === 'topo') {
-    e.preventDefault();
-    window.scrollTo({ top: 0, behavior: comportamento });
-    return;
-  }
-  const alvo = document.getElementById(id);
-  if (!alvo) return;
+  const topo = id === '' || id === 'topo';
+  if (!topo && !destino) return;
   e.preventDefault();
-  alvo.scrollIntoView({ behavior: comportamento });
-  if (alvo === conteudo) {
-    conteudo.setAttribute('tabindex', '-1');
-    conteudo.focus({ preventScroll: true });
+
+  const irPara = (rolagem) => {
+    if (topo) {
+      window.scrollTo({ top: 0, behavior: rolagem });
+      return;
+    }
+    destino.scrollIntoView({ behavior: rolagem });
+    if (destino === conteudo) {
+      conteudo.setAttribute('tabindex', '-1');
+      conteudo.focus({ preventScroll: true });
+    }
+  };
+
+  // Saindo de uma tela para uma seção da página: troca animada e já posicionada
+  if (telaAberta) {
+    trocarTela(() => {
+      fecharTela();
+      irPara('instant');
+    });
+  } else {
+    irPara(comportamento);
   }
 });
 
