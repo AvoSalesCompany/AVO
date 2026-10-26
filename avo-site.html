@@ -1507,14 +1507,12 @@ if (toggle && menu) {
 // Links internos (#secao) tratados no JS: funcionam também quando o site
 // abre dentro de uma prévia, e "Voltar ao topo" sobe mesmo com o header fixo.
 // Telas próprias ([data-tela]): o contato e, no avo-site.html, a privacidade.
-// Elas ocupam o lugar da página e o "Voltar ao site" devolve à posição anterior.
+// Elas ocupam o lugar da página e o "Voltar ao site" leva ao início do site.
 const conteudo = document.getElementById('conteudo');
 const comportamento = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
 let telaAberta = null;
-let posicaoAnterior = 0;
 
 function abrirTela(tela) {
-  if (!telaAberta) posicaoAnterior = window.scrollY;
   if (telaAberta) telaAberta.hidden = true;
   telaAberta = tela;
   tela.hidden = false;
@@ -1548,7 +1546,7 @@ document.addEventListener('click', (e) => {
   if (id === 'voltar') {
     e.preventDefault();
     fecharTela();
-    window.scrollTo({ top: posicaoAnterior, behavior: 'instant' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
     return;
   }
   fecharTela();
