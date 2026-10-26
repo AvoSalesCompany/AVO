@@ -60,7 +60,11 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); }
+/* Fundo areia em vez de claro: nada pisca em branco nas trocas de tela */
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); background: var(--sand); }
+
+/* Entre index.html e privacidade.html (site publicado): transição suave do navegador */
+@view-transition { navigation: auto; }
 
 body {
   margin: 0;
@@ -68,7 +72,7 @@ body {
   font-size: 17px;
   line-height: 1.6;
   color: var(--ink);
-  background: var(--cream);
+  background: var(--sand);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -660,10 +664,11 @@ p { margin: 0; }
   transition: opacity .26s ease-in, transform .3s cubic-bezier(.4, 0, .2, 1);
 }
 
+/* Só movimento, sem transparência: o conteúdo novo nunca deixa o fundo aparecer */
 .tela-entrando { animation: tela-entra .42s cubic-bezier(.22, 1, .36, 1) both; }
 @keyframes tela-entra {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: none; }
+  from { transform: translateY(16px); }
+  to { transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
