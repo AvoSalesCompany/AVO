@@ -42,8 +42,8 @@ def tela_privacidade():
     miolo = re.search(r'<main id="conteudo" class="legal">(.*?)</main>', html, re.S)
     if not miolo:
         raise SystemExit("privacidade.html: <main> não encontrado")
-    miolo = miolo.group(1).replace('href="index.html#', 'href="#').replace('href="index.html"', 'href="#topo"')
-    return ('<section class="legal" id="privacidade" data-tela-privacidade hidden '
+    miolo = miolo.group(1).replace('href="index.html#', 'href="#').replace('href="index.html"', 'href="#voltar"')
+    return ('<section class="legal" id="privacidade" data-tela hidden '
             f'aria-label="Privacidade e condições">{miolo}</section>')
 
 
@@ -62,7 +62,8 @@ for origem, destino in PAGINAS.items():
     html = substituir(html, '<script src="assets/js/main.js"></script>',
                       f"<script>\n{js}</script>")
     if origem == "index.html":
-        html = substituir(html, "</main>", "</main>\n\n" + tela_privacidade())
+        html = substituir(html, "  <!-- ========== RODAPÉ ========== -->",
+                          tela_privacidade() + "\n\n  <!-- ========== RODAPÉ ========== -->")
         html = html.replace('href="privacidade.html"', 'href="#privacidade"')
     else:
         html = re.sub(r'href="index\.html(#[^"]*)?"', r'href="avo-site.html\1"', html)

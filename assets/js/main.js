@@ -74,29 +74,52 @@ if (toggle && menu) {
 
 // Links internos (#secao) tratados no JS: funcionam também quando o site
 // abre dentro de uma prévia, e "Voltar ao topo" sobe mesmo com o header fixo.
-// No avo-site.html, a tela de privacidade vem embutida e abre pelo #privacidade.
-const telaPrivacidade = document.querySelector('[data-tela-privacidade]');
+// Telas próprias ([data-tela]): o contato e, no avo-site.html, a privacidade.
+// Elas ocupam o lugar da página e o "Voltar ao site" devolve à posição anterior.
 const conteudo = document.getElementById('conteudo');
 const comportamento = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+let telaAberta = null;
+let posicaoAnterior = 0;
 
-function mostrarPrivacidade(ativa) {
-  if (!telaPrivacidade) return;
-  telaPrivacidade.hidden = !ativa;
-  document.body.classList.toggle('ver-privacidade', ativa);
+function abrirTela(tela) {
+  if (!telaAberta) posicaoAnterior = window.scrollY;
+  if (telaAberta) telaAberta.hidden = true;
+  telaAberta = tela;
+  tela.hidden = false;
+  document.body.classList.add('ver-tela');
   window.scrollTo({ top: 0, behavior: 'instant' });
+  const titulo = tela.querySelector('h1');
+  if (titulo) {
+    titulo.setAttribute('tabindex', '-1');
+    titulo.focus({ preventScroll: true });
+  }
+}
+
+function fecharTela() {
+  if (!telaAberta) return;
+  telaAberta.hidden = true;
+  telaAberta = null;
+  document.body.classList.remove('ver-tela');
 }
 
 document.addEventListener('click', (e) => {
   const link = e.target.closest('a[href^="#"]');
   if (!link) return;
   const id = link.getAttribute('href').slice(1);
+  const destino = id && document.getElementById(id);
 
-  if (id === 'privacidade' && telaPrivacidade) {
+  if (destino && destino.hasAttribute('data-tela')) {
     e.preventDefault();
-    mostrarPrivacidade(true);
+    abrirTela(destino);
     return;
   }
-  if (telaPrivacidade && !telaPrivacidade.hidden) mostrarPrivacidade(false);
+  if (id === 'voltar') {
+    e.preventDefault();
+    fecharTela();
+    window.scrollTo({ top: posicaoAnterior, behavior: 'instant' });
+    return;
+  }
+  fecharTela();
 
   if (id === '' || id === 'topo') {
     e.preventDefault();
@@ -113,7 +136,9 @@ document.addEventListener('click', (e) => {
   }
 });
 
-if (location.hash === '#privacidade') mostrarPrivacidade(true);
+// Abrir direto numa tela pelo endereço (ex.: privacidade.html → index.html#contato)
+const telaInicial = location.hash && document.getElementById(location.hash.slice(1));
+if (telaInicial && telaInicial.hasAttribute('data-tela')) abrirTela(telaInicial);
 
 // Carrosséis do celular: focáveis pelo teclado só quando rolam de lado
 const carrosseis = document.querySelectorAll('[data-carrossel]');
@@ -174,7 +199,9 @@ if (form) {
     tel.value = v;
   });
 
-  form.addEventListener('submit', (e) => {
+  // Tratado no clique do botão e no submit: dentro de prévias (iframe com
+  // sandbox) o navegador bloqueia o submit, mas o clique continua chegando.
+  const enviarFormulario = (e) => {
     e.preventDefault();
 
     const obrigatorios = form.querySelectorAll('[required]');
@@ -210,7 +237,9 @@ if (form) {
     enviar.href = link;
     pronto.hidden = false;
     window.open(link, '_blank', 'noopener');
-  });
+  };
+  form.querySelector('button[type="submit"]').addEventListener('click', enviarFormulario);
+  form.addEventListener('submit', enviarFormulario);
 
   form.addEventListener('input', (e) => {
     if (e.target.classList.contains('is-invalid') && e.target.value.trim()) {

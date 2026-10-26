@@ -430,86 +430,6 @@
       </div>
     </section>
 
-    <!-- ========== CONTATO / FORMULÁRIO ========== -->
-    <section class="section contact" id="contato">
-      <div class="container contact__grid">
-        <div class="contact__copy reveal">
-          <span class="eyebrow">Fale com a AVO</span>
-          <h2>Vamos colocar o seu negócio <span class="text-gradient">no radar dos clientes?</span></h2>
-          <p>Conte um pouco sobre a sua empresa. Na conversa com a nossa equipe, você recebe:</p>
-          <ul class="checks checks--lg">
-            <li>Uma análise da sua presença digital atual</li>
-            <li>A indicação da solução ideal para o seu momento</li>
-            <li>Uma proposta clara e sem compromisso</li>
-          </ul>
-        </div>
-
-        <form class="form reveal" id="lead-form" novalidate>
-          <div class="form__row">
-            <label class="field">
-              <span>Seu nome *</span>
-              <input type="text" id="f-nome" name="nome" autocomplete="name" required placeholder="Como podemos te chamar?">
-            </label>
-            <label class="field">
-              <span>WhatsApp *</span>
-              <input type="tel" id="f-whatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" required placeholder="(00) 00000-0000">
-            </label>
-          </div>
-          <div class="form__row">
-            <label class="field">
-              <span>Nome do negócio *</span>
-              <input type="text" id="f-empresa" name="empresa" autocomplete="organization" required placeholder="Sua empresa ou loja">
-            </label>
-            <label class="field">
-              <span>Segmento *</span>
-              <select id="f-segmento" name="segmento" required>
-                <option value="" disabled selected>Selecione</option>
-                <option>Restaurante, bar ou delivery</option>
-                <option>Clínica ou consultório</option>
-                <option>Salão, barbearia ou estética</option>
-                <option>Loja ou varejo</option>
-                <option>Academia ou estúdio</option>
-                <option>Prestador de serviço</option>
-                <option>Empresa ou escritório</option>
-                <option>Outro</option>
-              </select>
-            </label>
-          </div>
-
-          <fieldset class="field">
-            <legend>Do que você precisa?</legend>
-            <div class="chips">
-              <label class="chip"><input type="checkbox" name="interesse" value="Site profissional"><span>Site</span></label>
-              <label class="chip"><input type="checkbox" name="interesse" value="Landing page"><span>Landing page</span></label>
-              <label class="chip"><input type="checkbox" name="interesse" value="Cardápio digital"><span>Cardápio digital</span></label>
-              <label class="chip"><input type="checkbox" name="interesse" value="Agendamento online"><span>Agendamento</span></label>
-              <label class="chip"><input type="checkbox" name="interesse" value="Sistema de cadastro"><span>Cadastro</span></label>
-              <label class="chip"><input type="checkbox" name="interesse" value="Catálogo online"><span>Catálogo</span></label>
-              <label class="chip"><input type="checkbox" name="interesse" value="Ainda não sei"><span>Ainda não sei</span></label>
-            </div>
-          </fieldset>
-
-          <label class="field">
-            <span>Mensagem (opcional)</span>
-            <textarea id="f-mensagem" name="mensagem" rows="3" placeholder="Conte rapidamente o que você imagina para o seu negócio"></textarea>
-          </label>
-
-          <p class="form__error" role="alert" hidden>Preencha os campos obrigatórios para continuar.</p>
-
-          <button type="submit" class="btn btn--primary btn--lg btn--block">
-            Quero falar com a AVO
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
-          <p class="form__note">Ao enviar, o WhatsApp abre com a sua mensagem pronta. Usamos esses dados só para responder ao seu contato. Veja a <a href="privacidade.html">Política de privacidade</a>.</p>
-
-          <div class="form__done" hidden>
-            <p><strong>Sua mensagem está pronta.</strong> Se o WhatsApp não abriu sozinho, toque no botão abaixo para enviar.</p>
-            <a class="btn btn--dark btn--block" id="wa-enviar" href="#" target="_blank" rel="noopener">Abrir o WhatsApp</a>
-          </div>
-        </form>
-      </div>
-    </section>
-
     <!-- ========== FAQ ========== -->
     <section class="section faq" id="faq">
       <div class="container faq__grid">
@@ -542,7 +462,7 @@
           </details>
           <details class="reveal">
             <summary>Quanto custa?</summary>
-            <p>Cada projeto é sob medida, então o valor depende do que o seu negócio precisa. Preencha o formulário e receba uma proposta clara e sem compromisso.</p>
+            <p>Cada projeto é sob medida, então o valor depende do que o seu negócio precisa. <a href="#contato">Fale com a AVO</a> e receba uma proposta clara e sem compromisso.</p>
           </details>
         </div>
       </div>
@@ -561,6 +481,90 @@
       </div>
     </section>
   </main>
+
+  <!-- ========== CONTATO / FORMULÁRIO ========== -->
+  <!-- Tela própria: abre pelos botões #contato e esconde o restante da página -->
+  <section class="contact tela" id="contato" data-tela hidden aria-labelledby="contato-titulo">
+    <div class="container">
+      <a href="#voltar" class="btn btn--ghost btn--sm tela__voltar">← Voltar ao site</a>
+    </div>
+    <div class="container contact__grid">
+      <div class="contact__copy">
+        <span class="eyebrow">Fale com a AVO</span>
+        <h1 id="contato-titulo">Vamos colocar o seu negócio <span class="text-gradient">no radar dos clientes?</span></h1>
+        <p>Conte um pouco sobre a sua empresa. Na conversa com a nossa equipe, você recebe:</p>
+        <ul class="checks checks--lg">
+          <li>Uma análise da sua presença digital atual</li>
+          <li>A indicação da solução ideal para o seu momento</li>
+          <li>Uma proposta clara e sem compromisso</li>
+        </ul>
+      </div>
+
+      <form class="form" id="lead-form" novalidate>
+        <div class="form__row">
+          <label class="field">
+            <span>Seu nome *</span>
+            <input type="text" id="f-nome" name="nome" autocomplete="name" required placeholder="Como podemos te chamar?">
+          </label>
+          <label class="field">
+            <span>WhatsApp *</span>
+            <input type="tel" id="f-whatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" required placeholder="(00) 00000-0000">
+          </label>
+        </div>
+        <div class="form__row">
+          <label class="field">
+            <span>Nome do negócio *</span>
+            <input type="text" id="f-empresa" name="empresa" autocomplete="organization" required placeholder="Sua empresa ou loja">
+          </label>
+          <label class="field">
+            <span>Segmento *</span>
+            <select id="f-segmento" name="segmento" required>
+              <option value="" disabled selected>Selecione</option>
+              <option>Restaurante, bar ou delivery</option>
+              <option>Clínica ou consultório</option>
+              <option>Salão, barbearia ou estética</option>
+              <option>Loja ou varejo</option>
+              <option>Academia ou estúdio</option>
+              <option>Prestador de serviço</option>
+              <option>Empresa ou escritório</option>
+              <option>Outro</option>
+            </select>
+          </label>
+        </div>
+
+        <fieldset class="field">
+          <legend>Do que você precisa?</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="interesse" value="Site profissional"><span>Site</span></label>
+            <label class="chip"><input type="checkbox" name="interesse" value="Landing page"><span>Landing page</span></label>
+            <label class="chip"><input type="checkbox" name="interesse" value="Cardápio digital"><span>Cardápio digital</span></label>
+            <label class="chip"><input type="checkbox" name="interesse" value="Agendamento online"><span>Agendamento</span></label>
+            <label class="chip"><input type="checkbox" name="interesse" value="Sistema de cadastro"><span>Cadastro</span></label>
+            <label class="chip"><input type="checkbox" name="interesse" value="Catálogo online"><span>Catálogo</span></label>
+            <label class="chip"><input type="checkbox" name="interesse" value="Ainda não sei"><span>Ainda não sei</span></label>
+          </div>
+        </fieldset>
+
+        <label class="field">
+          <span>Mensagem (opcional)</span>
+          <textarea id="f-mensagem" name="mensagem" rows="3" placeholder="Conte rapidamente o que você imagina para o seu negócio"></textarea>
+        </label>
+
+        <p class="form__error" role="alert" hidden>Preencha os campos obrigatórios para continuar.</p>
+
+        <button type="submit" class="btn btn--primary btn--lg btn--block">
+          Quero falar com a AVO
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="form__note">Ao enviar, o WhatsApp abre com a sua mensagem pronta. Usamos esses dados só para responder ao seu contato. Veja a <a href="privacidade.html">Política de privacidade</a>.</p>
+
+        <div class="form__done" hidden>
+          <p><strong>Sua mensagem está pronta.</strong> Se o WhatsApp não abriu sozinho, toque no botão abaixo para enviar.</p>
+          <a class="btn btn--dark btn--block" id="wa-enviar" href="#" target="_blank" rel="noopener">Abrir o WhatsApp</a>
+        </div>
+      </form>
+    </div>
+  </section>
 
   <!-- ========== RODAPÉ ========== -->
   <footer class="footer dark">
