@@ -80,13 +80,32 @@ const conteudo = document.getElementById('conteudo');
 const rodape = document.querySelector('.footer');
 const semAnimacao = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comportamento = semAnimacao ? 'instant' : 'smooth';
-const SAIDA_MS = 220;
-const ENTRADA_MS = 520;
+const COBRIR_MS = 380;   // cortina areia sobe e cobre a tela
+const LOGO_MS = 420;     // logo AVO sobe letra por letra enquanto a tela é trocada
+const REVELAR_MS = 560;  // cortina sai por cima e a nova tela entra subindo
 let telaAberta = null;
 let emTroca = false;
+let cortina = null;
 
-// Troca com animação: a tela atual some e a nova entra subindo, sem corte seco.
-// O header fica parado, dando continuidade entre as telas.
+function obterCortina() {
+  if (cortina) return cortina;
+  cortina = document.createElement('div');
+  cortina.className = 'troca';
+  cortina.setAttribute('aria-hidden', 'true');
+  cortina.innerHTML = `
+    <svg class="troca__logo" viewBox="-6 -6 396 138">
+      <g fill="none" stroke-width="8.5" stroke-linejoin="miter">
+        <path class="logo-a" d="M2 126 L61 4 L120 126"/>
+        <path class="logo-v" d="M127 0 L186 122 L245 0"/>
+        <circle class="logo-o" cx="319.5" cy="63" r="60"/>
+      </g>
+    </svg>`;
+  document.body.appendChild(cortina);
+  return cortina;
+}
+
+// Troca com animação: em vez de um corte seco, uma cortina na cor da marca
+// cobre a página com o logo subindo, a tela é trocada por trás e a cortina sai.
 function trocarTela(acao) {
   if (emTroca) return;
   if (semAnimacao) {
@@ -94,20 +113,24 @@ function trocarTela(acao) {
     return;
   }
   emTroca = true;
-  const visiveis = () => [telaAberta || conteudo, rodape].filter(Boolean);
-  const saindo = visiveis();
-  saindo.forEach((el) => el.classList.add('tela-saindo'));
+  const el = obterCortina();
+  el.classList.remove('revelando');
+  void el.offsetWidth; // reinicia a animação
+  el.classList.add('cobrindo');
 
   setTimeout(() => {
-    saindo.forEach((el) => el.classList.remove('tela-saindo'));
     acao();
-    const entrando = visiveis();
-    entrando.forEach((el) => el.classList.add('tela-entrando'));
+    const entrando = [telaAberta || conteudo, rodape].filter(Boolean);
     setTimeout(() => {
-      entrando.forEach((el) => el.classList.remove('tela-entrando'));
-      emTroca = false;
-    }, ENTRADA_MS);
-  }, SAIDA_MS);
+      el.classList.replace('cobrindo', 'revelando');
+      entrando.forEach((parte) => parte.classList.add('tela-entrando'));
+      setTimeout(() => {
+        el.classList.remove('revelando');
+        entrando.forEach((parte) => parte.classList.remove('tela-entrando'));
+        emTroca = false;
+      }, REVELAR_MS);
+    }, LOGO_MS);
+  }, COBRIR_MS);
 }
 
 function abrirTela(tela) {
