@@ -80,9 +80,9 @@ const conteudo = document.getElementById('conteudo');
 const rodape = document.querySelector('.footer');
 const semAnimacao = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comportamento = semAnimacao ? 'instant' : 'smooth';
-const COBRIR_MS = 150;   // cortina areia sobe e cobre a tela
-const LOGO_MS = 150;     // logo AVO sobe letra por letra enquanto a tela é trocada
-const REVELAR_MS = 220;  // cortina sai por cima e a nova tela entra subindo
+const COBRIR_MS = 200;   // véu areia aparece sobre a tela
+const LOGO_MS = 140;     // logo AVO sobe letra por letra enquanto a tela é trocada
+const REVELAR_MS = 300;  // véu some e a nova tela entra subindo
 let telaAberta = null;
 let emTroca = false;
 let cortina = null;
@@ -104,8 +104,8 @@ function obterCortina() {
   return cortina;
 }
 
-// Troca com animação: em vez de um corte seco, uma cortina na cor da marca
-// cobre a página com o logo subindo, a tela é trocada por trás e a cortina sai.
+// Troca com animação: em vez de um corte seco, um véu translúcido na cor da marca
+// cobre a página com o logo subindo, a tela é trocada por trás e o véu some.
 function trocarTela(acao) {
   if (emTroca) return;
   if (semAnimacao) {
