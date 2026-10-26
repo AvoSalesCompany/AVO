@@ -2,11 +2,16 @@
    AVO | Interações do site
    ========================================================== */
 
-// Configure aqui os canais de contato da AVO.
+// Configure aqui os canais de contato e os dados legais da AVO.
 // WhatsApp: somente números, com DDI + DDD. Ex.: '5511999999999'
+// Razão social, CNPJ e e-mail aparecem no rodapé e na página de
+// privacidade assim que forem preenchidos.
 const AVO_CONFIG = {
   whatsapp: '',
   instagram: 'https://instagram.com/',
+  email: '',
+  razaoSocial: '',
+  cnpj: '',
   mensagemPadrao: 'Olá, AVO! Vim pelo site e quero saber mais sobre as soluções para o meu negócio.'
 };
 
@@ -23,6 +28,21 @@ document.querySelectorAll('[data-whatsapp]').forEach((el) => {
 });
 document.querySelectorAll('[data-instagram]').forEach((el) => {
   el.href = AVO_CONFIG.instagram;
+});
+
+// Dados legais: rodapé (some se nada estiver preenchido) e campos da página de privacidade
+const legais = [
+  AVO_CONFIG.razaoSocial,
+  AVO_CONFIG.cnpj && `CNPJ ${AVO_CONFIG.cnpj}`,
+  AVO_CONFIG.email
+].filter(Boolean);
+document.querySelectorAll('[data-dados-legais]').forEach((el) => {
+  el.textContent = legais.join(' · ');
+  el.hidden = legais.length === 0;
+});
+document.querySelectorAll('[data-campo]').forEach((el) => {
+  const valor = AVO_CONFIG[el.dataset.campo];
+  if (valor) el.textContent = valor;
 });
 
 // Ano no rodapé
@@ -46,9 +66,11 @@ function setMenu(open) {
   header.classList.toggle('menu-open', open);
 }
 
-toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
-menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+if (toggle && menu) {
+  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+}
 
 // Animação de entrada: só anima o que ainda está abaixo da dobra,
 // então o primeiro quadro da página já aparece completo.
@@ -72,63 +94,66 @@ if ('IntersectionObserver' in window && !reduzMovimento) {
   });
 }
 
-// Máscara simples de telefone
-const tel = document.querySelector('input[name="whatsapp"]');
-tel.addEventListener('input', () => {
-  const d = tel.value.replace(/\D/g, '').slice(0, 11);
-  let v = d;
-  if (d.length > 2) v = `(${d.slice(0, 2)}) ${d.slice(2)}`;
-  if (d.length > 7) v = `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`;
-  tel.value = v;
-});
-
 // Formulário: valida e abre o WhatsApp com a mensagem pronta
 const form = document.getElementById('lead-form');
-const erro = form.querySelector('.form__error');
-const pronto = form.querySelector('.form__done');
-const enviar = document.getElementById('wa-enviar');
 
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
+if (form) {
+  const erro = form.querySelector('.form__error');
+  const pronto = form.querySelector('.form__done');
+  const enviar = document.getElementById('wa-enviar');
+  const tel = form.querySelector('input[name="whatsapp"]');
 
-  const obrigatorios = form.querySelectorAll('[required]');
-  let valido = true;
-  obrigatorios.forEach((campo) => {
-    const ok = campo.value.trim() !== '' && (campo.name !== 'whatsapp' || campo.value.replace(/\D/g, '').length >= 10);
-    campo.classList.toggle('is-invalid', !ok);
-    campo.setAttribute('aria-invalid', String(!ok));
-    if (!ok) valido = false;
+  // Máscara simples de telefone
+  tel.addEventListener('input', () => {
+    const d = tel.value.replace(/\D/g, '').slice(0, 11);
+    let v = d;
+    if (d.length > 2) v = `(${d.slice(0, 2)}) ${d.slice(2)}`;
+    if (d.length > 7) v = `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`;
+    tel.value = v;
   });
 
-  erro.hidden = valido;
-  if (!valido) {
-    form.querySelector('.is-invalid').focus();
-    return;
-  }
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
 
-  const dados = new FormData(form);
-  const interesses = dados.getAll('interesse');
-  const linhas = [
-    'Olá, AVO! Vim pelo site e quero uma proposta.',
-    '',
-    `*Nome:* ${dados.get('nome')}`,
-    `*WhatsApp:* ${dados.get('whatsapp')}`,
-    `*Negócio:* ${dados.get('empresa')}`,
-    `*Segmento:* ${dados.get('segmento')}`
-  ];
-  if (interesses.length) linhas.push(`*Interesse:* ${interesses.join(', ')}`);
-  if (dados.get('mensagem').trim()) linhas.push(`*Mensagem:* ${dados.get('mensagem').trim()}`);
+    const obrigatorios = form.querySelectorAll('[required]');
+    let valido = true;
+    obrigatorios.forEach((campo) => {
+      const ok = campo.value.trim() !== '' && (campo.name !== 'whatsapp' || campo.value.replace(/\D/g, '').length >= 10);
+      campo.classList.toggle('is-invalid', !ok);
+      campo.setAttribute('aria-invalid', String(!ok));
+      if (!ok) valido = false;
+    });
 
-  // Link real como garantia: alguns navegadores bloqueiam a janela automática
-  const link = whatsappLink(linhas.join('\n'));
-  enviar.href = link;
-  pronto.hidden = false;
-  window.open(link, '_blank', 'noopener');
-});
+    erro.hidden = valido;
+    if (!valido) {
+      form.querySelector('.is-invalid').focus();
+      return;
+    }
 
-form.addEventListener('input', (e) => {
-  if (e.target.classList.contains('is-invalid') && e.target.value.trim()) {
-    e.target.classList.remove('is-invalid');
-    e.target.removeAttribute('aria-invalid');
-  }
-});
+    const dados = new FormData(form);
+    const interesses = dados.getAll('interesse');
+    const linhas = [
+      'Olá, AVO! Vim pelo site e quero uma proposta.',
+      '',
+      `*Nome:* ${dados.get('nome')}`,
+      `*WhatsApp:* ${dados.get('whatsapp')}`,
+      `*Negócio:* ${dados.get('empresa')}`,
+      `*Segmento:* ${dados.get('segmento')}`
+    ];
+    if (interesses.length) linhas.push(`*Interesse:* ${interesses.join(', ')}`);
+    if (dados.get('mensagem').trim()) linhas.push(`*Mensagem:* ${dados.get('mensagem').trim()}`);
+
+    // Link real como garantia: alguns navegadores bloqueiam a janela automática
+    const link = whatsappLink(linhas.join('\n'));
+    enviar.href = link;
+    pronto.hidden = false;
+    window.open(link, '_blank', 'noopener');
+  });
+
+  form.addEventListener('input', (e) => {
+    if (e.target.classList.contains('is-invalid') && e.target.value.trim()) {
+      e.target.classList.remove('is-invalid');
+      e.target.removeAttribute('aria-invalid');
+    }
+  });
+}

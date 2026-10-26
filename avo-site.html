@@ -39,6 +39,7 @@
   --copper: #B4763B;
   --copper-deep: #9A5E28;   /* cobre com contraste para botões e textos */
   --copper-glow: #D08B4A;   /* cobre claro para fundos escuros */
+  --copper-text: #7F4B1C;   /* cobre para textos pequenos em fundo claro (contraste 5:1) */
 
   /* Neutros */
   --ink: #26221C;
@@ -48,7 +49,8 @@
   --line: rgba(38, 34, 28, .12);
   --line-dark: rgba(224, 218, 186, .12);
 
-  --grad: linear-gradient(90deg, var(--stone) 0%, var(--bronze) 45%, var(--copper) 100%);
+  /* Mesmas cores da logo, escurecidas para manter contraste nos títulos */
+  --grad: linear-gradient(90deg, #6E685D 0%, #77603F 45%, #85501F 100%);
   --grad-dark: linear-gradient(90deg, #B5AE9E 0%, #C2A57A 45%, var(--copper-glow) 100%);
 
   --radius: 18px;
@@ -101,7 +103,7 @@ p { margin: 0; }
 .eyebrow {
   display: inline-flex; align-items: flex-start; gap: 12px;
   font-size: 13px; font-weight: 600; line-height: 1.5; letter-spacing: .16em; text-transform: uppercase;
-  color: var(--copper-deep);
+  color: var(--copper-text);
 }
 .eyebrow::before {
   content: ""; flex-shrink: 0; width: 24px; height: 2px; margin-top: calc(.75em - 1px);
@@ -238,7 +240,7 @@ p { margin: 0; }
 .mock-browser__bar i { width: 10px; height: 10px; border-radius: 50%; background: #CFC7A8; }
 .mock-browser__bar span {
   margin-left: 12px; padding: 4px 14px; border-radius: 999px; background: var(--cream);
-  font-size: 12px; color: var(--stone);
+  font-size: 12px; color: var(--ink-soft);
 }
 .mock-browser__body { padding: 34px 30px 30px; }
 .mock-line { height: 12px; border-radius: 6px; background: rgba(38, 34, 28, .1); margin-bottom: 12px; }
@@ -277,7 +279,7 @@ p { margin: 0; }
 .mock-menu span { min-width: 0; }
 .mock-phone__cta {
   padding: 11px; border-radius: 999px; text-align: center;
-  background: var(--copper); color: #fff; font-size: 13px; font-weight: 600;
+  background: var(--copper-deep); color: #fff; font-size: 13px; font-weight: 600;
 }
 
 .mock-toast {
@@ -288,7 +290,7 @@ p { margin: 0; }
   font-size: 14px; line-height: 1.3;
   animation: float 6s ease-in-out infinite;
 }
-.mock-toast small { display: block; color: var(--stone); font-size: 12.5px; }
+.mock-toast small { display: block; color: var(--ink-soft); font-size: 12.5px; }
 .mock-toast__icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(180, 118, 59, .14); }
 .mock-toast__icon svg { width: 18px; height: 18px; fill: none; stroke: var(--copper-deep); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -298,7 +300,7 @@ p { margin: 0; }
   background: #fff; box-shadow: var(--shadow-sm);
   animation: float 7s ease-in-out infinite reverse;
 }
-.mock-metric small { display: block; font-size: 12px; color: var(--stone); }
+.mock-metric small { display: block; font-size: 12px; color: var(--ink-soft); }
 .mock-metric strong { font-size: 19px; font-weight: 600; }
 .mock-metric svg { width: 100%; height: 36px; margin-top: 4px; fill: none; stroke: var(--copper); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -493,7 +495,7 @@ p { margin: 0; }
   appearance: none; -webkit-appearance: none; padding-right: 40px; cursor: pointer;
   background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23807A6E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 14px center / 18px no-repeat;
 }
-.field input::placeholder, .field textarea::placeholder { color: #A39C8B; }
+.field input::placeholder, .field textarea::placeholder { color: #6E685D; }
 .field input:focus, .field select:focus, .field textarea:focus {
   outline: none; border-color: var(--copper); box-shadow: 0 0 0 4px rgba(180, 118, 59, .16);
 }
@@ -513,7 +515,8 @@ p { margin: 0; }
 .chip input:focus-visible + span { outline: 2px solid var(--copper); outline-offset: 2px; }
 
 .form__error { color: #B3452B; font-size: 14.5px; font-weight: 500; }
-.form__note { text-align: center; font-size: 13.5px; color: var(--stone); }
+.form__note { text-align: center; font-size: 13.5px; color: var(--ink-soft); }
+.form__note a { color: var(--copper-text); font-weight: 600; }
 .form__done {
   display: grid; gap: 14px; padding: 20px; border-radius: var(--radius);
   background: var(--sand-soft); border: 1px solid rgba(154, 94, 40, .3);
@@ -524,7 +527,7 @@ p { margin: 0; }
 /* FAQ */
 .faq { background: var(--cream); }
 .faq__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: start; }
-.faq .section__head a { color: var(--copper-deep); font-weight: 600; }
+.faq .section__head a { color: var(--copper-text); font-weight: 600; }
 .faq__list { display: grid; gap: 12px; }
 .faq details {
   border-radius: var(--radius); background: #fff; border: 1px solid var(--line);
@@ -579,6 +582,31 @@ p { margin: 0; }
 }
 .footer__bottom a { text-decoration: none; }
 .footer__bottom a:hover { color: var(--cream); }
+.footer__legal { width: 100%; }
+
+/* Página de privacidade e condições */
+.header--legal { background: rgba(245, 242, 230, .92); box-shadow: 0 1px 0 var(--line); }
+.legal { padding: calc(var(--header-h) + 56px) 0 96px; background: var(--cream); }
+.legal__inner { max-width: 760px; }
+.legal h1 { margin: 18px 0 12px; font-size: clamp(34px, 5vw, 52px); font-weight: 400; letter-spacing: -.02em; text-wrap: balance; }
+.legal__meta { color: var(--ink-soft); font-size: 15px; }
+.legal__resumo {
+  margin: 32px 0 8px; padding: 22px 24px; border-radius: var(--radius);
+  background: var(--sand-soft); border: 1px solid var(--line);
+}
+.legal__resumo ul { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 6px; }
+.legal h2 { margin: 44px 0 12px; font-size: 24px; font-weight: 500; text-wrap: balance; }
+.legal p, .legal li { color: var(--ink-soft); }
+.legal p + p { margin-top: 12px; }
+.legal ul { padding-left: 20px; display: grid; gap: 8px; margin: 12px 0 0; }
+.legal strong { color: var(--ink); }
+.legal a:not(.btn) { color: var(--copper-text); font-weight: 600; }
+.legal dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; margin: 12px 0 0; }
+.legal dt { font-weight: 600; color: var(--ink); }
+.legal dd { margin: 0; color: var(--ink-soft); min-width: 0; overflow-wrap: anywhere; }
+.legal__voltar { margin-top: 48px; }
+.legal + .footer { padding: 0 0 28px; }
+.legal + .footer .footer__bottom { margin-top: 0; }
 
 /* WhatsApp flutuante */
 .wa-float {
@@ -602,7 +630,11 @@ p { margin: 0; }
   html { scroll-behavior: auto; }
   .reveal, .reveal.is-pending { opacity: 1; transform: none; transition: none; }
   .marquee__track, .mock-toast, .mock-metric { animation: none; }
-  .marquee { overflow-x: auto; }
+  /* Sem animação, a faixa de segmentos vira uma lista que quebra linha */
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee__track { width: auto; }
+  .marquee ul { flex-wrap: wrap; justify-content: center; row-gap: 8px; padding: 0 var(--gutter); }
+  .marquee ul[aria-hidden] { display: none; }
 }
 
 /* ---------- Responsivo ---------- */
@@ -684,6 +716,8 @@ p { margin: 0; }
   .final-cta__ring { width: 480px; height: 480px; }
   .final-cta .btn { width: 100%; }
   .footer__grid { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+  .legal dl { grid-template-columns: 1fr; gap: 2px; }
+  .legal dd + dt { margin-top: 10px; }
   .footer__brand, .footer__col:last-child { grid-column: 1 / -1; }
   .wa-float {
     width: 54px; height: 54px;
@@ -807,20 +841,20 @@ p { margin: 0; }
     </section>
 
     <!-- ========== NÚMEROS ========== -->
-    <!-- Ajuste os números abaixo conforme a realidade da AVO -->
-    <section class="stats" aria-label="A AVO em números">
+    <!-- Só afirmações que a AVO consegue comprovar (CDC arts. 30 e 37) -->
+    <section class="stats" aria-label="A AVO em resumo">
       <div class="container stats__grid">
         <div class="stat reveal">
-          <strong>4 em 1</strong>
-          <span>Site, landing page, cardápio e agenda com um único parceiro</span>
+          <strong>6 soluções</strong>
+          <span>Sites, landing pages, cardápios, agenda, cadastro e catálogos com um único parceiro</span>
         </div>
         <div class="stat reveal">
-          <strong>100%</strong>
-          <span>dos projetos responsivos, pensados primeiro para o celular</span>
+          <strong>Celular</strong>
+          <span>primeiro: cada projeto é desenhado para a tela onde está o seu cliente</span>
         </div>
         <div class="stat reveal">
           <strong>24h</strong>
-          <span>para o seu negócio receber clientes, mesmo com a porta fechada</span>
+          <span>por dia no ar: seu negócio recebe contatos mesmo com a porta fechada</span>
         </div>
         <div class="stat reveal">
           <strong>1 meta</strong>
@@ -1101,7 +1135,7 @@ p { margin: 0; }
           </div>
           <div class="why__item reveal">
             <h3>Parceiro de verdade</h3>
-            <p>Atendimento próximo, sem “tecniquês”, e suporte depois da entrega.</p>
+            <p>Atendimento próximo e sem “tecniquês”, do diagnóstico à publicação.</p>
           </div>
         </div>
       </div>
@@ -1177,7 +1211,7 @@ p { margin: 0; }
             Quero falar com a AVO
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
-          <p class="form__note">Ao enviar, você será direcionado ao nosso WhatsApp com a sua mensagem pronta.</p>
+          <p class="form__note">Ao enviar, o WhatsApp abre com a sua mensagem pronta. Usamos esses dados só para responder ao seu contato. Veja a <a href="avo-privacidade.html">Política de privacidade</a>.</p>
 
           <div class="form__done" hidden>
             <p><strong>Sua mensagem está pronta.</strong> Se o WhatsApp não abriu sozinho, toque no botão abaixo para enviar.</p>
@@ -1199,7 +1233,7 @@ p { margin: 0; }
         <div class="faq__list">
           <details class="reveal">
             <summary>Quanto tempo leva para o meu projeto ficar pronto?</summary>
-            <p>Depende da solução. Landing pages e cardápios digitais costumam ficar prontos em poucos dias; sites completos e sistemas levam um pouco mais. No diagnóstico você recebe um prazo claro, antes de começar.</p>
+            <p>Depende da solução e do tamanho do projeto. O prazo vem por escrito na proposta, antes de começar, e é ele que vale.</p>
           </details>
           <details class="reveal">
             <summary>Eu preciso entender de tecnologia?</summary>
@@ -1207,7 +1241,7 @@ p { margin: 0; }
           </details>
           <details class="reveal">
             <summary>Vou conseguir atualizar preços, fotos e horários?</summary>
-            <p>Sim. Entregamos o projeto de forma que as atualizações do dia a dia sejam simples, e nossa equipe continua disponível para ajudar quando você precisar.</p>
+            <p>Sim. Entregamos o projeto de forma que as atualizações do dia a dia sejam simples. Se preferir que a AVO cuide disso, a manutenção é combinada na proposta.</p>
           </details>
           <details class="reveal">
             <summary>Funciona bem no celular?</summary>
@@ -1260,6 +1294,7 @@ p { margin: 0; }
         <a href="#para-quem">Para quem é</a>
         <a href="#resultados">Resultados</a>
         <a href="#faq">Dúvidas</a>
+        <a href="avo-privacidade.html">Privacidade e condições</a>
       </nav>
       <div class="footer__col">
         <h4>Contato</h4>
@@ -1269,6 +1304,8 @@ p { margin: 0; }
       </div>
     </div>
     <div class="container footer__bottom">
+      <!-- Razão social, CNPJ e e-mail vêm de AVO_CONFIG em assets/js/main.js -->
+      <p class="footer__legal" data-dados-legais hidden></p>
       <span>© <span id="ano">2026</span> AVO. Todos os direitos reservados.</span>
       <a href="#topo">Voltar ao topo ↑</a>
     </div>
@@ -1284,11 +1321,16 @@ p { margin: 0; }
    AVO | Interações do site
    ========================================================== */
 
-// Configure aqui os canais de contato da AVO.
+// Configure aqui os canais de contato e os dados legais da AVO.
 // WhatsApp: somente números, com DDI + DDD. Ex.: '5511999999999'
+// Razão social, CNPJ e e-mail aparecem no rodapé e na página de
+// privacidade assim que forem preenchidos.
 const AVO_CONFIG = {
   whatsapp: '',
   instagram: 'https://instagram.com/',
+  email: '',
+  razaoSocial: '',
+  cnpj: '',
   mensagemPadrao: 'Olá, AVO! Vim pelo site e quero saber mais sobre as soluções para o meu negócio.'
 };
 
@@ -1305,6 +1347,21 @@ document.querySelectorAll('[data-whatsapp]').forEach((el) => {
 });
 document.querySelectorAll('[data-instagram]').forEach((el) => {
   el.href = AVO_CONFIG.instagram;
+});
+
+// Dados legais: rodapé (some se nada estiver preenchido) e campos da página de privacidade
+const legais = [
+  AVO_CONFIG.razaoSocial,
+  AVO_CONFIG.cnpj && `CNPJ ${AVO_CONFIG.cnpj}`,
+  AVO_CONFIG.email
+].filter(Boolean);
+document.querySelectorAll('[data-dados-legais]').forEach((el) => {
+  el.textContent = legais.join(' · ');
+  el.hidden = legais.length === 0;
+});
+document.querySelectorAll('[data-campo]').forEach((el) => {
+  const valor = AVO_CONFIG[el.dataset.campo];
+  if (valor) el.textContent = valor;
 });
 
 // Ano no rodapé
@@ -1328,9 +1385,11 @@ function setMenu(open) {
   header.classList.toggle('menu-open', open);
 }
 
-toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
-menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+if (toggle && menu) {
+  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+}
 
 // Animação de entrada: só anima o que ainda está abaixo da dobra,
 // então o primeiro quadro da página já aparece completo.
@@ -1354,66 +1413,69 @@ if ('IntersectionObserver' in window && !reduzMovimento) {
   });
 }
 
-// Máscara simples de telefone
-const tel = document.querySelector('input[name="whatsapp"]');
-tel.addEventListener('input', () => {
-  const d = tel.value.replace(/\D/g, '').slice(0, 11);
-  let v = d;
-  if (d.length > 2) v = `(${d.slice(0, 2)}) ${d.slice(2)}`;
-  if (d.length > 7) v = `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`;
-  tel.value = v;
-});
-
 // Formulário: valida e abre o WhatsApp com a mensagem pronta
 const form = document.getElementById('lead-form');
-const erro = form.querySelector('.form__error');
-const pronto = form.querySelector('.form__done');
-const enviar = document.getElementById('wa-enviar');
 
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
+if (form) {
+  const erro = form.querySelector('.form__error');
+  const pronto = form.querySelector('.form__done');
+  const enviar = document.getElementById('wa-enviar');
+  const tel = form.querySelector('input[name="whatsapp"]');
 
-  const obrigatorios = form.querySelectorAll('[required]');
-  let valido = true;
-  obrigatorios.forEach((campo) => {
-    const ok = campo.value.trim() !== '' && (campo.name !== 'whatsapp' || campo.value.replace(/\D/g, '').length >= 10);
-    campo.classList.toggle('is-invalid', !ok);
-    campo.setAttribute('aria-invalid', String(!ok));
-    if (!ok) valido = false;
+  // Máscara simples de telefone
+  tel.addEventListener('input', () => {
+    const d = tel.value.replace(/\D/g, '').slice(0, 11);
+    let v = d;
+    if (d.length > 2) v = `(${d.slice(0, 2)}) ${d.slice(2)}`;
+    if (d.length > 7) v = `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`;
+    tel.value = v;
   });
 
-  erro.hidden = valido;
-  if (!valido) {
-    form.querySelector('.is-invalid').focus();
-    return;
-  }
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
 
-  const dados = new FormData(form);
-  const interesses = dados.getAll('interesse');
-  const linhas = [
-    'Olá, AVO! Vim pelo site e quero uma proposta.',
-    '',
-    `*Nome:* ${dados.get('nome')}`,
-    `*WhatsApp:* ${dados.get('whatsapp')}`,
-    `*Negócio:* ${dados.get('empresa')}`,
-    `*Segmento:* ${dados.get('segmento')}`
-  ];
-  if (interesses.length) linhas.push(`*Interesse:* ${interesses.join(', ')}`);
-  if (dados.get('mensagem').trim()) linhas.push(`*Mensagem:* ${dados.get('mensagem').trim()}`);
+    const obrigatorios = form.querySelectorAll('[required]');
+    let valido = true;
+    obrigatorios.forEach((campo) => {
+      const ok = campo.value.trim() !== '' && (campo.name !== 'whatsapp' || campo.value.replace(/\D/g, '').length >= 10);
+      campo.classList.toggle('is-invalid', !ok);
+      campo.setAttribute('aria-invalid', String(!ok));
+      if (!ok) valido = false;
+    });
 
-  // Link real como garantia: alguns navegadores bloqueiam a janela automática
-  const link = whatsappLink(linhas.join('\n'));
-  enviar.href = link;
-  pronto.hidden = false;
-  window.open(link, '_blank', 'noopener');
-});
+    erro.hidden = valido;
+    if (!valido) {
+      form.querySelector('.is-invalid').focus();
+      return;
+    }
 
-form.addEventListener('input', (e) => {
-  if (e.target.classList.contains('is-invalid') && e.target.value.trim()) {
-    e.target.classList.remove('is-invalid');
-    e.target.removeAttribute('aria-invalid');
-  }
-});
+    const dados = new FormData(form);
+    const interesses = dados.getAll('interesse');
+    const linhas = [
+      'Olá, AVO! Vim pelo site e quero uma proposta.',
+      '',
+      `*Nome:* ${dados.get('nome')}`,
+      `*WhatsApp:* ${dados.get('whatsapp')}`,
+      `*Negócio:* ${dados.get('empresa')}`,
+      `*Segmento:* ${dados.get('segmento')}`
+    ];
+    if (interesses.length) linhas.push(`*Interesse:* ${interesses.join(', ')}`);
+    if (dados.get('mensagem').trim()) linhas.push(`*Mensagem:* ${dados.get('mensagem').trim()}`);
+
+    // Link real como garantia: alguns navegadores bloqueiam a janela automática
+    const link = whatsappLink(linhas.join('\n'));
+    enviar.href = link;
+    pronto.hidden = false;
+    window.open(link, '_blank', 'noopener');
+  });
+
+  form.addEventListener('input', (e) => {
+    if (e.target.classList.contains('is-invalid') && e.target.value.trim()) {
+      e.target.classList.remove('is-invalid');
+      e.target.removeAttribute('aria-invalid');
+    }
+  });
+}
 </script>
 </body>
 </html>

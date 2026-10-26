@@ -1,21 +1,25 @@
 #!/usr/bin/env python3
-"""Gera o avo-site.html: o site inteiro em um único arquivo.
+"""Gera as páginas do site em arquivos únicos, que abrem direto no navegador.
 
-CSS, JavaScript, fonte e favicon vão embutidos, então o arquivo abre
-direto no navegador (duplo clique), funciona sem internet e pode ser
-enviado por WhatsApp, e-mail ou pendrive.
+  index.html       -> avo-site.html
+  privacidade.html -> avo-privacidade.html
+
+CSS, JavaScript, fonte e favicon vão embutidos, então cada arquivo abre
+com duplo clique, funciona sem internet e pode ser enviado por WhatsApp,
+e-mail ou pendrive. Os links entre as páginas apontam para as versões
+geradas.
 
 Uso (na raiz do projeto):
     python3 tools/gerar-standalone.py
 
-Rode de novo sempre que editar index.html, CSS ou JS.
+Rode de novo sempre que editar o HTML, o CSS ou o JS.
 """
 import base64
 import pathlib
 import re
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-SAIDA = RAIZ / "avo-site.html"
+PAGINAS = {"index.html": "avo-site.html", "privacidade.html": "avo-privacidade.html"}
 
 
 def data_uri(caminho, mime):
@@ -29,24 +33,27 @@ def substituir(texto, antigo, novo):
     return texto.replace(antigo, novo)
 
 
-html = (RAIZ / "index.html").read_text(encoding="utf-8")
 css = (RAIZ / "assets/css/style.css").read_text(encoding="utf-8")
-js = (RAIZ / "assets/js/main.js").read_text(encoding="utf-8")
-
 css = substituir(css, 'url("../fonts/jost-latin.woff2")',
                  f'url("{data_uri("assets/fonts/jost-latin.woff2", "font/woff2")}")')
+js = (RAIZ / "assets/js/main.js").read_text(encoding="utf-8")
+favicon = data_uri("assets/img/favicon.svg", "image/svg+xml")
 
-html = re.sub(r'\s*<link rel="preload"[^>]*jost-latin\.woff2[^>]*>', "", html)
-html = substituir(html, 'href="assets/img/favicon.svg"',
-                  f'href="{data_uri("assets/img/favicon.svg", "image/svg+xml")}"')
-html = substituir(html, '<link rel="stylesheet" href="assets/css/style.css">',
-                  f"<style>\n{css}</style>")
-html = substituir(html, '<script src="assets/js/main.js"></script>',
-                  f"<script>\n{js}</script>")
+for origem, destino in PAGINAS.items():
+    html = (RAIZ / origem).read_text(encoding="utf-8")
+    html = re.sub(r'\s*<link rel="preload"[^>]*jost-latin\.woff2[^>]*>', "", html)
+    html = substituir(html, 'href="assets/img/favicon.svg"', f'href="{favicon}"')
+    html = substituir(html, '<link rel="stylesheet" href="assets/css/style.css">',
+                      f"<style>\n{css}</style>")
+    html = substituir(html, '<script src="assets/js/main.js"></script>',
+                      f"<script>\n{js}</script>")
+    for pagina, gerada in PAGINAS.items():
+        html = re.sub(rf'href="{re.escape(pagina)}(#[^"]*)?"', rf'href="{gerada}\1"', html)
 
-restante = re.findall(r'(?:src|href)="(assets/[^"]+)"', html)
-if restante:
-    raise SystemExit(f"Arquivos locais ainda referenciados: {restante}")
+    restante = re.findall(r'(?:src|href)="(assets/[^"]+)"', html)
+    if restante:
+        raise SystemExit(f"{origem}: arquivos locais ainda referenciados: {restante}")
 
-SAIDA.write_text(html, encoding="utf-8")
-print(f"Gerado {SAIDA.name} ({SAIDA.stat().st_size // 1024} KB)")
+    saida = RAIZ / destino
+    saida.write_text(html, encoding="utf-8")
+    print(f"Gerado {destino} ({saida.stat().st_size // 1024} KB)")
