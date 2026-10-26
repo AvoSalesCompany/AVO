@@ -10,8 +10,6 @@ const AVO_CONFIG = {
   mensagemPadrao: 'Olá, AVO! Vim pelo site e quero saber mais sobre as soluções para o meu negócio.'
 };
 
-document.documentElement.classList.remove('no-js');
-
 function whatsappLink(texto) {
   const base = AVO_CONFIG.whatsapp ? `https://wa.me/${AVO_CONFIG.whatsapp}` : 'https://wa.me/';
   return `${base}?text=${encodeURIComponent(texto)}`;
@@ -52,22 +50,26 @@ toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expande
 menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
-// Animação de entrada
-const reveals = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window) {
+// Animação de entrada: só anima o que ainda está abaixo da dobra,
+// então o primeiro quadro da página já aparece completo.
+const reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if ('IntersectionObserver' in window && !reduzMovimento) {
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       const el = entry.target;
       const siblings = Array.from(el.parentElement.children).filter((c) => c.classList.contains('reveal'));
       el.style.transitionDelay = `${Math.min(siblings.indexOf(el), 5) * 70}ms`;
-      el.classList.add('is-visible');
+      el.classList.remove('is-pending');
       io.unobserve(el);
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  reveals.forEach((el) => io.observe(el));
-} else {
-  reveals.forEach((el) => el.classList.add('is-visible'));
+
+  document.querySelectorAll('.reveal').forEach((el) => {
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    el.classList.add('is-pending');
+    io.observe(el);
+  });
 }
 
 // Máscara simples de telefone
@@ -83,6 +85,8 @@ tel.addEventListener('input', () => {
 // Formulário: valida e abre o WhatsApp com a mensagem pronta
 const form = document.getElementById('lead-form');
 const erro = form.querySelector('.form__error');
+const pronto = form.querySelector('.form__done');
+const enviar = document.getElementById('wa-enviar');
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
@@ -115,7 +119,11 @@ form.addEventListener('submit', (e) => {
   if (interesses.length) linhas.push(`*Interesse:* ${interesses.join(', ')}`);
   if (dados.get('mensagem').trim()) linhas.push(`*Mensagem:* ${dados.get('mensagem').trim()}`);
 
-  window.open(whatsappLink(linhas.join('\n')), '_blank', 'noopener');
+  // Link real como garantia: alguns navegadores bloqueiam a janela automática
+  const link = whatsappLink(linhas.join('\n'));
+  enviar.href = link;
+  pronto.hidden = false;
+  window.open(link, '_blank', 'noopener');
 });
 
 form.addEventListener('input', (e) => {

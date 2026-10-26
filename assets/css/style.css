@@ -57,7 +57,13 @@ a { color: inherit; }
 h1, h2, h3, h4 { margin: 0; line-height: 1.12; font-weight: 500; letter-spacing: -.01em; }
 p { margin: 0; }
 
-.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter); }
+.container {
+  width: 100%; max-width: 1200px; margin: 0 auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+
+[hidden] { display: none !important; }
 
 .skip-link {
   position: absolute; left: 16px; top: -60px; z-index: 100;
@@ -115,7 +121,8 @@ p { margin: 0; }
 /* ---------- Header ---------- */
 .header {
   position: fixed; inset: 0 0 auto; z-index: 50;
-  height: var(--header-h);
+  height: calc(var(--header-h) + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
   transition: background-color .3s ease, box-shadow .3s ease, height .3s ease;
 }
 .header.is-scrolled {
@@ -344,7 +351,6 @@ p { margin: 0; }
   transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
 }
 .card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: rgba(180, 118, 59, .4); }
-.card__num { position: absolute; top: 30px; right: 30px; font-size: 14px; font-weight: 600; color: var(--stone); letter-spacing: .08em; }
 .card__icon {
   display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 24px;
   border-radius: 16px; background: var(--espresso);
@@ -485,6 +491,12 @@ p { margin: 0; }
 
 .form__error { color: #B3452B; font-size: 14.5px; font-weight: 500; }
 .form__note { text-align: center; font-size: 13.5px; color: var(--stone); }
+.form__done {
+  display: grid; gap: 14px; padding: 20px; border-radius: var(--radius);
+  background: var(--sand-soft); border: 1px solid rgba(154, 94, 40, .3);
+}
+.form__done p { font-size: 15px; color: var(--ink-soft); }
+.form__done strong { color: var(--ink); }
 
 /* FAQ */
 .faq { background: var(--cream); }
@@ -547,7 +559,9 @@ p { margin: 0; }
 
 /* WhatsApp flutuante */
 .wa-float {
-  position: fixed; right: 22px; bottom: 22px; z-index: 40;
+  position: fixed; z-index: 40;
+  right: calc(22px + env(safe-area-inset-right, 0px));
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
   display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%;
   background: var(--copper-deep); color: #fff;
   box-shadow: 0 14px 30px -10px rgba(154, 94, 40, .8);
@@ -557,13 +571,13 @@ p { margin: 0; }
 .wa-float svg { width: 30px; height: 30px; fill: currentColor; }
 
 /* Animação de entrada */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
-.reveal.is-visible { opacity: 1; transform: none; }
-.no-js .reveal { opacity: 1; transform: none; }
+/* Só elementos abaixo da dobra ficam pendentes (o JS marca); o resto já nasce visível */
+.reveal { transition: opacity .8s ease, transform .8s ease; }
+.reveal.is-pending { opacity: 0; transform: translateY(24px); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal, .reveal.is-pending { opacity: 1; transform: none; transition: none; }
   .marquee__track, .mock-toast, .mock-metric { animation: none; }
   .marquee { overflow-x: auto; }
 }
@@ -582,7 +596,7 @@ p { margin: 0; }
   :root { --header-h: 68px; }
   .menu-toggle { display: block; }
   .nav {
-    position: fixed; inset: var(--header-h) 0 auto; z-index: 49;
+    position: fixed; inset: calc(var(--header-h) + env(safe-area-inset-top, 0px)) 0 auto; z-index: 49;
     flex-direction: column; align-items: stretch; gap: 0;
     padding: 8px 24px 24px; background: var(--cream); box-shadow: 0 20px 30px -20px rgba(38, 34, 28, .4);
     transform: translateY(-12px); opacity: 0; visibility: hidden;
@@ -648,5 +662,9 @@ p { margin: 0; }
   .final-cta .btn { width: 100%; }
   .footer__grid { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
   .footer__brand, .footer__col:last-child { grid-column: 1 / -1; }
-  .wa-float { width: 54px; height: 54px; right: 16px; bottom: 16px; }
+  .wa-float {
+    width: 54px; height: 54px;
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
 }
