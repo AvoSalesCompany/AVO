@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipos AVO — Estética automotiva</title>
+<meta name="description" content="Protótipos de sites, landing pages e atendimento automático criados pela AVO Soluções Digitais para 7 lojas de estética automotiva da Grande Porto Alegre.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1C1915">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E0DABA'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23B4763B' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Painel interno da AVO: paleta da marca AVO (areia, pedra, bronze, cobre). */
+:root{
+  --sand:#E0DABA; --cream:#F5F2E6; --stone:#807A6E; --bronze:#977E56; --copper:#B4763B;
+  --copper-deep:#9A5E28; --ink:#26221C; --ink-soft:#4E483E; --espresso:#1C1915;
+  --line:rgba(38,34,28,.12); --radius:22px;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:"Jost",system-ui,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--copper);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:16px;top:-60px;background:var(--ink);color:var(--cream);padding:10px 16px;border-radius:10px;z-index:9}
+.skip:focus{top:12px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* Topo */
+header{background:var(--espresso);color:var(--cream);padding:52px 0 60px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:56px solid rgba(180,118,59,.18)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.2em;font-size:13px;text-transform:uppercase;color:var(--sand)}
+.brand svg{width:34px;height:34px}
+h1{font-size:clamp(32px,5.4vw,56px);font-weight:500;line-height:1.08;margin:22px 0 14px;max-width:800px;letter-spacing:-.01em}
+h1 span{background:linear-gradient(90deg,#B5AE9E,#C2A57A 45%,#D08B4A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:660px;color:#CFC8B4;font-size:18px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{border:1px solid rgba(224,218,186,.25);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--sand)}
+
+/* Lista de lojas */
+main{padding:44px 0 72px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 22px;font-size:15px;color:var(--ink-soft)}
+.legend b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px 22px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;box-shadow:0 18px 40px -28px rgba(38,34,28,.45);transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 26px 50px -26px rgba(38,34,28,.5)}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:7px;background:var(--c)}
+.top{display:flex;align-items:center;gap:14px}
+.mark{flex:none;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:18px;color:#fff;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.num{font-size:12.5px;font-weight:600;letter-spacing:.16em;color:var(--stone);text-transform:uppercase}
+.card h2{margin:2px 0 0;font-size:25px;font-weight:600;line-height:1.12}
+.where{color:var(--ink-soft);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--cream);border:1px solid var(--line)}
+.tag--star{background:#FFF6E0;border-color:#F0DFAF}
+.did{margin:0;padding:14px 16px;border-radius:14px;background:var(--cream);list-style:none;display:grid;gap:6px;font-size:15px;color:var(--ink-soft)}
+.did li{display:flex;gap:9px}
+.did li::before{content:"";flex:none;width:7px;height:7px;margin-top:9px;border-radius:50%;background:var(--copper)}
+.did-title{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--copper-deep);margin:4px 0 -6px}
+.actions{display:grid;gap:10px;margin-top:auto;padding-top:4px}
+.btn{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:14px;font-weight:600;font-size:15.5px;text-decoration:none;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .15s ease}
+.btn:hover{transform:translateX(2px)}
+.btn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn .ico{display:flex;align-items:center;gap:10px}
+.btn--main{background:var(--copper-deep);color:#fff}
+.btn--main:hover{background:#80491b}
+.btn--wa{background:#E9F6EE;color:#14532D;border:1.5px solid #BFE3CC}
+.btn--wa:hover{border-color:#1FA855}
+.btn--sys{background:var(--espresso);color:var(--sand)}
+.btn--sys:hover{background:#000}
+.btn.is-pending{opacity:.55;pointer-events:none;filter:grayscale(.6)}
+.btn.is-pending::after{content:"em produção";position:absolute;right:46px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.readme{align-self:flex-start;font-size:14px;color:var(--stone);text-decoration:underline;text-underline-offset:3px}
+/* Andamento */
+.summary{display:grid;grid-template-columns:auto 1fr;gap:18px 26px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin:0 0 26px;box-shadow:0 18px 40px -30px rgba(38,34,28,.45)}
+.big{font-size:clamp(40px,7vw,58px);font-weight:600;line-height:1;color:var(--copper-deep)}
+.big small{display:block;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);margin-top:6px}
+.counts{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--ink-soft);margin-top:12px}
+.counts b{color:var(--ink)}
+.bar{height:10px;border-radius:999px;background:var(--cream);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--bronze),var(--copper));transition:width .8s ease}
+.prog{display:grid;gap:8px}
+.prog-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pct{font-weight:700;font-size:15px}
+.badge{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:#EEE9DA;color:var(--ink-soft)}
+.badge[data-s="feito"]{background:#DFF3E6;color:#14532D}
+.badge[data-s="fazendo"]{background:#FFF1D6;color:#7A4A0B}
+.prog[data-s="feito"] .bar i{background:linear-gradient(90deg,#3FAE6A,#1F8F4E)}
+@media (max-width:560px){.summary{grid-template-columns:1fr}}
+.out{margin-top:36px;padding:22px 24px;border-radius:var(--radius);border:1px dashed rgba(38,34,28,.25);color:var(--ink-soft)}
+.out strong{color:var(--ink)}
+footer{padding:28px 0 40px;color:var(--stone);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:420px){.grid{grid-template-columns:1fr}.card{padding:24px 18px 20px}}
+@media (prefers-reduced-motion:reduce){.card,.btn{transition:none}.card:hover,.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#lojas">Pular para as lojas</a>
+
+<!-- Ícones reutilizados -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-page" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h3M8 16h6M15 13h1"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="../" style="text-decoration:none" title="Voltar ao site da AVO">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#E0DABA"/><circle cx="32" cy="32" r="17" fill="none" stroke="#B4763B" stroke-width="5"/></svg>
+      AVO Soluções Digitais
+    </a>
+    <h1>Protótipos para <span>7 lojas de estética automotiva</span> da Grande Porto Alegre</h1>
+    <p class="lead">Cada loja tem um site ou landing page com identidade visual própria e uma demonstração do atendimento automático no WhatsApp, pronta para apresentar ao dono. Clique no botão para entrar em cada um.</p>
+    <div class="meta">
+      <span class="chip">Montado em 09/12/2026</span>
+      <span class="chip">Dados reais do Google e do Instagram</span>
+      <span class="chip">Preços marcados como exemplo</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="lojas">
+  <p class="legend"><span><b>Site</b>: várias seções e menu</span><span><b>Landing page</b>: uma página com um objetivo</span><span><b>Demo do WhatsApp</b>: simulação do atendimento automático</span><span><b>Sistema da loja</b>: painel com login para o dono e os funcionários</span></p>
+
+  <section class="summary" aria-label="Andamento geral">
+    <div class="big"><span id="pct-total">14%</span><small>concluído</small></div>
+    <div>
+      <div class="bar" aria-hidden="true"><i id="bar-total" style="width:14%"></i></div>
+      <div class="counts"><span><b id="n-feito">0</b> concluídas</span><span><b id="n-fazendo">3</b> em produção</span><span><b id="n-afazer">4</b> a fazer</span><span>Cada loja: parte do cliente, demo do WhatsApp, sistema da loja e LEIA-ME</span></div>
+    </div>
+  </section>
+
+  <div class="grid">
+
+    <article class="card" style="--c:#14707A">
+      <div class="top"><div class="mark" aria-hidden="true">JR</div><div><div class="num">01 · Landing page</div><h2>Lavagem Automotiva JR</h2></div></div>
+      <div class="where">Porto Alegre · Petrópolis · Av. Protásio Alves, 3654</div>
+      <div class="prog" data-snapshot="2"><div class="prog-head"><span class="badge">Em produção</span><span class="pct">50%</span></div><div class="bar"><i style="width:50%"></i></div></div>
+      <div class="row"><span class="tag tag--star">★ 5,0 · 919 avaliações</span><span class="tag">Sem site, telefone ou Instagram</span></div>
+      <p class="did-title">O que fizemos</p>
+      <ul class="did">
+        <li>Identidade visual criada do zero (a loja não tem logo)</li>
+        <li>Landing page com preços, horários, plano mensal e aviso de dia de chuva</li>
+        <li>Robô do WhatsApp que avisa quando chove e sugere o horário com menos fila</li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn--main" data-check href="01-lavagem-jr/landing-page/"><span class="ico"><svg><use href="#i-page"/></svg>Entrar na landing page</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--wa" data-check href="01-lavagem-jr/whatsapp/"><span class="ico"><svg><use href="#i-chat"/></svg>Entrar na demo do WhatsApp</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--sys" data-check href="01-lavagem-jr/sistema/"><span class="ico"><svg><use href="#i-panel"/></svg>Entrar no sistema da loja</span><svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <a class="readme" href="01-lavagem-jr/LEIA-ME.md">LEIA-ME</a>
+    </article>
+
+    <article class="card" style="--c:linear-gradient(135deg,#F7B733,#F0661A)">
+      <div class="top"><div class="mark" aria-hidden="true">LF</div><div><div class="num">02 · Landing page + agendamento</div><h2>Lave No Forte</h2></div></div>
+      <div class="where">Porto Alegre · Vila Ipiranga · R. Pq. dos Nativos, 101</div>
+      <div class="prog" data-snapshot="0"><div class="prog-head"><span class="badge">A fazer</span><span class="pct">0%</span></div><div class="bar"><i style="width:0%"></i></div></div>
+      <div class="row"><span class="tag tag--star">★ 4,6 · 799 avaliações</span><span class="tag">Só Instagram</span></div>
+      <p class="did-title">O que fizemos</p>
+      <ul class="did">
+        <li>Visual preto com a chama dourada e laranja da logo</li>
+        <li>Landing page com agendamento em passos que fecha no WhatsApp</li>
+        <li>Robô do WhatsApp que agenda, confirma e oferece adicionais</li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn--main" data-check href="02-lave-no-forte/landing-page/"><span class="ico"><svg><use href="#i-page"/></svg>Entrar na landing page</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--wa" data-check href="02-lave-no-forte/whatsapp/"><span class="ico"><svg><use href="#i-chat"/></svg>Entrar na demo do WhatsApp</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--sys" data-check href="02-lave-no-forte/sistema/"><span class="ico"><svg><use href="#i-panel"/></svg>Entrar no sistema da loja</span><svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <a class="readme" href="02-lave-no-forte/LEIA-ME.md">LEIA-ME</a>
+    </article>
+
+    <article class="card" style="--c:#1F8BFF">
+      <div class="top"><div class="mark" aria-hidden="true">LF</div><div><div class="num">03 · Site</div><h2>Lavagem da Família</h2></div></div>
+      <div class="where">Porto Alegre · Passo d'Areia · Av. Assis Brasil, 4141</div>
+      <div class="prog" data-snapshot="0"><div class="prog-head"><span class="badge">A fazer</span><span class="pct">0%</span></div><div class="bar"><i style="width:0%"></i></div></div>
+      <div class="row"><span class="tag tag--star">★ 4,8 · 481 avaliações</span><span class="tag">Aberta 24h</span></div>
+      <p class="did-title">O que fizemos</p>
+      <ul class="did">
+        <li>Visual azul-marinho e cromado da logo, com o 24h em destaque</li>
+        <li>Site completo com preços, plano mensal e plano família</li>
+        <li>Robô do WhatsApp que atende e agenda até de madrugada</li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn--main" data-check href="03-lavagem-da-familia/site/"><span class="ico"><svg><use href="#i-globe"/></svg>Entrar no site</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--wa" data-check href="03-lavagem-da-familia/whatsapp/"><span class="ico"><svg><use href="#i-chat"/></svg>Entrar na demo do WhatsApp</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--sys" data-check href="03-lavagem-da-familia/sistema/"><span class="ico"><svg><use href="#i-panel"/></svg>Entrar no sistema da loja</span><svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <a class="readme" href="03-lavagem-da-familia/LEIA-ME.md">LEIA-ME</a>
+    </article>
+
+    <article class="card" style="--c:#D3152A">
+      <div class="top"><div class="mark" aria-hidden="true">MAP</div><div><div class="num">04 · Site</div><h2>MAP Personal Car</h2></div></div>
+      <div class="where">Porto Alegre · São Sebastião · Av. Nemoto, 316</div>
+      <div class="prog" data-snapshot="0"><div class="prog-head"><span class="badge">A fazer</span><span class="pct">0%</span></div><div class="bar"><i style="width:0%"></i></div></div>
+      <div class="row"><span class="tag tag--star">★ 5,0 · 210 avaliações</span><span class="tag">Google leva ao Instagram</span></div>
+      <p class="did-title">O que fizemos</p>
+      <ul class="did">
+        <li>Visual de luxo, estilo revista, com a pincelada vermelha da logo</li>
+        <li>Site com antes/depois, pacotes e diagnóstico da pintura</li>
+        <li>Robô do WhatsApp em tom de concierge, que recomenda o pacote</li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn--main" data-check href="04-map-personal-car/site/"><span class="ico"><svg><use href="#i-globe"/></svg>Entrar no site</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--wa" data-check href="04-map-personal-car/whatsapp/"><span class="ico"><svg><use href="#i-chat"/></svg>Entrar na demo do WhatsApp</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--sys" data-check href="04-map-personal-car/sistema/"><span class="ico"><svg><use href="#i-panel"/></svg>Entrar no sistema da loja</span><svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <a class="readme" href="04-map-personal-car/LEIA-ME.md">LEIA-ME</a>
+    </article>
+
+    <article class="card" style="--c:#E3262E">
+      <div class="top"><div class="mark" aria-hidden="true">//</div><div><div class="num">05 · Landing page</div><h2>Auto Limpo</h2></div></div>
+      <div class="where">Porto Alegre · Rubem Berta · Av. Bernardino Silveira Amorim, 3885</div>
+      <div class="prog" data-snapshot="0"><div class="prog-head"><span class="badge">A fazer</span><span class="pct">0%</span></div><div class="bar"><i style="width:0%"></i></div></div>
+      <div class="row"><span class="tag tag--star">★ 5,0 · 203 avaliações</span><span class="tag">Sem site</span></div>
+      <p class="did-title">O que fizemos</p>
+      <ul class="did">
+        <li>Visual claro e minimalista com as barras "//" da logo</li>
+        <li>Landing page com o passo a passo da lavagem e simulador de preço</li>
+        <li>Robô do WhatsApp que monta o orçamento por extras</li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn--main" data-check href="05-auto-limpo/landing-page/"><span class="ico"><svg><use href="#i-page"/></svg>Entrar na landing page</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--wa" data-check href="05-auto-limpo/whatsapp/"><span class="ico"><svg><use href="#i-chat"/></svg>Entrar na demo do WhatsApp</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--sys" data-check href="05-auto-limpo/sistema/"><span class="ico"><svg><use href="#i-panel"/></svg>Entrar no sistema da loja</span><svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <a class="readme" href="05-auto-limpo/LEIA-ME.md">LEIA-ME</a>
+    </article>
+
+    <article class="card" style="--c:#E10600">
+      <div class="top"><div class="mark" aria-hidden="true">JC</div><div><div class="num">06 · Site</div><h2>JAN CAR</h2></div></div>
+      <div class="where">São Leopoldo · Santa Teresa · confirmar o endereço novo</div>
+      <div class="prog" data-snapshot="1"><div class="prog-head"><span class="badge">Em produção</span><span class="pct">25%</span></div><div class="bar"><i style="width:25%"></i></div></div>
+      <div class="row"><span class="tag">Só com hora marcada</span><span class="tag">Google leva ao Instagram</span></div>
+      <p class="did-title">O que fizemos</p>
+      <ul class="did">
+        <li>Visual de automobilismo, com o emblema preto e vermelho da logo</li>
+        <li>Site com agenda de horários, quiz de polimento e antes/depois</li>
+        <li>Robô do WhatsApp estilo equipe de box, que reserva o horário</li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn--main" data-check href="06-jan-car/site/"><span class="ico"><svg><use href="#i-globe"/></svg>Entrar no site</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--wa" data-check href="06-jan-car/whatsapp/"><span class="ico"><svg><use href="#i-chat"/></svg>Entrar na demo do WhatsApp</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--sys" data-check href="06-jan-car/sistema/"><span class="ico"><svg><use href="#i-panel"/></svg>Entrar no sistema da loja</span><svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <a class="readme" href="06-jan-car/LEIA-ME.md">LEIA-ME</a>
+    </article>
+
+    <article class="card" style="--c:#0E8FA6">
+      <div class="top"><div class="mark" aria-hidden="true">KM</div><div><div class="num">07 · Site</div><h2>KM Center</h2></div></div>
+      <div class="where">Novo Hamburgo · Hamburgo Velho · Av. Victor Hugo Kunz, 839</div>
+      <div class="prog" data-snapshot="1"><div class="prog-head"><span class="badge">Em produção</span><span class="pct">25%</span></div><div class="bar"><i style="width:25%"></i></div></div>
+      <div class="row"><span class="tag tag--star">★ 5,0 · 100 avaliações</span><span class="tag">Marca espalhada em 2 perfis</span></div>
+      <p class="did-title">O que fizemos</p>
+      <ul class="did">
+        <li>Visual preto e ciano da logo, com cara de laboratório técnico</li>
+        <li>Site que junta a marca e separa automotivo e residencial (sofás)</li>
+        <li>Robô do WhatsApp com duas trilhas: carro e sofá</li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn--main" data-check href="07-km-center/site/"><span class="ico"><svg><use href="#i-globe"/></svg>Entrar no site</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--wa" data-check href="07-km-center/whatsapp/"><span class="ico"><svg><use href="#i-chat"/></svg>Entrar na demo do WhatsApp</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--sys" data-check href="07-km-center/sistema/"><span class="ico"><svg><use href="#i-panel"/></svg>Entrar no sistema da loja</span><svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <a class="readme" href="07-km-center/LEIA-ME.md">LEIA-ME</a>
+    </article>
+
+  </div>
+
+  <div class="out"><strong>Fora desta rodada: Stopbox.</strong> Já tem site completo (stopboxpoa.com.br). O único problema é a ficha do Google, que aponta para um Instagram antigo fora do ar.</div>
+</main>
+
+<footer>
+  <div class="wrap">Uso interno da AVO Soluções Digitais. Os protótipos não são sites oficiais das lojas.</div>
+</footer>
+
+<script>
+/* Andamento de cada loja: 4 entregas (parte do cliente, demo do WhatsApp, sistema da loja, LEIA-ME).
+   Num servidor, confere os arquivos e atualiza sozinho; aberto direto do disco, usa a foto de data-snapshot. */
+(function(){
+  var TOTAL = 4, cards = [].slice.call(document.querySelectorAll('.card'));
+  function pintar(card, feitos){
+    var prog = card.querySelector('.prog'), pct = Math.round(feitos / TOTAL * 100);
+    var s = feitos >= TOTAL ? 'feito' : feitos > 0 ? 'fazendo' : 'afazer';
+    prog.dataset.s = s; prog.dataset.feitos = feitos;
+    var b = prog.querySelector('.badge'); b.dataset.s = s;
+    b.textContent = s === 'feito' ? 'Concluída · pronta para publicar' : s === 'fazendo' ? 'Em produção' : 'A fazer';
+    prog.querySelector('.pct').textContent = pct + '%';
+    prog.querySelector('.bar i').style.width = pct + '%';
+  }
+  function resumo(){
+    var soma = 0, n = {feito:0, fazendo:0, afazer:0};
+    cards.forEach(function(c){ var p = c.querySelector('.prog'); soma += +p.dataset.feitos; n[p.dataset.s]++; });
+    var pct = Math.round(soma / (cards.length * TOTAL) * 100);
+    document.getElementById('pct-total').textContent = pct + '%';
+    document.getElementById('bar-total').style.width = pct + '%';
+    document.getElementById('n-feito').textContent = n.feito;
+    document.getElementById('n-fazendo').textContent = n.fazendo;
+    document.getElementById('n-afazer').textContent = n.afazer;
+  }
+  cards.forEach(function(c){ pintar(c, +c.querySelector('.prog').dataset.snapshot || 0); });
+  resumo();
+  if (!/^https?:$/.test(location.protocol)) return;
+  cards.forEach(function(c){
+    var links = [].slice.call(c.querySelectorAll('a[data-check], a.readme'));
+    Promise.all(links.map(function(a){
+      return fetch(a.getAttribute('href'), {cache:'no-store'}).then(function(r){ return r.ok; }).catch(function(){ return null; });
+    })).then(function(res){
+      if (res.some(function(x){ return x === null; })) return; /* sem como conferir: mantém a foto */
+      res.forEach(function(ok, i){
+        var a = links[i];
+        if (!ok && a.classList.contains('btn')) { a.classList.add('is-pending'); a.setAttribute('aria-disabled','true'); }
+      });
+      pintar(c, res.filter(Boolean).length);
+      resumo();
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAN CAR Estética Automotiva · São Leopoldo · Polimento técnico com hora marcada</title>
+<meta name="description" content="JAN CAR Estética Automotiva em São Leopoldo (RS): polimento técnico especializado, higienização interna, lavagem técnica, polimento de faróis, martelinho e motos. Atendimento só com hora marcada.">
+<meta name="theme-color" content="#0D0D0F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230D0D0F' stroke='%23E10600' stroke-width='4'/%3E%3Cpath d='M12 30c1-2 3-3 6-3l7-1c3-3 6-5 11-5 4 0 7 2 10 4l5 1c2 1 3 2 3 4z' fill='%23E10600'/%3E%3Ctext x='32' y='48' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='16' fill='white' text-anchor='middle'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,600&family=Russo+One&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js");</script>
+
+<script>
+/* =====================================================================
+   DADOS DA LOJA E VALORES — troque tudo AQUI (o site inteiro lê daqui)
+   ===================================================================== */
+const LOJA = {
+  nome: "JAN CAR",
+  nomeCompleto: "JAN CAR Estética Automotiva",
+  whatsapp: "5551981616194",            // (51) 98161-6194
+  telefone: "(51) 98161-6194",
+  // ATENÇÃO: endereço do Google (conferido em 09/12/2026). Em 29/08/2026 a loja postou
+  // "A Jan Car está de endereço novo!" -> CONFIRMAR com a loja e trocar só esta linha.
+  endereco: "R. Rocha Pombo, 160 - Santa Teresa, São Leopoldo - RS, 93020-190",
+  enderecoCurto: "R. Rocha Pombo, 160 · Santa Teresa",
+  cidade: "São Leopoldo · RS · 93020-190",
+  // Deixe "" para esconder o aviso quando o endereço estiver confirmado:
+  avisoEndereco: "A JAN CAR anunciou endereço novo. Antes de vir, confirme pelo mapa ou no WhatsApp.",
+  horario: "Só com hora marcada · fecha às 19h",
+  diasInfo: "Dias de atendimento: confirme no WhatsApp",
+  pagamento: "Pix, cartão de débito e cartão de crédito",   // EXEMPLO — confirmar
+  instagram: "jan.carauto",
+  diasAgenda: [1, 2, 3, 4, 5, 6],                             // EXEMPLO (seg a sáb) — dias reais não confirmados
+  horariosAgenda: ["08:00", "09:30", "11:00", "13:30", "15:00", "16:30"] // EXEMPLO
+};
+
+/* VALORES DE EXEMPLO — a JAN CAR não divulga preços. Trocar pelos valores reais. */
+const PRECOS = {
+  portes: { hatch: "Hatch", seda: "Sedã", suv: "SUV / Picape", moto: "Moto" },
+  servicos: {
+    lavagem:      { nome: "Lavagem técnica",      tempo: "2 h",           preco: { hatch: 90,   seda: 110,  suv: 140,  moto: 70 } },
+    tecnico:      { nome: "Polimento técnico",    tempo: "4 a 5 h",       preco: { hatch: 450,  seda: 520,  suv: 620,  moto: 250 } },
+    corretivo:    { nome: "Polimento corretivo",  tempo: "1 dia",         preco: { hatch: 750,  seda: 850,  suv: 990,  moto: 400 } },
+    espelhamento: { nome: "Espelhamento",         tempo: "1 a 2 dias",    preco: { hatch: 1100, seda: 1250, suv: 1450, moto: null } },
+    higienizacao: { nome: "Higienização interna", tempo: "5 a 6 h",       preco: { hatch: 250,  seda: 290,  suv: 350,  moto: null } },
+    farois:       { nome: "Polimento de faróis",  tempo: "1 h",           preco: { hatch: 150,  seda: 150,  suv: 170,  moto: 90 } },
+    martelinho:   { nome: "Martelinho de ouro",   tempo: "sob avaliação", preco: { hatch: 150,  seda: 150,  suv: 150,  moto: null }, aPartir: true }
+  }
+};
+const PACOTES = [
+  { id: "treino", tag: "Q1", nome: "Treino livre",  itens: ["lavagem", "farois"], desconto: 0.10,
+    frase: "Pra manter o carro afiado entre uma correção e outra." },
+  { id: "pole",   tag: "Q2", nome: "Pole position", itens: ["lavagem", "tecnico", "higienizacao"], desconto: 0.12, destaque: true,
+    frase: "Brilho de volta por fora e interior zerado por dentro." },
+  { id: "podio",  tag: "Q3", nome: "Pódio espelho", itens: ["lavagem", "espelhamento", "higienizacao", "farois"], desconto: 0.15,
+    frase: "Correção completa, interior limpo e faróis cristalinos. Sai pronto pra foto." }
+];
+</script>
+
+<style>
+/* ==========================================================================
+   JAN CAR · Estética Automotiva — protótipo AVO Soluções Digitais
+   CONCEITO: "PIT STOP / BOX" — a loja tratada como box de equipe de corrida.
+   Fibra de carbono em CSS, cortes diagonais, faixas de corrida, luzes de
+   largada no herói, torre de cronometragem nos serviços, rádio da equipe
+   nas avaliações e a agenda como GRID DE LARGADA (hora marcada).
+   PALETA (da logo): preto #0D0D0F · vermelho corrida #E10600 · branco #FFF ·
+   cinza aço #8A8F98 · carbono #16171B · vermelho-texto #FF3B2F (contraste AA)
+   TIPOS: Russo One (títulos, placas, números) + Chakra Petch (texto técnico)
+   ========================================================================== */
+:root{
+  --preto:#0D0D0F;
+  --carbono:#16171B;
+  --carbono-2:#1D1F24;
+  --carbono-3:#272A31;
+  --vermelho:#E10600;
+  --vermelho-esc:#A80400;
+  --vermelho-txt:#FF3B2F;
+  --branco:#FFFFFF;
+  --gelo:#ECEDEF;
+  --aco:#8A8F98;
+  --aco-claro:#B6BAC2;
+  --linha:rgba(255,255,255,.09);
+  --linha-forte:rgba(255,255,255,.2);
+  --f-display:"Russo One","Chakra Petch",system-ui,sans-serif;
+  --f-texto:"Chakra Petch",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --skew:-12deg;
+  --max:1200px;
+  --topo-h:68px;
+  --ease:cubic-bezier(.2,.75,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--preto);color:var(--gelo);font-family:var(--f-texto);font-size:1.0625rem;line-height:1.6;overflow-x:hidden;overflow-x:clip}
+body.trava{overflow:hidden}
+img,svg{max-width:100%}
+a{color:inherit}
+p{margin:0 0 1em}
+h1,h2,h3,h4{margin:0;font-weight:400;line-height:1.05}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--vermelho-txt);outline-offset:3px}
+[id]{scroll-margin-top:calc(var(--topo-h) + 16px)}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{width:min(100% - 40px,var(--max));margin-inline:auto}
+
+/* pular para o conteúdo */
+.pular{position:absolute;left:12px;top:-80px;z-index:100;background:var(--vermelho);color:#fff;padding:12px 18px;font-weight:700;text-decoration:none;transition:top .2s}
+.pular:focus{top:12px}
+
+/* ===== faixa de demonstração ===== */
+.faixa-demo{position:relative;z-index:51;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:7px 16px 9px;background:#08080a;color:var(--aco-claro);font-size:.78rem;line-height:1.35;text-align:center;letter-spacing:.02em}
+.faixa-demo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:conic-gradient(#fff 25%,#0D0D0F 0 50%,#fff 0 75%,#0D0D0F 0) 0 0/6px 6px;opacity:.5}
+.faixa-demo b{display:inline-block;padding:2px 8px;background:var(--vermelho);color:#fff;font-size:.68rem;letter-spacing:.14em;transform:skewX(var(--skew))}
+
+/* ===== botões ===== */
+.btn{--bg:var(--vermelho);--fg:#fff;--bd:var(--vermelho);position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.5em;background:var(--bg);color:var(--fg);border:2px solid var(--bd);font:700 .9rem/1.1 var(--f-texto);letter-spacing:.09em;text-transform:uppercase;text-decoration:none;cursor:pointer;transform:skewX(var(--skew));transition:background .2s,color .2s,box-shadow .25s var(--ease),transform .25s var(--ease);overflow:hidden;text-align:center}
+.btn>span{display:inline-flex;align-items:center;gap:.6em;transform:skewX(calc(var(--skew) * -1))}
+.btn svg{width:1.15em;height:1.15em;flex:none}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:translateX(0);transition:transform .6s var(--ease);pointer-events:none}
+.btn:hover::after{transform:translateX(420%)}
+.btn:hover{box-shadow:6px 6px 0 0 var(--branco);transform:skewX(var(--skew)) translate(-2px,-2px)}
+.btn:active{box-shadow:2px 2px 0 0 var(--branco);transform:skewX(var(--skew)) translate(0,0)}
+.btn--ghost{--bg:transparent;--fg:#fff;--bd:rgba(255,255,255,.55)}
+.btn--ghost:hover{--bg:#fff;--fg:var(--preto);box-shadow:6px 6px 0 0 var(--vermelho)}
+.btn--branco{--bg:#fff;--fg:var(--preto);--bd:#fff}
+.btn--branco:hover{box-shadow:6px 6px 0 0 var(--preto)}
+.btn--sm{min-height:42px;padding:0 1.1em;font-size:.78rem}
+.btn--bloco{width:100%}
+
+/* ===== tipografia de seção ===== */
+.secao{position:relative;padding:clamp(76px,10vw,132px) 0}
+.secao--alt{background:var(--carbono)}
+.secao--alt::before,.secao--alt::after{content:"";position:absolute;left:0;right:0;height:clamp(24px,4vw,56px);background:var(--preto);pointer-events:none}
+.secao--alt::before{top:-1px;clip-path:polygon(0 0,100% 0,0 100%)}
+.secao--alt::after{bottom:-1px;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 18px;color:var(--vermelho-txt);font:700 .78rem/1 var(--f-texto);letter-spacing:.2em;text-transform:uppercase}
+.eyebrow .num{display:inline-grid;place-items:center;min-width:40px;height:26px;padding:0 8px;background:var(--vermelho);color:#fff;font:400 .85rem/1 var(--f-display);letter-spacing:.04em;transform:skewX(var(--skew))}
+.eyebrow .num>i{font-style:normal;transform:skewX(12deg)}
+.sec-cab{max-width:760px;margin-bottom:clamp(36px,5vw,60px)}
+.sec-cab h2,.h2{font-family:var(--f-display);font-size:clamp(2rem,1.1rem + 3.6vw,3.5rem);line-height:1.02;text-transform:uppercase;letter-spacing:.005em;color:#fff}
+.sec-cab h2 em,.h2 em{font-style:normal;color:var(--vermelho-txt)}
+.sec-cab h2::after{content:"";display:block;width:92px;height:6px;margin-top:22px;background:linear-gradient(90deg,var(--vermelho) 0 70%,transparent 70% 78%,#fff 78%);transform:skewX(-30deg)}
+.sec-cab p{margin-top:20px;color:var(--aco-claro);font-size:1.08rem;max-width:620px}
+.selo-ex{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid rgba(255,255,255,.25);background:repeating-linear-gradient(-45deg,rgba(225,6,0,.22) 0 6px,transparent 6px 12px);color:#fff;font:700 .66rem/1.2 var(--f-texto);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;vertical-align:middle}
+
+/* ===== carbono ===== */
+.carbono{background-color:#111215;background-image:
+  linear-gradient(27deg,#0d0e10 5px,transparent 5px),
+  linear-gradient(207deg,#0d0e10 5px,transparent 5px),
+  linear-gradient(27deg,#18191d 5px,transparent 5px),
+  linear-gradient(207deg,#18191d 5px,transparent 5px),
+  linear-gradient(90deg,#141518 10px,transparent 10px),
+  linear-gradient(#16171a 25%,#121316 25%,#121316 50%,transparent 50%,transparent 75%,#1a1b1f 75%,#1a1b1f);
+  background-size:20px 20px;background-position:0 5px,10px 0,0 10px,10px 5px,0 0,0 0}
+
+/* ===== topo ===== */
+.topo{position:sticky;top:0;z-index:50;background:rgba(13,13,15,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--linha)}
+.topo__in{display:flex;align-items:center;gap:14px;height:var(--topo-h);width:min(100% - 28px,1280px);margin-inline:auto}
+.marca{display:flex;align-items:center;gap:10px;margin-right:auto;color:#fff;text-decoration:none}
+.marca__emb{width:46px;height:46px;flex:none;transition:transform .5s var(--ease)}
+.marca:hover .marca__emb{transform:rotate(-12deg)}
+.marca__txt b{display:block;font:400 1.15rem/1 var(--f-display);letter-spacing:.05em}
+.marca__txt small{display:block;margin-top:4px;color:var(--vermelho-txt);font:700 .6rem/1 var(--f-texto);letter-spacing:.2em;text-transform:uppercase}
+.nav{display:none}
+.nav ul{display:flex;gap:2px;margin:0;padding:0;list-style:none}
+.nav a{position:relative;display:block;padding:10px 11px;color:var(--aco-claro);font:600 .8rem/1 var(--f-texto);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:color .2s}
+.nav a::after{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:3px;background:var(--vermelho);transform:scaleX(0) skewX(-30deg);transform-origin:left;transition:transform .3s var(--ease)}
+.nav a:hover,.nav a.ativo{color:#fff}
+.nav a:hover::after,.nav a.ativo::after{transform:scaleX(1) skewX(-30deg)}
+.topo__cta{display:none}
+.menu-btn{display:grid;place-content:center;gap:5px;width:46px;height:46px;padding:0;background:var(--carbono-2);border:1px solid var(--linha-forte);cursor:pointer}
+.menu-btn span{display:block;width:22px;height:2px;background:#fff;transition:transform .3s var(--ease),opacity .2s}
+.menu-btn span:nth-child(2){width:14px;margin-left:8px;background:var(--vermelho)}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.volta{position:absolute;left:0;right:0;bottom:-1px;height:3px;pointer-events:none}
+.volta i{display:block;height:100%;background:linear-gradient(90deg,var(--vermelho),var(--vermelho-txt));transform-origin:left;transform:scaleX(0)}
+@media (min-width:640px){.topo__cta{display:inline-flex}}
+@media (min-width:1160px){.nav{display:block}.menu-btn{display:none}}
+
+.menu-movel{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;padding:calc(var(--topo-h) + 56px) 24px 32px;overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(-14px);transition:opacity .3s,transform .35s var(--ease),visibility 0s .35s}
+.menu-movel.aberto{visibility:visible;opacity:1;transform:none;transition:opacity .3s,transform .35s var(--ease)}
+.menu-movel::before{content:"";position:absolute;top:0;bottom:0;right:28px;width:44px;background:linear-gradient(90deg,var(--vermelho) 0 55%,transparent 55% 70%,#fff 70% 80%,transparent 80%);transform:skewX(-14deg);opacity:.9;pointer-events:none}
+.menu-movel ol{position:relative;margin:0 0 28px;padding:0;list-style:none;counter-reset:m}
+.menu-movel li{counter-increment:m;border-bottom:1px solid var(--linha)}
+.menu-movel a{display:flex;align-items:baseline;gap:14px;padding:13px 0;color:#fff;font:400 clamp(1.5rem,6vw,2rem)/1.1 var(--f-display);text-transform:uppercase;text-decoration:none}
+.menu-movel a::before{content:counter(m,decimal-leading-zero);color:var(--vermelho-txt);font:700 .8rem var(--f-texto);letter-spacing:.1em}
+.menu-movel a:hover{color:var(--vermelho-txt)}
+.menu-movel__rodape{position:relative;margin-top:auto;color:var(--aco-claro);font-size:.9rem}
+
+/* ===== herói ===== */
+.heroi{position:relative;overflow:hidden;padding:clamp(40px,6vw,72px) 0 clamp(90px,10vw,130px);clip-path:polygon(0 0,100% 0,100% calc(100% - clamp(28px,5vw,64px)),0 100%)}
+.heroi::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 70% 55%,rgba(225,6,0,.22),transparent 65%),radial-gradient(ellipse at 50% 0,transparent 30%,rgba(0,0,0,.65) 100%);pointer-events:none}
+.heroi__listras{position:absolute;top:-10%;bottom:-10%;right:8%;width:120px;background:linear-gradient(90deg,var(--vermelho) 0 46%,transparent 46% 60%,rgba(255,255,255,.9) 60% 68%,transparent 68%);transform:skewX(-16deg);opacity:.16;pointer-events:none}
+.heroi__in{position:relative;display:grid;gap:clamp(28px,4vw,48px);align-items:center}
+@media (min-width:980px){.heroi__in{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}}
+.luzes{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.luzes__barra{display:flex;gap:7px;padding:7px 9px;background:#050506;border:1px solid #2a2c33;box-shadow:inset 0 0 0 1px #000}
+.luz{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a1110,#1a0706 70%);box-shadow:inset 0 2px 4px rgba(0,0,0,.8);transition:background .08s,box-shadow .08s}
+.luz.on{background:radial-gradient(circle at 35% 30%,#ff8a80,#ff2a1f 38%,#b00400 80%);box-shadow:0 0 14px 2px rgba(255,30,20,.75),inset 0 -2px 3px rgba(0,0,0,.35)}
+.luzes__txt{color:var(--aco-claro);font:700 .7rem/1.2 var(--f-texto);letter-spacing:.18em;text-transform:uppercase}
+.heroi.largou .luzes__txt{color:#fff}
+.heroi__h1{font-family:var(--f-display);font-size:clamp(2.75rem,1.4rem + 6vw,5.6rem);line-height:.94;text-transform:uppercase;color:#fff;letter-spacing:-.005em}
+.heroi__h1 span{display:block}
+.heroi__h1 .esp{position:relative;color:transparent;background:linear-gradient(100deg,#fff 0%,#fff 38%,#ffd2cf 46%,#fff 54%,#fff 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text}
+.heroi__h1 .esp i{font-style:normal;color:var(--vermelho);-webkit-text-fill-color:var(--vermelho)}
+.heroi.largou .heroi__h1 .esp{animation:brilho 1.6s var(--ease) .1s both}
+@keyframes brilho{from{background-position:100% 0}to{background-position:0 0}}
+.heroi__lead{max-width:540px;margin:24px 0 30px;color:var(--aco-claro);font-size:clamp(1.05rem,1rem + .3vw,1.2rem)}
+.heroi__lead strong{color:#fff}
+.heroi__ctas{display:flex;flex-wrap:wrap;gap:16px 18px;padding-left:6px}
+.heroi__chips{display:flex;flex-wrap:wrap;gap:8px 18px;margin:30px 0 0;padding:0;list-style:none;color:var(--aco-claro);font:600 .78rem/1 var(--f-texto);letter-spacing:.12em;text-transform:uppercase}
+.heroi__chips li{display:flex;align-items:center;gap:8px}
+.heroi__chips li::before{content:"";width:8px;height:8px;background:var(--vermelho);transform:skewX(var(--skew))}
+.heroi__fig{position:relative;margin:0}
+.heroi__fig::before{content:"BOX 01";position:absolute;top:-4%;left:2%;font:400 clamp(4.5rem,14vw,10rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.09);letter-spacing:.02em;pointer-events:none;white-space:nowrap}
+.heroi__svg{position:relative;display:block;width:100%;height:auto;overflow:visible}
+.hud__txt{font:700 17px var(--f-texto);fill:#fff;letter-spacing:.12em}
+.hud__sub{font:500 13px var(--f-texto);fill:var(--aco-claro);letter-spacing:.06em}
+.hud__ln{stroke:rgba(255,255,255,.55);stroke-width:1.2;stroke-dasharray:3 4}
+.hud__anel{fill:none;stroke:var(--vermelho);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulso 2.2s ease-out infinite}
+@keyframes pulso{from{transform:scale(1);opacity:1}to{transform:scale(3.4);opacity:0}}
+.veloc path{opacity:0}
+.heroi.largou .veloc path{animation:vento 1.5s linear infinite}
+.heroi.largou .veloc path:nth-child(2){animation-delay:.35s}
+.heroi.largou .veloc path:nth-child(3){animation-delay:.7s}
+.heroi.largou .veloc path:nth-child(4){animation-delay:1.05s}
+.heroi.largou .veloc path:nth-child(5){animation-delay:.5s}
+@keyframes vento{0%{transform:translateX(-40px);opacity:0}25%{opacity:.9}100%{transform:translateX(60px);opacity:0}}
+.heroi__tel{position:absolute;right:0;bottom:2%;display:flex;gap:14px;color:var(--aco);font:600 .68rem/1 var(--f-texto);letter-spacing:.16em;text-transform:uppercase}
+.heroi__tel b{color:#fff;font-weight:700}
+@media (max-width:599px){.hud__txt{font-size:24px}.hud__sub{display:none}.heroi__tel{display:none}}
+
+/* ===== faixa marquee ===== */
+.marquee{position:relative;z-index:2;margin:-34px 0 0;overflow:hidden;padding:26px 0}
+.marquee__faixa{width:110%;margin-left:-5%;background:var(--vermelho);transform:rotate(-2deg);border-top:3px solid #fff;border-bottom:3px solid #fff;overflow:hidden}
+.marquee__trilho{display:flex;width:max-content;animation:rola 34s linear infinite}
+.marquee__trilho span{padding:13px 0;color:#fff;font:400 clamp(1rem,.9rem + .6vw,1.35rem)/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.marquee__trilho span i{font-style:normal;margin:0 18px;color:#0D0D0F}
+@keyframes rola{to{transform:translateX(-50%)}}
+
+/* ===== serviços · torre de cronometragem ===== */
+.pitwall{display:grid;gap:22px}
+.pitwall>*{min-width:0}
+@media (min-width:920px){.pitwall{grid-template-columns:340px minmax(0,1fr);gap:28px}}
+.torre{align-self:start;padding:10px;background:#09090b;border:1px solid var(--linha)}
+.torre__cab{display:flex;justify-content:space-between;padding:6px 8px 12px;color:var(--aco);font:700 .68rem/1 var(--f-texto);letter-spacing:.2em;text-transform:uppercase}
+.torre__cab b{color:var(--vermelho-txt)}
+.torre [role="tablist"]{display:flex;flex-direction:column;gap:4px}
+.torre button{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 14px 10px 10px;background:var(--carbono-2);border:0;border-left:4px solid transparent;color:var(--gelo);font:700 .88rem/1.2 var(--f-texto);letter-spacing:.07em;text-transform:uppercase;text-align:left;cursor:pointer;transition:background .2s,border-color .2s}
+.torre button:hover{background:var(--carbono-3);border-left-color:var(--vermelho)}
+.torre button[aria-selected="true"]{background:var(--vermelho);color:#fff;border-left-color:#fff}
+.torre .pos{display:grid;place-items:center;height:30px;background:#fff;color:var(--preto);font:400 .95rem/1 var(--f-display)}
+.torre button[aria-selected="true"] .pos{background:var(--preto);color:#fff}
+.torre .gap{color:var(--aco-claro);font:600 .72rem/1 var(--f-texto);letter-spacing:.06em;text-transform:none;white-space:nowrap}
+.torre button[aria-selected="true"] .gap{color:#fff}
+.painel{position:relative;padding:clamp(22px,4vw,42px);background:linear-gradient(160deg,#1b1c21,#121316 70%);border:1px solid var(--linha);overflow:hidden}
+.painel::before{content:"";position:absolute;top:0;right:0;width:120px;height:120px;background:linear-gradient(225deg,var(--vermelho) 0 30%,transparent 30%);opacity:.9}
+.painel::after{content:"";position:absolute;top:18px;right:18px;width:58px;height:58px;background:conic-gradient(#fff 25%,transparent 0 50%,#fff 0 75%,transparent 0) 0 0/14px 14px;opacity:.12}
+.painel h3{position:relative;max-width:80%;font-family:var(--f-display);font-size:clamp(1.6rem,1.1rem + 2vw,2.4rem);text-transform:uppercase;color:#fff}
+.painel__lead{position:relative;max-width:620px;margin:16px 0 26px;color:var(--aco-claro);font-size:1.08rem}
+.painel__cols{display:grid;gap:24px}
+@media (min-width:700px){.painel__cols{grid-template-columns:1.25fr 1fr}}
+.painel h4{margin:0 0 12px;color:var(--vermelho-txt);font:700 .74rem/1 var(--f-texto);letter-spacing:.2em;text-transform:uppercase}
+.setores-lista{margin:0;padding:0;list-style:none;counter-reset:s}
+.setores-lista li{counter-increment:s;display:grid;grid-template-columns:42px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--linha);font-size:.98rem}
+.setores-lista li::before{content:"S" counter(s);display:grid;place-items:center;height:26px;border:1px solid var(--linha-forte);color:#fff;font:700 .74rem/1 var(--f-texto);letter-spacing:.08em}
+.niveis{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.niveis li{padding:12px 14px;background:rgba(255,255,255,.03);border-left:3px solid var(--vermelho);font-size:.95rem}
+.niveis b{display:block;color:#fff;font:700 .82rem/1.2 var(--f-texto);letter-spacing:.12em;text-transform:uppercase}
+.indicado{margin:0;padding:0;list-style:none;font-size:.96rem;color:var(--gelo)}
+.indicado li{position:relative;padding:6px 0 6px 22px}
+.indicado li::before{content:"";position:absolute;left:0;top:.95em;width:12px;height:3px;background:var(--vermelho);transform:skewX(-30deg)}
+.telemetria{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:2px;margin:28px 0 24px;background:var(--linha)}
+.telemetria div{padding:14px 16px;background:#141519}
+.telemetria dt{color:var(--aco);font:700 .66rem/1.2 var(--f-texto);letter-spacing:.18em;text-transform:uppercase}
+.telemetria dd{margin:6px 0 0;color:#fff;font:400 1.25rem/1.1 var(--f-display)}
+.telemetria dd small{display:block;margin-top:4px;color:var(--aco);font:500 .7rem/1.2 var(--f-texto);letter-spacing:.06em}
+.painel__ctas{display:flex;flex-wrap:wrap;gap:14px 16px;padding-left:4px}
+
+/* ===== diagnóstico / quiz ===== */
+.quiz-wrap{display:grid;gap:28px}
+@media (min-width:980px){.quiz-wrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}}
+.quiz-lado ul{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.quiz-lado li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:14px 16px;background:rgba(255,255,255,.03);border:1px solid var(--linha)}
+.quiz-lado li b{display:block;color:#fff;font:700 .85rem/1.2 var(--f-texto);letter-spacing:.1em;text-transform:uppercase}
+.quiz-lado li span{color:var(--aco-claro);font-size:.95rem}
+.quiz-lado .lv{display:flex;gap:3px;padding-top:4px}
+.quiz-lado .lv i{width:7px;height:18px;background:#33363e;transform:skewX(var(--skew))}
+.quiz-lado .lv i.on{background:var(--vermelho)}
+.quiz{position:relative;background:#0b0b0d;border:1px solid var(--linha-forte);box-shadow:0 40px 80px -40px rgba(225,6,0,.35)}
+.quiz__cab{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--linha);color:var(--aco);font:700 .7rem/1 var(--f-texto);letter-spacing:.18em;text-transform:uppercase}
+.quiz__cab b{color:#fff}
+.quiz__cab .rec{display:inline-flex;align-items:center;gap:8px}
+.quiz__cab .rec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--vermelho);box-shadow:0 0 8px var(--vermelho);animation:pisca 1.4s steps(2) infinite}
+@keyframes pisca{50%{opacity:.2}}
+.setores{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:14px 18px 0}
+.setores i{height:6px;background:#2a2c33;transform:skewX(-30deg);transition:background .3s}
+.setores i.ok{background:var(--vermelho)}
+.setores i.atual{background:#fff}
+.quiz__corpo{padding:22px 18px 24px}
+@media (min-width:600px){.quiz__corpo{padding:28px 30px 30px}.setores{padding:16px 30px 0}.quiz__cab{padding:14px 30px}}
+.quiz__p{margin-bottom:20px;color:#fff;font:700 clamp(1.2rem,1rem + .8vw,1.5rem)/1.25 var(--f-texto)}
+.quiz__p:focus{outline:none}
+.quiz__ops{display:grid;gap:10px}
+.op{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:12px 16px;background:var(--carbono-2);border:1px solid var(--linha);color:var(--gelo);font:500 1rem/1.35 var(--f-texto);text-align:left;cursor:pointer;transition:border-color .2s,background .2s,transform .2s var(--ease)}
+.op:hover{border-color:var(--vermelho);background:#22242a;transform:translateX(4px)}
+.op__l{display:grid;place-items:center;flex:none;width:34px;height:34px;background:var(--preto);border:1px solid var(--linha-forte);color:var(--vermelho-txt);font:400 1rem/1 var(--f-display)}
+.link-volta{margin-top:18px;padding:8px 0;background:none;border:0;color:var(--aco-claro);font:600 .85rem var(--f-texto);letter-spacing:.06em;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.link-volta:hover{color:#fff}
+.res__tag{margin:0 0 8px;color:var(--vermelho-txt);font:700 .74rem/1 var(--f-texto);letter-spacing:.2em;text-transform:uppercase}
+.res__nome{font-family:var(--f-display);font-size:clamp(2rem,1.4rem + 2.4vw,3rem);text-transform:uppercase;color:#fff}
+.res__nome:focus{outline:none}
+.res__nivel{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:20px 0 6px}
+.res__nivel i{height:14px;background:#2a2c33;transform:skewX(-30deg)}
+.res__nivel i.on{background:var(--vermelho);box-shadow:0 0 14px rgba(225,6,0,.6)}
+.res__escala{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:20px;color:var(--aco);font:700 .64rem/1.2 var(--f-texto);letter-spacing:.14em;text-transform:uppercase}
+.res__escala span:nth-child(2){text-align:center}.res__escala span:nth-child(3){text-align:right}
+.res__alerta{padding:12px 14px;border-left:3px solid #fff;background:rgba(255,255,255,.05);font-size:.95rem}
+.res__precos{color:var(--aco-claro);font-size:.95rem}
+.res__precos b{color:#fff;font-weight:700}
+.res__ctas{display:flex;flex-wrap:wrap;gap:14px 16px;margin-top:22px;padding-left:4px}
+.res__nota{margin:18px 0 0;color:var(--aco);font-size:.85rem}
+
+/* ===== pacotes ===== */
+.pac-topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.porte{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:#09090b;border:1px solid var(--linha-forte)}
+.porte button{min-height:44px;padding:0 16px;background:transparent;border:0;color:var(--aco-claro);font:700 .8rem/1 var(--f-texto);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+.porte button:hover{color:#fff}
+.porte button[aria-pressed="true"]{background:var(--vermelho);color:#fff}
+.pacotes{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.pac{position:relative;display:flex;flex-direction:column;padding:30px 24px 26px;background:linear-gradient(180deg,#1d1f24,#141519);border:1px solid var(--linha);overflow:hidden;transition:transform .35s var(--ease),border-color .3s}
+.pac:hover{transform:translateY(-6px);border-color:var(--linha-forte)}
+.pac::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--aco)}
+.pac--destaque{border-color:var(--vermelho);box-shadow:0 30px 60px -30px rgba(225,6,0,.55)}
+.pac--destaque::before{background:var(--vermelho)}
+.pac__tag{position:absolute;top:12px;right:16px;color:transparent;font:400 4.2rem/1 var(--f-display);-webkit-text-stroke:1px rgba(255,255,255,.22);pointer-events:none}
+.pac__sugestao{align-self:flex-start;margin-bottom:14px;padding:4px 10px;background:var(--vermelho);color:#fff;font:700 .66rem/1.2 var(--f-texto);letter-spacing:.16em;text-transform:uppercase;transform:skewX(var(--skew))}
+.pac h3{color:#fff;font-family:var(--f-display);font-size:1.7rem;text-transform:uppercase}
+.pac__frase{margin:10px 0 18px;color:var(--aco-claro);font-size:.96rem;min-height:3em}
+.pac__itens{flex:1;margin:0 0 20px;padding:0;list-style:none}
+.pac__itens li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed var(--linha-forte);font-size:.96rem}
+.pac__itens li::before{content:"";flex:none;width:10px;height:10px;background:var(--vermelho);clip-path:polygon(0 0,100% 50%,0 100%)}
+.pac__de{margin:0;color:var(--aco);font-size:.85rem;text-decoration:line-through}
+.pac__preco{margin:2px 0 2px;color:#fff;font:400 2.5rem/1 var(--f-display)}
+.pac__preco small{font:600 .9rem var(--f-texto);color:var(--aco-claro);margin-right:6px}
+.pac__eco{margin:0 0 20px;color:var(--vermelho-txt);font:700 .8rem/1.2 var(--f-texto);letter-spacing:.08em;text-transform:uppercase}
+.avulsos{margin-top:52px;display:grid;gap:24px}
+@media (min-width:900px){.avulsos{grid-template-columns:1fr 1.4fr;align-items:start}}
+.avulsos h3{color:#fff;font-family:var(--f-display);font-size:1.6rem;text-transform:uppercase}
+.avulsos p{color:var(--aco-claro);margin-top:12px}
+.tabela{width:100%;border-collapse:collapse;font-size:.96rem}
+.tabela caption{text-align:left;padding-bottom:10px;color:var(--aco);font:700 .7rem/1.2 var(--f-texto);letter-spacing:.18em;text-transform:uppercase}
+.tabela th,.tabela td{padding:13px 10px;border-bottom:1px solid var(--linha);text-align:left;vertical-align:top}
+.tabela thead th{color:var(--aco);font:700 .68rem/1.2 var(--f-texto);letter-spacing:.16em;text-transform:uppercase;border-bottom-color:var(--linha-forte)}
+.tabela tbody th{color:#fff;font-weight:600}
+.tabela td:last-child,.tabela th:last-child{text-align:right;white-space:nowrap}
+.tabela td:last-child{color:#fff;font-weight:700}
+.tabela tbody tr{transition:background .2s}
+.tabela tbody tr:hover{background:rgba(255,255,255,.03)}
+
+/* ===== portfólio / comparador ===== */
+.cenas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.cenas button{min-height:44px;padding:0 18px;background:var(--carbono-2);border:1px solid var(--linha-forte);color:var(--aco-claro);font:700 .8rem/1 var(--f-texto);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transform:skewX(var(--skew));transition:background .2s,color .2s}
+.cenas button>span{display:inline-block;transform:skewX(12deg)}
+.cenas button:hover{color:#fff}
+.cenas button[aria-pressed="true"]{background:#fff;color:var(--preto);border-color:#fff}
+.cmp{--pos:50%;position:relative;aspect-ratio:8/5;overflow:hidden;background:#000;border:1px solid var(--linha-forte);touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none}
+.cmp__cena,.cmp__img{position:absolute;inset:0;width:100%;height:100%}
+.cmp__img{display:block}
+.cmp__depois{clip-path:inset(0 0 0 var(--pos))}
+.cmp__rot{position:absolute;top:14px;z-index:2;padding:6px 12px;background:rgba(13,13,15,.8);color:#fff;font:700 .7rem/1 var(--f-texto);letter-spacing:.2em;text-transform:uppercase;transform:skewX(var(--skew));pointer-events:none}
+.cmp__rot--a{left:14px}
+.cmp__rot--d{right:14px;background:var(--vermelho)}
+.cmp__range{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.cmp__alca{position:absolute;top:0;bottom:0;left:var(--pos);z-index:3;width:0;pointer-events:none}
+.cmp__alca::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:#fff;box-shadow:0 0 14px rgba(255,255,255,.7)}
+.cmp__alca span{position:absolute;top:50%;left:0;display:grid;place-items:center;width:50px;height:50px;background:var(--vermelho);border:2px solid #fff;transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.cmp__alca svg{width:26px;height:26px;transform:rotate(-45deg);fill:#fff}
+.cmp__range:focus-visible~.cmp__alca span{outline:3px solid #fff;outline-offset:4px}
+.cmp__selo{position:absolute;left:14px;bottom:14px;z-index:2;max-width:calc(100% - 28px);padding:6px 10px;background:rgba(13,13,15,.82);border:1px dashed rgba(255,255,255,.4);color:var(--aco-claro);font:600 .7rem/1.3 var(--f-texto);letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
+.cmp-legenda{margin:14px 0 0;color:var(--aco-claro);font-size:.95rem}
+.galeria-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin:64px 0 22px}
+.galeria-cab h3{color:#fff;font-family:var(--f-display);font-size:1.6rem;text-transform:uppercase}
+.galeria-cab p{margin:8px 0 0;color:var(--aco-claro);max-width:560px}
+.galeria{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.slot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;aspect-ratio:4/3;margin:0;padding:16px;background:repeating-linear-gradient(-45deg,#141519 0 14px,#18191e 14px 28px);border:1.5px dashed rgba(225,6,0,.55);text-align:center;transition:border-color .3s,transform .3s var(--ease)}
+.slot:hover{border-color:#fff;transform:translateY(-3px)}
+.slot svg{width:34px;height:34px;color:var(--vermelho-txt)}
+.slot b{color:#fff;font:700 .78rem/1.2 var(--f-texto);letter-spacing:.18em;text-transform:uppercase}
+.slot figcaption{color:var(--aco-claro);font-size:.88rem;line-height:1.35}
+.slot .slot__n{position:absolute;top:10px;left:12px;color:var(--aco);font:400 .85rem/1 var(--f-display)}
+
+/* ===== motos ===== */
+.motos{display:grid;gap:36px;align-items:center}
+@media (min-width:960px){.motos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.motos__fig{position:relative;margin:0;padding:clamp(16px,3vw,32px);background:linear-gradient(135deg,#1b1c21,#0d0d0f);border:1px solid var(--linha);overflow:hidden}
+.motos__fig::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-14deg,transparent 0 46px,rgba(225,6,0,.08) 46px 50px)}
+.motos__fig svg{position:relative;display:block;width:100%;height:auto}
+.motos__fig figcaption{position:relative;margin-top:8px;color:var(--aco);font:600 .7rem/1.3 var(--f-texto);letter-spacing:.14em;text-transform:uppercase}
+.moto-lista{margin:26px 0 30px;padding:0;list-style:none}
+.moto-lista li{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:14px 0;border-top:1px solid var(--linha)}
+.moto-lista li:last-child{border-bottom:1px solid var(--linha)}
+.moto-lista b{color:#fff;font-weight:700}
+.moto-lista span{grid-column:1;color:var(--aco-claro);font-size:.92rem}
+.moto-lista em{grid-column:2;grid-row:1 / span 2;align-self:center;color:#fff;font:400 1.15rem/1 var(--f-display);font-style:normal;white-space:nowrap}
+
+/* ===== sobre ===== */
+.pilares{display:grid;gap:2px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));background:var(--linha);border:1px solid var(--linha)}
+.pilar{padding:28px 24px;background:var(--carbono)}
+.pilar svg{width:40px;height:40px;color:var(--vermelho-txt);margin-bottom:16px}
+.pilar h3{color:#fff;font:700 1.05rem/1.2 var(--f-texto);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.pilar p{margin:0;color:var(--aco-claro);font-size:.98rem}
+.volta-box{margin-top:70px}
+.volta-box h3{color:#fff;font-family:var(--f-display);font-size:1.6rem;text-transform:uppercase;margin-bottom:26px}
+.passos{position:relative;display:grid;gap:22px;margin:0;padding:0;list-style:none}
+@media (min-width:860px){.passos{grid-template-columns:repeat(4,1fr);gap:18px}.passos::before{content:"";position:absolute;left:0;right:0;top:22px;height:2px;background:repeating-linear-gradient(90deg,#fff 0 14px,transparent 14px 28px);opacity:.25}}
+.passos li{position:relative;padding-left:64px}
+@media (min-width:860px){.passos li{padding-left:0;padding-top:66px}}
+.passos .n{position:absolute;left:0;top:0;display:grid;place-items:center;width:46px;height:46px;background:var(--preto);border:2px solid var(--vermelho);color:#fff;font:400 1rem/1 var(--f-display);transform:rotate(45deg)}
+.passos .n i{font-style:normal;transform:rotate(-45deg)}
+.passos li:last-child .n{border-color:#fff;background:conic-gradient(#fff 25%,#0D0D0F 0 50%,#fff 0 75%,#0D0D0F 0) 0 0/11px 11px}
+.passos li:last-child .n i{background:var(--preto);padding:2px 4px}
+.passos b{display:block;color:#fff;font:700 1rem/1.2 var(--f-texto);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.passos p{margin:0;color:var(--aco-claro);font-size:.96rem}
+.radios{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:70px}
+.radio{position:relative;margin:0;padding:22px 22px 20px;background:#0b0b0d;border:1px solid var(--linha);border-top:3px solid var(--vermelho)}
+.radio__cab{display:flex;align-items:center;gap:10px;color:var(--aco);font:700 .66rem/1 var(--f-texto);letter-spacing:.2em;text-transform:uppercase}
+.radio__cab::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--vermelho);box-shadow:0 0 8px var(--vermelho)}
+.onda{display:flex;align-items:center;gap:3px;height:34px;margin:14px 0}
+.onda i{flex:1;min-height:3px;background:var(--vermelho);opacity:.85;transform-origin:center}
+.radio.vis .onda i{animation:fala 1.1s ease-in-out infinite alternate}
+.radio .onda i:nth-child(3n){animation-delay:.2s}.radio .onda i:nth-child(4n){animation-delay:.45s}.radio .onda i:nth-child(5n){animation-delay:.7s}
+@keyframes fala{to{transform:scaleY(.35)}}
+.radio blockquote{margin:0;color:#fff;font:600 1.12rem/1.45 var(--f-texto)}
+.radio figcaption{margin-top:14px;color:var(--aco-claro);font-size:.88rem;letter-spacing:.04em}
+.insta{display:grid;gap:18px;align-items:center;margin-top:22px;padding:22px 24px;background:linear-gradient(90deg,rgba(225,6,0,.16),transparent 70%);border:1px solid var(--linha)}
+@media (min-width:760px){.insta{grid-template-columns:auto 1fr auto}}
+.insta svg{width:44px;height:44px;color:#fff}
+.insta b{color:#fff;font:400 1.2rem/1.2 var(--f-display)}
+.insta p{margin:4px 0 0;color:var(--aco-claro);font-size:.92rem}
+
+/* ===== agendamento · grid de largada ===== */
+.agenda{display:grid;gap:30px}
+.agenda>*{min-width:0}
+@media (min-width:1000px){.agenda{grid-template-columns:minmax(0,1fr) 370px;align-items:start}.ficha{position:sticky;top:calc(var(--topo-h) + 20px)}}
+fieldset{min-width:0;margin:0;padding:0;border:0}
+.passo{margin-bottom:34px}
+.passo legend{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:14px;padding:0;color:#fff;font:700 .95rem/1.2 var(--f-texto);letter-spacing:.1em;text-transform:uppercase}
+.passo legend .num{display:inline-grid;place-items:center;flex:none;width:34px;height:28px;background:#fff;color:var(--preto);font:400 .9rem/1 var(--f-display);transform:skewX(var(--skew))}
+.passo legend small{margin-left:auto;color:var(--aco);font:600 .7rem/1 var(--f-texto);letter-spacing:.08em;text-transform:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 15px;background:var(--carbono-2);border:1px solid var(--linha-forte);color:var(--gelo);font:600 .88rem/1.15 var(--f-texto);cursor:pointer;transform:skewX(-8deg);transition:background .2s,border-color .2s,color .2s}
+.chip>span{display:inline-block;transform:skewX(8deg)}
+.chip small{color:var(--vermelho-txt);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.66rem;margin-right:4px}
+.chip:hover{border-color:#fff}
+.chip[aria-pressed="true"]{background:var(--vermelho);border-color:var(--vermelho);color:#fff}
+.chip[aria-pressed="true"] small{color:#fff}
+.chip--pac{border-color:rgba(225,6,0,.6)}
+.campo{display:grid;gap:6px;margin-top:14px}
+.campo label{color:var(--aco-claro);font:600 .82rem/1.2 var(--f-texto);letter-spacing:.06em}
+.campo input,.campo textarea{width:100%;min-height:48px;padding:12px 14px;background:#0b0b0d;border:1px solid var(--linha-forte);border-bottom:2px solid var(--aco);color:#fff;font-size:1rem;border-radius:0;transition:border-color .2s}
+.campo textarea{min-height:84px;resize:vertical}
+.campo input:focus,.campo textarea:focus{outline:none;border-color:var(--linha-forte);border-bottom-color:var(--vermelho)}
+.campo input:focus-visible,.campo textarea:focus-visible{outline:3px solid var(--vermelho-txt);outline-offset:2px}
+.campos2{display:grid;gap:0 16px}
+@media (min-width:640px){.campos2{grid-template-columns:1fr 1fr}}
+.dias{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--vermelho) transparent}
+.dia{flex:none;display:grid;justify-items:center;gap:2px;width:66px;padding:10px 0 9px;background:var(--carbono-2);border:1px solid var(--linha-forte);color:var(--gelo);cursor:pointer;scroll-snap-align:start;transition:background .2s,border-color .2s}
+.dia__s{font:700 .64rem/1 var(--f-texto);letter-spacing:.14em;color:var(--aco-claro)}
+.dia b{font:400 1.5rem/1.1 var(--f-display);color:#fff}
+.dia__m{font:600 .7rem/1 var(--f-texto);color:var(--aco)}
+.dia:hover:not(:disabled){border-color:#fff}
+.dia[aria-pressed="true"]{background:var(--vermelho);border-color:var(--vermelho)}
+.dia[aria-pressed="true"] .dia__s,.dia[aria-pressed="true"] .dia__m{color:#fff}
+.dia:disabled{cursor:not-allowed;opacity:.4;background:repeating-linear-gradient(-45deg,transparent 0 6px,rgba(255,255,255,.06) 6px 12px)}
+.grid-largada{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px 22px;padding:46px 16px 50px;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.03),transparent 40%),repeating-radial-gradient(circle at 50% 50%,#17181c 0 1px,#141518 1px 3px);border:1px solid var(--linha);overflow:hidden}
+@media (min-width:600px){.grid-largada{padding:50px 40px 56px;gap:18px 56px}}
+.grid-largada::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:conic-gradient(#fff 25%,#0D0D0F 0 50%,#fff 0 75%,#0D0D0F 0) 0 0/14px 14px;opacity:.85}
+.grid-largada::after{content:"LARGADA";position:absolute;top:20px;left:50%;transform:translateX(-50%);color:var(--aco);font:700 .62rem/1 var(--f-texto);letter-spacing:.4em}
+.grid-vazio{grid-column:1 / -1;margin:0;padding:40px 10px;text-align:center;color:var(--aco-claro)}
+.vaga{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;align-content:start;column-gap:10px;min-height:96px;padding:14px 12px 12px;background:transparent;border:0;color:#fff;text-align:left;cursor:pointer;transition:background .25s}
+.vaga:nth-child(even){margin-top:38px}
+.vaga::before{content:"";position:absolute;left:0;right:0;top:0;height:64%;border:3px solid rgba(255,255,255,.85);border-bottom:0;pointer-events:none;transition:border-color .2s}
+.vaga__p{grid-row:1 / span 2;color:transparent;font:400 1.9rem/1 var(--f-display);-webkit-text-stroke:1px rgba(255,255,255,.7)}
+.vaga__h{font:400 1.2rem/1 var(--f-display);align-self:end}
+.vaga__st{color:#7ee2a8;font:700 .64rem/1.2 var(--f-texto);letter-spacing:.16em;text-transform:uppercase;margin-top:4px}
+.vaga__carro{position:absolute;right:8px;bottom:6px;width:20px;height:36px;color:var(--vermelho);opacity:0;transform:translateY(26px);transition:opacity .3s,transform .45s var(--ease)}
+.vaga:hover:not(:disabled){background:rgba(255,255,255,.04)}
+.vaga:hover:not(:disabled)::before{border-color:var(--vermelho)}
+.vaga[aria-pressed="true"]{background:linear-gradient(180deg,rgba(225,6,0,.38),rgba(225,6,0,.06))}
+.vaga[aria-pressed="true"]::before{border-color:var(--vermelho)}
+.vaga[aria-pressed="true"] .vaga__p{color:var(--vermelho);-webkit-text-stroke:0}
+.vaga[aria-pressed="true"] .vaga__st{color:#fff}
+.vaga[aria-pressed="true"] .vaga__carro{opacity:1;transform:none}
+.vaga:disabled{cursor:not-allowed}
+.vaga:disabled::before{border-color:rgba(255,255,255,.25)}
+.vaga:disabled .vaga__h{color:var(--aco)}
+.vaga:disabled .vaga__p{-webkit-text-stroke-color:rgba(255,255,255,.25)}
+.vaga:disabled .vaga__st{color:var(--aco)}
+.vaga--oc .vaga__carro{opacity:.5;transform:none;color:#5a5e66}
+.legenda-grid{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;color:var(--aco-claro);font-size:.82rem}
+.legenda-grid span{display:inline-flex;align-items:center;gap:8px}
+.legenda-grid i{width:12px;height:12px;border:2px solid #fff}
+.legenda-grid i.oc{border-color:rgba(255,255,255,.25);background:#5a5e66}
+.legenda-grid i.sel{border-color:var(--vermelho);background:var(--vermelho)}
+.ficha{position:relative;padding:26px 22px 22px;background:#f4f4f2;color:var(--preto);box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.ficha::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;background:conic-gradient(#0D0D0F 25%,#f4f4f2 0 50%,#0D0D0F 0 75%,#f4f4f2 0) 0 0/10px 10px}
+.ficha__cab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:14px;border-bottom:2px solid var(--preto)}
+.ficha__cab h3{font-family:var(--f-display);font-size:1.5rem;text-transform:uppercase}
+.ficha__cab small{display:block;margin-top:6px;color:#55585f;font:600 .7rem/1.2 var(--f-texto);letter-spacing:.14em;text-transform:uppercase}
+.ficha__cab svg{width:52px;height:52px;flex:none}
+.ficha dl{margin:6px 0 0}
+.ficha dl div{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed #b9bcc2}
+.ficha dt{color:#55585f;font:700 .68rem/1.4 var(--f-texto);letter-spacing:.14em;text-transform:uppercase}
+.ficha dd{margin:0;font-weight:700;font-size:.96rem;line-height:1.35;overflow-wrap:anywhere}
+.ficha__valor dd{color:var(--vermelho-esc);font:400 1.15rem/1.2 var(--f-display)}
+.ficha__status{margin:14px 0 16px;color:#3c3f45;font-size:.88rem}
+.ficha .btn{width:100%}
+.ficha .btn:not(.pronto){--bg:#2a2c31;--bd:#2a2c31}
+.ficha .btn:hover{box-shadow:5px 5px 0 0 var(--vermelho)}
+.ficha__aviso{min-height:1.4em;margin:12px 0 0;color:var(--vermelho-esc);font-weight:700;font-size:.9rem}
+.ficha__nota{margin:12px 0 0;color:#55585f;font-size:.8rem;line-height:1.45}
+
+/* ===== FAQ ===== */
+.faq-grid{display:grid;gap:30px}
+@media (min-width:960px){.faq-grid{grid-template-columns:.8fr 1.2fr}}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq details:first-child{border-top:1px solid var(--linha)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 4px;color:#fff;font:700 1.05rem/1.35 var(--f-texto);cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--linha-forte);color:var(--vermelho-txt);font:400 1.3rem/1 var(--f-display);transition:transform .3s var(--ease),background .2s}
+.faq summary:hover::after{background:var(--vermelho);color:#fff;border-color:var(--vermelho)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 4px 22px;color:var(--aco-claro);max-width:640px}
+
+/* ===== contato ===== */
+.contato-grid{display:grid;gap:2px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));background:var(--linha);border:1px solid var(--linha)}
+.card-ct{display:flex;flex-direction:column;gap:10px;padding:26px 22px;background:var(--carbono)}
+.card-ct svg.ic{width:30px;height:30px;color:var(--vermelho-txt)}
+.card-ct h3{color:var(--aco);font:700 .72rem/1 var(--f-texto);letter-spacing:.2em;text-transform:uppercase}
+.card-ct p{margin:0;color:#fff;font-size:1.05rem;font-weight:600}
+.card-ct .sub{color:var(--aco-claro);font-size:.9rem;font-weight:500}
+.card-ct .btn{align-self:flex-start;margin:8px 0 0 4px}
+.aviso-end{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:rgba(225,6,0,.12);border-left:3px solid var(--vermelho);color:#fff!important;font-size:.88rem!important;font-weight:500!important}
+.aviso-end svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--vermelho-txt)}
+
+/* ===== CTA final ===== */
+.final{position:relative;overflow:hidden;padding:clamp(80px,10vw,130px) 0;background:var(--vermelho);color:#fff;clip-path:polygon(0 clamp(24px,4vw,56px),100% 0,100% 100%,0 100%)}
+.final__xadrez{position:absolute;top:0;bottom:0;right:-60px;width:min(46vw,480px);background:conic-gradient(#fff 25%,#0D0D0F 0 50%,#fff 0 75%,#0D0D0F 0) 0 0/44px 44px;transform:skewX(-14deg);opacity:.16}
+.final__in{position:relative}
+.final h2{max-width:760px;font-family:var(--f-display);font-size:clamp(2.1rem,1.2rem + 4vw,4rem);line-height:1;text-transform:uppercase}
+.final h2 span{display:block;color:var(--preto)}
+.final p{max-width:520px;margin:20px 0 30px;font-size:1.12rem}
+.final__ctas{display:flex;flex-wrap:wrap;gap:16px;padding-left:4px}
+.final .btn--ghost{--bd:#fff}
+.final .btn--ghost:hover{box-shadow:6px 6px 0 0 var(--preto)}
+
+/* ===== rodapé ===== */
+.rodape{position:relative;padding:56px 0 40px;background:#08080a;color:var(--aco-claro);font-size:.92rem}
+.rodape::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--vermelho) 0 70%,#08080a 70% 71%,#fff 71% 74%,#08080a 74% 75%,var(--vermelho) 75%)}
+.rodape__grid{display:grid;gap:30px}
+@media (min-width:860px){.rodape__grid{grid-template-columns:1.2fr 1fr 1fr}}
+.rodape__marca{display:flex;align-items:center;gap:14px}
+.rodape__marca svg{width:72px;height:72px;flex:none}
+.rodape h4{margin-bottom:12px;color:#fff;font:700 .74rem/1 var(--f-texto);letter-spacing:.2em;text-transform:uppercase}
+.rodape ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.rodape a{color:var(--aco-claro);text-decoration:none;transition:color .2s}
+.rodape a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.rodape .demo-link{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:#fff;font-weight:600}
+.rodape .demo-link::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--vermelho);box-shadow:0 0 8px var(--vermelho)}
+.credito{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:40px;padding-top:22px;border-top:1px solid var(--linha);color:var(--aco);font-size:.82rem}
+.credito strong{color:#fff;font-weight:700;letter-spacing:.04em}
+
+/* ===== botão flutuante (celular) ===== */
+.flutua{position:fixed;right:16px;bottom:16px;z-index:40;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 20px;background:var(--vermelho);color:#fff;border:2px solid #fff;font:700 .82rem/1 var(--f-texto);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transform:skewX(var(--skew));box-shadow:0 12px 30px rgba(0,0,0,.55);transition:transform .35s var(--ease),opacity .3s}
+.flutua>span{display:inline-flex;align-items:center;gap:10px;transform:skewX(12deg)}
+.flutua svg{width:22px;height:22px}
+.flutua.some{transform:skewX(var(--skew)) translateY(130%);opacity:0;pointer-events:none}
+@media (min-width:900px){.flutua{display:none}}
+@media (max-width:899px){.rodape{padding-bottom:100px}}
+
+/* ===== entrada das seções ===== */
+.js .revela{opacity:0;transform:translateY(28px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.js .revela.vis{opacity:1;transform:none}
+.js .revela.d1{transition-delay:.08s}.js .revela.d2{transition-delay:.16s}.js .revela.d3{transition-delay:.24s}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .js .revela{opacity:1;transform:none}
+  .marquee__trilho{animation:none}
+  .hud__anel{display:none}
+}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ===== sprite SVG (símbolos reutilizados) ===== -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="p-carro" d="M30 140 C28 128 34 119 52 114 L200 98 C230 94 252 80 285 67 C312 57 360 55 395 62 C430 70 472 86 520 94 C548 99 566 105 570 119 L572 140 C572 146 568 150 560 150 L512 150 A42 42 0 0 0 428 150 L172 150 A42 42 0 0 0 88 150 L42 150 C34 150 30 146 30 140 Z"/>
+    <path id="p-janela" d="M240 99 C262 86 280 76 298 70 C325 62 360 61 388 66 C412 71 432 82 448 93 L444 98 Z"/>
+    <path id="p-lente" d="M150 300 C150 210 230 150 360 140 L640 128 C695 126 708 172 685 215 C655 282 560 340 420 350 L215 360 C172 362 150 338 150 300 Z"/>
+    <clipPath id="c-lente"><use href="#p-lente"/></clipPath>
+    <linearGradient id="g-lataria" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4a3d"/><stop offset=".42" stop-color="#E10600"/><stop offset="1" stop-color="#6e0300"/></linearGradient>
+    <linearGradient id="g-vidro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4452"/><stop offset=".5" stop-color="#14181f"/><stop offset="1" stop-color="#07080a"/></linearGradient>
+    <linearGradient id="g-pint-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34363c"/><stop offset="1" stop-color="#1e1f23"/></linearGradient>
+    <linearGradient id="g-pint-d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101116"/><stop offset=".55" stop-color="#040405"/><stop offset="1" stop-color="#0b0c10"/></linearGradient>
+    <linearGradient id="g-ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb8d6"/><stop offset="1" stop-color="#9fb8d6" stop-opacity="0"/></linearGradient>
+    <linearGradient id="g-lat-farol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d10500"/><stop offset=".6" stop-color="#8e0300"/><stop offset="1" stop-color="#4a0100"/></linearGradient>
+    <linearGradient id="g-vidro-farol" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a3442"/><stop offset=".5" stop-color="#0c0f14"/><stop offset="1" stop-color="#1b2431"/></linearGradient>
+    <radialGradient id="g-cromo" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#b9c6d3"/><stop offset=".7" stop-color="#4b5866"/><stop offset="1" stop-color="#1a2028"/></radialGradient>
+    <linearGradient id="g-banco-d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2c31"/><stop offset="1" stop-color="#121316"/></linearGradient>
+    <pattern id="pt-craze" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 8 L7 6 M9 13 L16 11 M4 2 L10 1 M12 4 L15 7" stroke="#fff" stroke-opacity=".4" stroke-width="1" fill="none"/></pattern>
+    <filter id="f-blur6" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="f-blur3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="f-glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <path id="p-brilho" d="M0 -16 L4 -4 L16 0 L4 4 L0 16 L-4 4 L-16 0 L-4 -4 Z"/>
+
+    <!-- carro completo (hero) -->
+    <g id="carro-full">
+      <use href="#p-carro" fill="url(#g-lataria)"/>
+      <use href="#p-janela" fill="url(#g-vidro)"/>
+      <path d="M262 92 L300 72 L312 72 L272 95 Z" fill="#fff" opacity=".18"/>
+      <path d="M352 63 L354 99" stroke="#9a0400" stroke-width="7"/>
+      <path d="M60 118 L200 103 C260 97 330 96 420 99 C480 101 530 104 566 113" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+      <path d="M252 104 L258 146 M356 101 L360 146" stroke="#7d0300" stroke-width="1.6"/>
+      <path d="M176 141 H424" stroke="#000" stroke-opacity=".35" stroke-width="5"/>
+      <path d="M38 123 L72 117 L74 124 L42 130 Z" fill="#f4f6f8"/>
+      <path d="M556 106 L571 111 L571 121 L556 118 Z" fill="#ff6a5f"/>
+      <g>
+        <circle cx="130" cy="150" r="34" fill="#0b0b0d"/>
+        <circle cx="130" cy="150" r="23" fill="#24262c" stroke="#8A8F98" stroke-width="2"/>
+        <path d="M130 128 V172 M108 150 H152 M114 134 L146 166 M146 134 L114 166" stroke="#8A8F98" stroke-width="3"/>
+        <circle cx="130" cy="150" r="6" fill="#E10600"/>
+      </g>
+      <g>
+        <circle cx="470" cy="150" r="34" fill="#0b0b0d"/>
+        <circle cx="470" cy="150" r="23" fill="#24262c" stroke="#8A8F98" stroke-width="2"/>
+        <path d="M470 128 V172 M448 150 H492 M454 134 L486 166 M486 134 L454 166" stroke="#8A8F98" stroke-width="3"/>
+        <circle cx="470" cy="150" r="6" fill="#E10600"/>
+      </g>
+    </g>
+
+    <!-- emblema da marca (logo redesenhada em vetor) -->
+    <symbol id="emblema" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="96" fill="#0D0D0F"/>
+      <circle cx="100" cy="100" r="94" fill="none" stroke="#E10600" stroke-width="5"/>
+      <circle cx="100" cy="100" r="83" fill="none" stroke="#2c2e35" stroke-width="1.5"/>
+      <svg x="34" y="30" width="132" height="48" viewBox="20 50 560 110"><use href="#p-carro" fill="#E10600"/><use href="#p-janela" fill="#0D0D0F"/></svg>
+      <text x="100" y="126" text-anchor="middle" font-family="Russo One, Arial Black, sans-serif" font-size="34" fill="#fff" textLength="146" lengthAdjust="spacingAndGlyphs">JAN CAR</text>
+      <text x="100" y="147" text-anchor="middle" font-family="Chakra Petch, Arial, sans-serif" font-weight="700" font-size="11" fill="#E10600" textLength="122" lengthAdjust="spacingAndGlyphs">ESTÉTICA AUTOMOTIVA</text>
+      <path d="M62 160 H138" stroke="#E10600" stroke-width="2"/>
+    </symbol>
+
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 9h10M7 13h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.6 7-12.2A7 7 0 0 0 5 9.8C5 15.4 12 22 12 22z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></symbol>
+    <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+    <symbol id="i-fone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-foto" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3l10 18H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 17.5v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-cron" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 14l4-4M10 2h4M19 5l2 2" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+    <symbol id="i-camadas" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-luz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M4.2 19.8L7 17M17 7l2.8-2.8" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-setas" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6zM15 6l6 6-6 6z"/></symbol>
+    <symbol id="i-carro-top" viewBox="0 0 40 72"><rect x="4" y="2" width="32" height="68" rx="12" fill="currentColor"/><path d="M9 21 Q20 14 31 21 L29 31 Q20 28 11 31 Z" fill="#0D0D0F" opacity=".8"/><path d="M11 52 Q20 55 29 52 L30 61 Q20 64 10 61 Z" fill="#0D0D0F" opacity=".8"/><rect x="16.5" y="2" width="7" height="68" fill="#fff" opacity=".9"/></symbol>
+  </defs>
+</svg>
+
+<div class="faixa-demo" role="note"><b>Demonstração</b><span>Protótipo criado pela AVO Soluções Digitais para a JAN CAR — não é o site oficial da loja.</span></div>
+
+<header class="topo" id="topo">
+  <div class="topo__in">
+    <a class="marca" href="#inicio" aria-label="JAN CAR Estética Automotiva, voltar ao início">
+      <svg class="marca__emb" viewBox="0 0 200 200" aria-hidden="true"><use href="#emblema"/></svg>
+      <span class="marca__txt"><b>JAN CAR</b><small>Estética Automotiva</small></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <ul>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#pacotes">Pacotes</a></li>
+        <li><a href="#portfolio">Portfólio</a></li>
+        <li><a href="#motos">Motos</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--sm topo__cta" href="#agendar"><span>Reservar box</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="volta" aria-hidden="true"><i></i></div>
+</header>
+
+<nav class="menu-movel carbono" id="menu-movel" aria-label="Menu do celular">
+  <ol>
+    <li><a href="#inicio">Início</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#pacotes">Pacotes</a></li>
+    <li><a href="#portfolio">Portfólio</a></li>
+    <li><a href="#motos">Motos</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#agendar">Agendar</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ol>
+  <div class="menu-movel__rodape">
+    <a class="btn btn--bloco" href="https://wa.me/5551981616194" data-wa="Oi, JAN CAR! Vi o site e quero reservar um horário no box."><span><svg aria-hidden="true"><use href="#i-chat"/></svg>Chamar no WhatsApp</span></a>
+    <p style="margin-top:16px"><span data-loja="horario">Só com hora marcada · fecha às 19h</span><br><span data-loja="telefone">(51) 98161-6194</span></p>
+  </div>
+</nav>
+
+<main id="conteudo">
+
+<!-- ===================== HERÓI ===================== -->
+<section class="heroi carbono" id="inicio" aria-labelledby="heroi-t">
+  <div class="heroi__listras" aria-hidden="true"></div>
+  <div class="wrap heroi__in">
+    <div class="heroi__txt">
+      <div class="luzes" aria-hidden="true">
+        <div class="luzes__barra"><i class="luz"></i><i class="luz"></i><i class="luz"></i><i class="luz"></i><i class="luz"></i></div>
+        <span class="luzes__txt">Procedimento de largada</span>
+      </div>
+      <p class="eyebrow">Estética automotiva premium · São Leopoldo</p>
+      <h1 class="heroi__h1" id="heroi-t"><span>Entra no box.</span><span class="esp">Sai espelho<i>.</i></span></h1>
+      <p class="heroi__lead">Polimento técnico especializado, higienização interna e lavagem técnica <strong>só com hora marcada</strong>: o box fica reservado pro seu carro e cada etapa é feita no detalhe.</p>
+      <div class="heroi__ctas">
+        <a class="btn" href="#agendar"><span>Reservar meu box <svg aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+        <a class="btn btn--ghost" href="#diagnostico"><span>Qual polimento eu preciso?</span></a>
+      </div>
+      <ul class="heroi__chips">
+        <li>Hora marcada</li>
+        <li>Carros e motos</li>
+        <li>São Leopoldo · RS</li>
+      </ul>
+    </div>
+
+    <figure class="heroi__fig">
+      <svg class="heroi__svg" viewBox="0 0 640 330" role="img" aria-labelledby="heroi-svg-t">
+        <title id="heroi-svg-t">Ilustração: carro esportivo vermelho com os pontos de serviço da JAN CAR marcados — faróis, interior, pintura e lataria</title>
+        <defs>
+          <linearGradient id="g-refl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <mask id="m-refl" maskUnits="userSpaceOnUse" x="0" y="234" width="640" height="96"><rect x="0" y="234" width="640" height="96" fill="url(#g-refl)"/></mask>
+          <linearGradient id="g-linha-chao" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        </defs>
+        <g class="veloc" stroke="#fff" stroke-linecap="round" fill="none">
+          <path d="M560 118 H636" stroke-width="2.5"/>
+          <path d="M580 150 H640" stroke-width="1.5"/>
+          <path d="M572 182 H634" stroke-width="2"/>
+          <path d="M520 98 H600" stroke-width="1.2"/>
+          <path d="M590 206 H640" stroke-width="1.2"/>
+        </g>
+        <ellipse cx="320" cy="236" rx="290" ry="9" fill="#000" opacity=".7"/>
+        <use href="#carro-full" transform="translate(20 50)"/>
+        <g mask="url(#m-refl)"><use href="#carro-full" transform="translate(20 418) scale(1 -1)"/></g>
+        <line x1="0" y1="234.5" x2="640" y2="234.5" stroke="url(#g-linha-chao)" stroke-width="1"/>
+        <g class="hud">
+          <path class="hud__ln" d="M76 172 V96"/>
+          <circle class="hud__anel" cx="76" cy="172" r="5"/><circle cx="76" cy="172" r="4.5" fill="#fff"/>
+          <text class="hud__txt" x="40" y="68">FARÓIS</text><text class="hud__sub" x="40" y="86">polimento</text>
+
+          <path class="hud__ln" d="M350 128 V42"/>
+          <circle class="hud__anel" cx="350" cy="128" r="5"/><circle cx="350" cy="128" r="4.5" fill="#fff"/>
+          <text class="hud__txt" x="360" y="30">INTERIOR</text><text class="hud__sub" x="360" y="48">higienização</text>
+
+          <path class="hud__ln" d="M505 140 V82"/>
+          <circle class="hud__anel" cx="505" cy="140" r="5"/><circle cx="505" cy="140" r="4.5" fill="#fff"/>
+          <text class="hud__txt" x="495" y="62" text-anchor="end">PINTURA</text><text class="hud__sub" x="495" y="80" text-anchor="end">polimento técnico</text>
+
+          <path class="hud__ln" d="M300 178 V280"/>
+          <circle class="hud__anel" cx="300" cy="178" r="5"/><circle cx="300" cy="178" r="4.5" fill="#fff"/>
+          <text class="hud__txt" x="310" y="298">LATARIA</text><text class="hud__sub" x="310" y="316">martelinho</text>
+        </g>
+      </svg>
+      <figcaption class="heroi__tel" aria-hidden="true"><span>Box <b>01</b></span><span>Setores <b>4</b></span><span>Status <b>hora marcada</b></span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__faixa">
+    <div class="marquee__trilho">
+      <span>Lavagem técnica<i>///</i>Polimento técnico<i>///</i>Higienização interna<i>///</i>Polimento de faróis<i>///</i>Martelinho<i>///</i>Motos<i>///</i></span>
+      <span>Lavagem técnica<i>///</i>Polimento técnico<i>///</i>Higienização interna<i>///</i>Polimento de faróis<i>///</i>Martelinho<i>///</i>Motos<i>///</i></span>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SERVIÇOS ===================== -->
+<section class="secao" id="servicos" aria-labelledby="servicos-t">
+  <div class="wrap">
+    <header class="sec-cab revela">
+      <p class="eyebrow"><span class="num"><i>01</i></span>Serviços</p>
+      <h2 id="servicos-t">Cada serviço é um <em>setor</em>. Cada setor, feito no detalhe.</h2>
+      <p>Escolha na torre de cronometragem e veja a telemetria de cada serviço: as etapas, pra quem é indicado e quanto tempo o carro fica no box.</p>
+    </header>
+
+    <div class="pitwall revela d1">
+      <div class="torre">
+        <div class="torre__cab"><span>Torre · <b>JAN CAR</b></span><span>Tempo no box</span></div>
+        <div role="tablist" aria-label="Serviços da JAN CAR" aria-orientation="vertical">
+          <button role="tab" id="tab-lavagem" aria-controls="pn-lavagem" aria-selected="true"><span class="pos">1</span><span>Lavagem técnica</span><span class="gap" data-tempo="lavagem">2 h</span></button>
+          <button role="tab" id="tab-polimento" aria-controls="pn-polimento" aria-selected="false" tabindex="-1"><span class="pos">2</span><span>Polimento técnico</span><span class="gap">4 h a 2 dias</span></button>
+          <button role="tab" id="tab-higienizacao" aria-controls="pn-higienizacao" aria-selected="false" tabindex="-1"><span class="pos">3</span><span>Higienização interna</span><span class="gap" data-tempo="higienizacao">5 a 6 h</span></button>
+          <button role="tab" id="tab-farois" aria-controls="pn-farois" aria-selected="false" tabindex="-1"><span class="pos">4</span><span>Polimento de faróis</span><span class="gap" data-tempo="farois">1 h</span></button>
+          <button role="tab" id="tab-martelinho" aria-controls="pn-martelinho" aria-selected="false" tabindex="-1"><span class="pos">5</span><span>Martelinho de ouro</span><span class="gap">avaliação</span></button>
+          <button role="tab" id="tab-motos" aria-controls="pn-motos" aria-selected="false" tabindex="-1"><span class="pos">6</span><span>Motos</span><span class="gap">por serviço</span></button>
+        </div>
+      </div>
+
+      <div>
+        <!-- Lavagem -->
+        <article class="painel" role="tabpanel" id="pn-lavagem" aria-labelledby="tab-lavagem" tabindex="0">
+          <h3>Lavagem técnica</h3>
+          <p class="painel__lead">Não é lavagem de rolo nem de pressa: é a lavagem feita pra não riscar o brilho que você pagou pra ter.</p>
+          <div class="painel__cols">
+            <div><h4>Setores</h4>
+              <ol class="setores-lista">
+                <li>Pré-lavagem com espuma pra soltar a sujeira sem atrito</li>
+                <li>Lavagem manual com luva de microfibra, painel por painel</li>
+                <li>Rodas, caixas de roda e frisos no pincel</li>
+                <li>Secagem sem atrito e acabamento nos detalhes</li>
+              </ol>
+            </div>
+            <div><h4>Indicado para</h4>
+              <ul class="indicado"><li>Manutenção de carro polido</li><li>Quem quer limpeza de verdade, sem micro-riscos</li><li>Antes de um encontro ou viagem</li></ul>
+            </div>
+          </div>
+          <dl class="telemetria">
+            <div><dt>Tempo no box</dt><dd data-tempo="lavagem">2 h</dd></div>
+            <div><dt>A partir de</dt><dd><span data-preco="lavagem">R$ 90</span><small>valores de exemplo</small></dd></div>
+            <div><dt>Agenda</dt><dd>Hora marcada</dd></div>
+          </dl>
+          <div class="painel__ctas"><button type="button" class="btn" data-reservar="lavagem"><span>Reservar este serviço</span></button><a class="btn btn--ghost" href="https://wa.me/5551981616194" data-wa="Oi, JAN CAR! Vi o site e tenho uma dúvida sobre a lavagem técnica."><span>Tirar dúvida</span></a></div>
+        </article>
+
+        <!-- Polimento -->
+        <article class="painel" role="tabpanel" id="pn-polimento" aria-labelledby="tab-polimento" tabindex="0" hidden>
+          <h3>Polimento técnico especializado</h3>
+          <p class="painel__lead">Primeiro a pintura é avaliada sob luz; só depois se decide o nível de correção. Três níveis, um objetivo: brilho que não é maquiagem.</p>
+          <div class="painel__cols">
+            <div><h4>Níveis de correção</h4>
+              <ul class="niveis">
+                <li><b>Técnico</b>Uma etapa: tira opacidade e marcas leves, devolve cor e brilho à pintura saudável.</li>
+                <li><b>Corretivo</b>Corte + refino: remove hologramas, micro-riscos e manchas de água.</li>
+                <li><b>Espelhamento</b>Várias etapas e acabamento fino: profundidade de showroom.</li>
+              </ul>
+            </div>
+            <div><h4>Indicado para</h4>
+              <ul class="indicado"><li>Pintura opaca ou "lavada"</li><li>Teia de riscos em volta da luz do sol</li><li>Quem vai vender ou quer valorizar na troca</li><li>Carro de encontro e de coleção</li></ul>
+            </div>
+          </div>
+          <dl class="telemetria">
+            <div><dt>Tempo no box</dt><dd>4 h a 2 dias<small>conforme o nível</small></dd></div>
+            <div><dt>A partir de</dt><dd><span data-preco="tecnico">R$ 450</span><small>valores de exemplo</small></dd></div>
+            <div><dt>Não sabe qual?</dt><dd><a href="#diagnostico" style="color:#fff">Diagnóstico</a></dd></div>
+          </dl>
+          <div class="painel__ctas"><a class="btn" href="#diagnostico"><span>Fazer o diagnóstico</span></a><button type="button" class="btn btn--ghost" data-reservar="tecnico"><span>Reservar polimento</span></button></div>
+        </article>
+
+        <!-- Higienização -->
+        <article class="painel" role="tabpanel" id="pn-higienizacao" aria-labelledby="tab-higienizacao" tabindex="0" hidden>
+          <h3>Higienização interna</h3>
+          <p class="painel__lead">Banco, carpete, teto, cinto e painel limpos de verdade: a sujeira, a mancha e o cheiro saem junto.</p>
+          <div class="painel__cols">
+            <div><h4>Setores</h4>
+              <ol class="setores-lista">
+                <li>Aspiração completa, inclusive trilhos e frestas</li>
+                <li>Bancos e carpetes com limpeza por extração</li>
+                <li>Teto, portas, painel e cintos com produto certo pra cada material</li>
+                <li>Acabamento e conferência com luz</li>
+              </ol>
+            </div>
+            <div><h4>Indicado para</h4>
+              <ul class="indicado"><li>Carro com criança ou pet</li><li>Usado recém-comprado</li><li>Mancha ou cheiro que não sai</li></ul>
+            </div>
+          </div>
+          <dl class="telemetria">
+            <div><dt>Tempo no box</dt><dd data-tempo="higienizacao">5 a 6 h</dd></div>
+            <div><dt>A partir de</dt><dd><span data-preco="higienizacao">R$ 250</span><small>valores de exemplo</small></dd></div>
+            <div><dt>Agenda</dt><dd>Hora marcada</dd></div>
+          </dl>
+          <div class="painel__ctas"><button type="button" class="btn" data-reservar="higienizacao"><span>Reservar este serviço</span></button><a class="btn btn--ghost" href="https://wa.me/5551981616194" data-wa="Oi, JAN CAR! Vi o site e tenho uma dúvida sobre a higienização interna."><span>Tirar dúvida</span></a></div>
+        </article>
+
+        <!-- Faróis -->
+        <article class="painel" role="tabpanel" id="pn-farois" aria-labelledby="tab-farois" tabindex="0" hidden>
+          <h3>Polimento de faróis</h3>
+          <p class="painel__lead">Farol amarelado envelhece o carro e ilumina menos. O polimento devolve a transparência e a luz volta pra estrada.</p>
+          <div class="painel__cols">
+            <div><h4>Setores</h4>
+              <ol class="setores-lista">
+                <li>Proteção da pintura em volta do farol</li>
+                <li>Remoção da camada oxidada</li>
+                <li>Polimento até a lente ficar cristalina</li>
+                <li>Finalização com proteção</li>
+              </ol>
+            </div>
+            <div><h4>Indicado para</h4>
+              <ul class="indicado"><li>Faróis amarelados, opacos ou foscos</li><li>Quem vai vender o carro</li><li>Quem dirige muito à noite</li></ul>
+            </div>
+          </div>
+          <dl class="telemetria">
+            <div><dt>Tempo no box</dt><dd data-tempo="farois">1 h</dd></div>
+            <div><dt>A partir de</dt><dd><span data-preco="farois">R$ 90</span><small>valores de exemplo</small></dd></div>
+            <div><dt>Agenda</dt><dd>Hora marcada</dd></div>
+          </dl>
+          <div class="painel__ctas"><button type="button" class="btn" data-reservar="farois"><span>Reservar este serviço</span></button><a class="btn btn--ghost" href="#portfolio"><span>Ver antes e depois</span></a></div>
+        </article>
+
+        <!-- Martelinho -->
+        <article class="painel" role="tabpanel" id="pn-martelinho" aria-labelledby="tab-martelinho" tabindex="0" hidden>
+          <h3>Martelinho de ouro</h3>
+          <p class="painel__lead">Amassado de estacionamento, de granizo ou batidinha de porta: quando a pintura não rompeu, dá pra desamassar sem repintar e manter a pintura original.</p>
+          <div class="painel__cols">
+            <div><h4>Setores</h4>
+              <ol class="setores-lista">
+                <li>Avaliação, que pode começar por foto no WhatsApp</li>
+                <li>Acesso pelo lado de dentro da peça</li>
+                <li>Desamassamento com ferramentas específicas</li>
+                <li>Conferência com luz e acabamento</li>
+              </ol>
+            </div>
+            <div><h4>Indicado para</h4>
+              <ul class="indicado"><li>Amassados sem trinca na pintura</li><li>Marcas de granizo</li><li>Quem quer manter a pintura de fábrica</li></ul>
+            </div>
+          </div>
+          <dl class="telemetria">
+            <div><dt>Tempo no box</dt><dd>Sob avaliação</dd></div>
+            <div><dt>A partir de</dt><dd><span data-preco="martelinho">R$ 150</span><small>por amassado · exemplo</small></dd></div>
+            <div><dt>Orçamento</dt><dd>Por foto</dd></div>
+          </dl>
+          <div class="painel__ctas"><a class="btn" href="https://wa.me/5551981616194" data-wa="Oi, JAN CAR! Vi o site e quero orçar um martelinho. Vou mandar a foto do amassado."><span><svg aria-hidden="true"><use href="#i-foto"/></svg>Mandar foto do amassado</span></a></div>
+        </article>
+
+        <!-- Motos -->
+        <article class="painel" role="tabpanel" id="pn-motos" aria-labelledby="tab-motos" tabindex="0" hidden>
+          <h3>Motos</h3>
+          <p class="painel__lead">Moto também tem box com hora marcada: lavagem técnica com cuidado na parte elétrica e polimento de tanque, carenagem e farol.</p>
+          <div class="painel__cols">
+            <div><h4>Setores</h4>
+              <ol class="setores-lista">
+                <li>Proteção da parte elétrica e do painel</li>
+                <li>Lavagem técnica de quadro, rodas e motor</li>
+                <li>Polimento de tanque e carenagens (se contratado)</li>
+                <li>Secagem e acabamento nos plásticos</li>
+              </ol>
+            </div>
+            <div><h4>Indicado para</h4>
+              <ul class="indicado"><li>Moto de passeio e de estrada</li><li>Tanque marcado de zíper de jaqueta</li><li>Carenagem opaca</li></ul>
+            </div>
+          </div>
+          <dl class="telemetria">
+            <div><dt>Tempo no box</dt><dd>Por serviço</dd></div>
+            <div><dt>A partir de</dt><dd><span data-preco-moto="lavagem">R$ 70</span><small>valores de exemplo</small></dd></div>
+            <div><dt>Agenda</dt><dd>Hora marcada</dd></div>
+          </dl>
+          <div class="painel__ctas"><a class="btn" href="#motos"><span>Ver serviços de moto</span></a><button type="button" class="btn btn--ghost" data-reservar="lavagem" data-reservar-porte="moto"><span>Reservar para moto</span></button></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DIAGNÓSTICO ===================== -->
+<section class="secao secao--alt carbono" id="diagnostico" aria-labelledby="diag-t">
+  <div class="wrap quiz-wrap">
+    <div class="quiz-lado revela">
+      <header class="sec-cab" style="margin-bottom:0">
+        <p class="eyebrow"><span class="num"><i>02</i></span>Diagnóstico</p>
+        <h2 id="diag-t">Qual polimento o seu carro <em>precisa?</em></h2>
+        <p>Quatro perguntas, igual engenheiro de pista lendo telemetria. No fim, você recebe o nível de correção indicado — e a equipe confirma olhando a pintura sob luz, no box.</p>
+      </header>
+      <ul>
+        <li><span class="lv"><i class="on"></i><i></i><i></i></span><span><b>Técnico</b><span>Pintura saudável que perdeu o brilho.</span></span></li>
+        <li><span class="lv"><i class="on"></i><i class="on"></i><i></i></span><span><b>Corretivo</b><span>Hologramas, micro-riscos e manchas de água.</span></span></li>
+        <li><span class="lv"><i class="on"></i><i class="on"></i><i class="on"></i></span><span><b>Espelhamento</b><span>Profundidade de showroom, pra ver o rosto no capô.</span></span></li>
+      </ul>
+    </div>
+
+    <div class="quiz revela d1" id="quiz">
+      <div class="quiz__cab"><span class="rec">Telemetria da pintura</span><b id="quiz-contador" aria-live="polite">Setor 1 de 4</b></div>
+      <div class="setores" aria-hidden="true"><i class="atual"></i><i></i><i></i><i></i></div>
+      <div class="quiz__corpo" id="quiz-corpo">
+        <noscript><p>O diagnóstico precisa de JavaScript. Se preferir, chame a equipe no WhatsApp: (51) 98161-6194.</p></noscript>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PACOTES ===================== -->
+<section class="secao" id="pacotes" aria-labelledby="pacotes-t">
+  <div class="wrap">
+    <header class="sec-cab revela">
+      <p class="eyebrow"><span class="num"><i>03</i></span>Pacotes</p>
+      <h2 id="pacotes-t">Estratégia de corrida <em>pra cada carro.</em></h2>
+      <p>Combos montados como um fim de semana de prova: do treino livre ao pódio. Escolha o porte e veja quanto fica.</p>
+    </header>
+
+    <div class="pac-topo revela">
+      <div class="porte" role="group" aria-label="Porte do veículo">
+        <button type="button" data-porte="hatch" aria-pressed="true">Hatch</button>
+        <button type="button" data-porte="seda" aria-pressed="false">Sedã</button>
+        <button type="button" data-porte="suv" aria-pressed="false">SUV / Picape</button>
+      </div>
+      <span class="selo-ex">Valores de exemplo · sujeitos à avaliação</span>
+    </div>
+
+    <div class="pacotes" id="lista-pacotes">
+      <article class="pac revela" data-pacote="treino">
+        <span class="pac__tag" aria-hidden="true">Q1</span>
+        <h3>Treino livre</h3>
+        <p class="pac__frase">Pra manter o carro afiado entre uma correção e outra.</p>
+        <ul class="pac__itens"><li>Lavagem técnica</li><li>Polimento de faróis</li></ul>
+        <p class="pac__de">Avulso: —</p>
+        <p class="pac__preco"><small>por</small><b>—</b></p>
+        <p class="pac__eco">&nbsp;</p>
+        <button type="button" class="btn btn--ghost btn--bloco" data-reservar-pacote="treino"><span>Quero este pacote</span></button>
+      </article>
+      <article class="pac pac--destaque revela d1" data-pacote="pole">
+        <span class="pac__tag" aria-hidden="true">Q2</span>
+        <span class="pac__sugestao">Sugestão do box</span>
+        <h3>Pole position</h3>
+        <p class="pac__frase">Brilho de volta por fora e interior zerado por dentro.</p>
+        <ul class="pac__itens"><li>Lavagem técnica</li><li>Polimento técnico</li><li>Higienização interna</li></ul>
+        <p class="pac__de">Avulso: —</p>
+        <p class="pac__preco"><small>por</small><b>—</b></p>
+        <p class="pac__eco">&nbsp;</p>
+        <button type="button" class="btn btn--bloco" data-reservar-pacote="pole"><span>Quero este pacote</span></button>
+      </article>
+      <article class="pac revela d2" data-pacote="podio">
+        <span class="pac__tag" aria-hidden="true">Q3</span>
+        <h3>Pódio espelho</h3>
+        <p class="pac__frase">Correção completa, interior limpo e faróis cristalinos. Sai pronto pra foto.</p>
+        <ul class="pac__itens"><li>Lavagem técnica</li><li>Espelhamento</li><li>Higienização interna</li><li>Polimento de faróis</li></ul>
+        <p class="pac__de">Avulso: —</p>
+        <p class="pac__preco"><small>por</small><b>—</b></p>
+        <p class="pac__eco">&nbsp;</p>
+        <button type="button" class="btn btn--ghost btn--bloco" data-reservar-pacote="podio"><span>Quero este pacote</span></button>
+      </article>
+    </div>
+
+    <div class="avulsos revela">
+      <div>
+        <h3>Avulsos</h3>
+        <p>Quer só um serviço? A tabela acompanha o porte escolhido acima. Martelinho é orçado por amassado, de preferência com foto.</p>
+        <span class="selo-ex">Valores de exemplo</span>
+      </div>
+      <table class="tabela" id="tabela-avulsos">
+        <caption>Tabela avulsa · <span id="th-porte">Hatch</span></caption>
+        <thead><tr><th scope="col">Serviço</th><th scope="col">Tempo no box</th><th scope="col">Valor</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PORTFÓLIO ===================== -->
+<section class="secao secao--alt" id="portfolio" aria-labelledby="portfolio-t">
+  <div class="wrap">
+    <header class="sec-cab revela">
+      <p class="eyebrow"><span class="num"><i>04</i></span>Portfólio</p>
+      <h2 id="portfolio-t">Efeito espelho: <em>arraste e compare.</em></h2>
+      <p>Antes e depois de verdade é com foto do trabalho da JAN CAR. Enquanto isso, a ilustração mostra o que muda: o reflexo borrado e cheio de hologramas vira espelho.</p>
+    </header>
+
+    <div class="revela">
+      <div class="cenas" role="group" aria-label="Escolha o exemplo">
+        <button type="button" data-cena="pintura" aria-pressed="true" data-legenda="Pintura preta sob luz de box: hologramas, riscos e manchas de água (antes) × reflexo nítido e profundo (depois)."><span>Pintura</span></button>
+        <button type="button" data-cena="farol" aria-pressed="false" data-legenda="Farol amarelado, opaco e trincado (antes) × lente cristalina, com a luz de volta (depois)."><span>Farol</span></button>
+        <button type="button" data-cena="banco" aria-pressed="false" data-legenda="Banco com manchas, poeira e migalhas (antes) × higienizado e com cara de novo (depois)."><span>Interior</span></button>
+      </div>
+
+      <div class="cmp" id="cmp">
+        <!-- cena: pintura -->
+        <div class="cmp__cena" data-cena="pintura">
+          <svg class="cmp__img cmp__antes" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="800" height="500" fill="url(#g-pint-a)"/>
+            <path d="M0 330 C200 300 520 300 800 340 L800 500 L0 500 Z" fill="#26272c"/>
+            <g filter="url(#f-blur6)" opacity=".5">
+              <rect x="420" y="50" width="38" height="240" rx="8" transform="rotate(18 439 170)" fill="#fff"/>
+              <rect x="505" y="50" width="38" height="240" rx="8" transform="rotate(18 524 170)" fill="#fff"/>
+              <text x="70" y="235" font-family="Russo One, sans-serif" font-size="96" fill="#E10600" opacity=".55">JAN CAR</text>
+            </g>
+            <g fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.4">
+              <circle cx="482" cy="170" r="38" stroke-dasharray="10 14"/>
+              <circle cx="482" cy="170" r="60" stroke-dasharray="22 10 6 12"/>
+              <circle cx="482" cy="170" r="84" stroke-dasharray="14 18"/>
+              <circle cx="482" cy="170" r="110" stroke-dasharray="30 12 8 20"/>
+              <circle cx="482" cy="170" r="138" stroke-dasharray="18 26"/>
+              <circle cx="482" cy="170" r="168" stroke-dasharray="40 20 10 30" stroke-opacity=".15"/>
+              <circle cx="482" cy="170" r="204" stroke-dasharray="26 34" stroke-opacity=".1"/>
+            </g>
+            <g stroke="#fff" stroke-opacity=".3" stroke-width="1.3" stroke-linecap="round" fill="none">
+              <path d="M90 120 L260 88"/><path d="M120 392 C220 370 300 382 380 360"/><path d="M610 390 L720 300"/><path d="M60 300 L150 268"/><path d="M640 70 L760 40"/>
+            </g>
+            <g fill="none" stroke="#dfe3e8" stroke-opacity=".38" stroke-width="1.6">
+              <circle cx="140" cy="160" r="9"/><circle cx="176" cy="192" r="5"/><circle cx="232" cy="140" r="7"/><circle cx="662" cy="120" r="8"/><circle cx="702" cy="172" r="5"/><circle cx="322" cy="425" r="10"/><circle cx="362" cy="448" r="6"/><circle cx="602" cy="440" r="8"/><circle cx="92" cy="425" r="7"/><circle cx="742" cy="412" r="9"/><circle cx="280" cy="300" r="6"/><circle cx="560" cy="330" r="7"/>
+            </g>
+            <rect width="800" height="500" fill="#c9cdd4" opacity=".08"/>
+          </svg>
+          <svg class="cmp__img cmp__depois" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="800" height="500" fill="url(#g-pint-d)"/>
+            <path d="M0 0 H800 V80 C520 150 260 120 0 190 Z" fill="url(#g-ceu)" opacity=".28"/>
+            <path d="M0 330 C200 300 520 300 800 340 L800 500 L0 500 Z" fill="#060607"/>
+            <path d="M0 330 C200 300 520 300 800 340" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none"/>
+            <g filter="url(#f-glow)">
+              <rect x="420" y="50" width="38" height="240" rx="8" transform="rotate(18 439 170)" fill="#fff"/>
+              <rect x="505" y="50" width="38" height="240" rx="8" transform="rotate(18 524 170)" fill="#fff"/>
+            </g>
+            <text x="70" y="235" font-family="Russo One, sans-serif" font-size="96" fill="#E10600">JAN CAR</text>
+            <text x="70" y="235" font-family="Russo One, sans-serif" font-size="96" fill="none" stroke="#ff8a80" stroke-width="1" opacity=".6">JAN CAR</text>
+            <g fill="#fff">
+              <use href="#p-brilho" transform="translate(458 96) scale(.9)"/>
+              <use href="#p-brilho" transform="translate(560 250) scale(.6)"/>
+              <use href="#p-brilho" transform="translate(690 360) scale(.5)"/>
+            </g>
+          </svg>
+        </div>
+        <!-- cena: farol -->
+        <div class="cmp__cena" data-cena="farol" hidden>
+          <svg class="cmp__img cmp__antes" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="800" height="500" fill="url(#g-lat-farol)"/>
+            <path d="M0 425 C250 395 560 400 800 435 L800 500 L0 500 Z" fill="#3d0100"/>
+            <use href="#p-lente" fill="#15161a"/>
+            <g clip-path="url(#c-lente)">
+              <circle cx="300" cy="262" r="62" fill="#6d6f75" filter="url(#f-blur6)"/>
+              <rect x="420" y="190" width="220" height="16" rx="8" fill="#9a9ca1" filter="url(#f-blur6)"/>
+            </g>
+            <use href="#p-lente" fill="#d9c27a" opacity=".8"/>
+            <use href="#p-lente" fill="url(#pt-craze)"/>
+            <use href="#p-lente" fill="#fff" opacity=".1"/>
+            <use href="#p-lente" fill="none" stroke="#2a0805" stroke-width="7"/>
+            <rect width="800" height="500" fill="#b8a98a" opacity=".06"/>
+          </svg>
+          <svg class="cmp__img cmp__depois" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="800" height="500" fill="url(#g-lat-farol)"/>
+            <path d="M0 60 C260 30 540 30 800 70" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none"/>
+            <path d="M0 425 C250 395 560 400 800 435 L800 500 L0 500 Z" fill="#3d0100"/>
+            <use href="#p-lente" fill="url(#g-vidro-farol)"/>
+            <g clip-path="url(#c-lente)">
+              <circle cx="300" cy="262" r="64" fill="url(#g-cromo)"/>
+              <circle cx="300" cy="262" r="36" fill="#0b0d10" stroke="#a9bccf" stroke-width="3"/>
+              <circle cx="300" cy="262" r="17" fill="#eef7ff" filter="url(#f-glow)"/>
+              <rect x="420" y="190" width="220" height="14" rx="7" fill="#fff" filter="url(#f-glow)"/>
+              <path d="M190 214 C300 164 480 154 660 152" stroke="#fff" stroke-opacity=".5" stroke-width="10" fill="none" stroke-linecap="round"/>
+            </g>
+            <use href="#p-lente" fill="none" stroke="#120202" stroke-width="7"/>
+            <g fill="#fff">
+              <use href="#p-brilho" transform="translate(238 206) scale(.8)"/>
+              <use href="#p-brilho" transform="translate(612 160) scale(.6)"/>
+            </g>
+          </svg>
+        </div>
+        <!-- cena: banco -->
+        <div class="cmp__cena" data-cena="banco" hidden>
+          <svg class="cmp__img cmp__antes" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="800" height="500" fill="#17171a"/>
+            <rect y="462" width="800" height="38" fill="#232226"/>
+            <rect x="388" y="110" width="7" height="24" fill="#3a3b40"/><rect x="405" y="110" width="7" height="24" fill="#3a3b40"/>
+            <rect x="335" y="40" width="130" height="78" rx="30" fill="#55565b"/>
+            <path d="M300 150 C300 132 316 124 334 124 L466 124 C484 124 500 132 500 150 L522 330 C524 350 510 362 490 362 L310 362 C290 362 276 350 278 330 Z" fill="#505156"/>
+            <path d="M240 372 C240 356 256 348 276 348 L524 348 C544 348 560 356 560 372 L572 430 C575 450 560 462 540 462 L262 462 C242 462 226 450 228 430 Z" fill="#4a4b50"/>
+            <g stroke="#3f4045" stroke-width="3" fill="none"><path d="M332 150 L320 340"/><path d="M468 150 L480 340"/><path d="M262 400 H540"/></g>
+            <g filter="url(#f-blur3)">
+              <ellipse cx="420" cy="250" rx="36" ry="22" fill="#6e5a3a" opacity=".75"/>
+              <ellipse cx="360" cy="402" rx="48" ry="18" fill="#634f32" opacity=".75"/>
+              <ellipse cx="472" cy="424" rx="22" ry="12" fill="#6e5a3a" opacity=".6"/>
+              <ellipse cx="380" cy="190" rx="16" ry="10" fill="#5d4a30" opacity=".6"/>
+            </g>
+            <circle cx="302" cy="420" r="22" fill="none" stroke="#7a5f3a" stroke-width="4" opacity=".55"/>
+            <g fill="#cdb98e" opacity=".75"><circle cx="330" cy="440" r="2.5"/><circle cx="345" cy="446" r="2"/><circle cx="420" cy="436" r="3"/><circle cx="500" cy="445" r="2"/><circle cx="512" cy="438" r="2.5"/><circle cx="452" cy="450" r="2"/><circle cx="288" cy="452" r="2"/><circle cx="398" cy="452" r="2.2"/></g>
+            <rect width="800" height="500" fill="#a39f98" opacity=".09"/>
+          </svg>
+          <svg class="cmp__img cmp__depois" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="800" height="500" fill="#0e0e10"/>
+            <rect y="462" width="800" height="38" fill="#141416"/>
+            <rect x="388" y="110" width="7" height="24" fill="#8A8F98"/><rect x="405" y="110" width="7" height="24" fill="#8A8F98"/>
+            <rect x="335" y="40" width="130" height="78" rx="30" fill="url(#g-banco-d)"/>
+            <path d="M300 150 C300 132 316 124 334 124 L466 124 C484 124 500 132 500 150 L522 330 C524 350 510 362 490 362 L310 362 C290 362 276 350 278 330 Z" fill="url(#g-banco-d)"/>
+            <path d="M240 372 C240 356 256 348 276 348 L524 348 C544 348 560 356 560 372 L572 430 C575 450 560 462 540 462 L262 462 C242 462 226 450 228 430 Z" fill="url(#g-banco-d)"/>
+            <path d="M334 150 L322 340 L478 340 L466 150 Z" fill="#1a1b1f"/>
+            <g stroke="#E10600" stroke-width="2.2" fill="none" stroke-dasharray="7 5"><path d="M332 150 L320 340"/><path d="M468 150 L480 340"/><path d="M262 400 H540"/><path d="M345 56 H455"/></g>
+            <path d="M318 140 C360 132 440 132 484 140" stroke="#fff" stroke-opacity=".22" stroke-width="3" fill="none"/>
+            <g fill="#fff"><use href="#p-brilho" transform="translate(470 180) scale(.7)"/><use href="#p-brilho" transform="translate(300 380) scale(.5)"/><use href="#p-brilho" transform="translate(430 70) scale(.45)"/></g>
+          </svg>
+        </div>
+        <span class="cmp__rot cmp__rot--a">Antes</span>
+        <span class="cmp__rot cmp__rot--d">Depois</span>
+        <input class="cmp__range" type="range" min="0" max="100" value="50" aria-label="Divisória do comparador antes e depois (use as setas)">
+        <div class="cmp__alca" aria-hidden="true"><span><svg viewBox="0 0 24 24"><use href="#i-setas"/></svg></span></div>
+        <span class="cmp__selo">Ilustração · foto real do trabalho da loja aqui</span>
+      </div>
+      <p class="cmp-legenda" id="cmp-legenda" aria-live="polite">Pintura preta sob luz de box: hologramas, riscos e manchas de água (antes) × reflexo nítido e profundo (depois).</p>
+    </div>
+
+    <div class="galeria-cab revela">
+      <div>
+        <h3>Galeria do box</h3>
+        <p>Espaços prontos pras fotos reais da JAN CAR (com autorização dos clientes). Cada card vira um antes e depois.</p>
+      </div>
+      <a class="btn btn--ghost btn--sm" href="https://www.instagram.com/jan.carauto/" data-insta><span><svg aria-hidden="true"><use href="#i-camera"/></svg>Ver no Instagram</span></a>
+    </div>
+    <div class="galeria">
+      <figure class="slot revela"><span class="slot__n">01</span><svg aria-hidden="true"><use href="#i-foto"/></svg><b>Foto real aqui</b><figcaption>Polimento corretivo · antes e depois</figcaption></figure>
+      <figure class="slot revela d1"><span class="slot__n">02</span><svg aria-hidden="true"><use href="#i-foto"/></svg><b>Foto real aqui</b><figcaption>Espelhamento · reflexo no capô</figcaption></figure>
+      <figure class="slot revela d2"><span class="slot__n">03</span><svg aria-hidden="true"><use href="#i-foto"/></svg><b>Foto real aqui</b><figcaption>Higienização interna · bancos</figcaption></figure>
+      <figure class="slot revela"><span class="slot__n">04</span><svg aria-hidden="true"><use href="#i-foto"/></svg><b>Foto real aqui</b><figcaption>Polimento de faróis</figcaption></figure>
+      <figure class="slot revela d1"><span class="slot__n">05</span><svg aria-hidden="true"><use href="#i-foto"/></svg><b>Foto real aqui</b><figcaption>Martelinho · amassado na porta</figcaption></figure>
+      <figure class="slot revela d2"><span class="slot__n">06</span><svg aria-hidden="true"><use href="#i-foto"/></svg><b>Foto real aqui</b><figcaption>Moto · lavagem técnica</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MOTOS ===================== -->
+<section class="secao" id="motos" aria-labelledby="motos-t">
+  <div class="wrap motos">
+    <div class="revela">
+      <header class="sec-cab" style="margin-bottom:0">
+        <p class="eyebrow"><span class="num"><i>05</i></span>Motos</p>
+        <h2 id="motos-t">Duas rodas, <em>mesmo padrão</em> de box.</h2>
+        <p>Moto suja de estrada, tanque marcado de zíper de jaqueta, carenagem opaca: entra com hora marcada e sai pronta pro passeio de domingo.</p>
+      </header>
+      <ul class="moto-lista">
+        <li><b>Lavagem técnica de moto</b><span>Cuidado com elétrica, painel e corrente</span><em data-preco-moto="lavagem">R$ 70</em></li>
+        <li><b>Polimento técnico</b><span>Tanque e carenagens com brilho de volta</span><em data-preco-moto="tecnico">R$ 250</em></li>
+        <li><b>Polimento corretivo</b><span>Riscos e marcas de uso no tanque e na pintura</span><em data-preco-moto="corretivo">R$ 400</em></li>
+        <li><b>Polimento de farol</b><span>Lente amarelada ou fosca</span><em data-preco-moto="farois">R$ 90</em></li>
+      </ul>
+      <p style="margin:-14px 0 26px"><span class="selo-ex">Valores de exemplo</span></p>
+      <div style="padding-left:4px"><button type="button" class="btn" data-reservar="lavagem" data-reservar-porte="moto"><span>Reservar box pra minha moto</span></button></div>
+    </div>
+    <figure class="motos__fig revela d1">
+      <svg viewBox="0 0 560 320" role="img" aria-labelledby="moto-svg-t">
+        <title id="moto-svg-t">Ilustração de uma moto esportiva vermelha</title>
+        <ellipse cx="280" cy="298" rx="230" ry="8" fill="#000" opacity=".6"/>
+        <path d="M300 216 L420 234" stroke="#8A8F98" stroke-width="12" stroke-linecap="round"/>
+        <path d="M296 228 L440 202 L476 198" stroke="#B6BAC2" stroke-width="13" stroke-linecap="round" fill="none"/>
+        <path d="M232 160 L322 160 L332 222 L252 228 Z" fill="#2a2c33"/>
+        <path d="M250 175 H318 M254 192 H322 M256 208 H324" stroke="#45484f" stroke-width="3"/>
+        <g>
+          <circle cx="130" cy="234" r="60" fill="#0b0b0d" stroke="#2c2e35" stroke-width="2"/>
+          <circle cx="130" cy="234" r="42" fill="none" stroke="#8A8F98" stroke-width="4"/>
+          <circle cx="130" cy="234" r="27" fill="none" stroke="#B6BAC2" stroke-width="2" stroke-dasharray="5 4"/>
+          <path d="M130 192 V276 M94 213 L166 255 M94 255 L166 213" stroke="#E10600" stroke-width="3"/>
+          <circle cx="130" cy="234" r="7" fill="#E10600"/>
+        </g>
+        <g>
+          <circle cx="420" cy="234" r="62" fill="#0b0b0d" stroke="#2c2e35" stroke-width="2"/>
+          <circle cx="420" cy="234" r="44" fill="none" stroke="#8A8F98" stroke-width="4"/>
+          <path d="M420 190 V278 M382 212 L458 256 M382 256 L458 212" stroke="#E10600" stroke-width="3"/>
+          <circle cx="420" cy="234" r="7" fill="#E10600"/>
+        </g>
+        <path d="M130 234 L178 104" stroke="#B6BAC2" stroke-width="10" stroke-linecap="round"/>
+        <path d="M108 160 C112 128 140 102 182 92 L212 88 L232 128 C258 114 292 108 322 114 L408 116 C436 110 462 98 490 90 L498 100 C488 124 466 138 434 144 L344 158 C336 190 318 214 280 224 L210 226 C178 226 160 210 150 196 Z" fill="url(#g-lataria)"/>
+        <path d="M182 92 L198 62 L222 70 L212 88 Z" fill="#9fb4c8" opacity=".55"/>
+        <path d="M330 112 L408 112 C424 110 440 104 452 100 L456 108 C440 117 420 123 400 125 L334 127 Z" fill="#111214"/>
+        <path d="M112 150 L136 140 L134 152 L113 158 Z" fill="#fff"/>
+        <path d="M150 150 C190 128 260 122 330 130" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none"/>
+        <circle cx="272" cy="182" r="22" fill="#fff"/>
+        <text x="272" y="190" text-anchor="middle" font-family="Russo One, sans-serif" font-size="20" fill="#0D0D0F">JC</text>
+      </svg>
+      <figcaption>Ilustração · foto real de moto atendida aqui</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== SOBRE ===================== -->
+<section class="secao secao--alt carbono" id="sobre" aria-labelledby="sobre-t">
+  <div class="wrap">
+    <header class="sec-cab revela">
+      <p class="eyebrow"><span class="num"><i>06</i></span>Sobre a JAN CAR</p>
+      <h2 id="sobre-t">Hora marcada não é frescura. <em>É método.</em></h2>
+      <p>A JAN CAR trabalha só com horário reservado porque polimento técnico e higienização de verdade não combinam com fila na calçada. Quando o seu carro entra, o box é dele: tempo pra cada etapa, luz pra conferir e produto certo pra cada superfície.</p>
+    </header>
+
+    <div class="pilares revela">
+      <div class="pilar"><svg aria-hidden="true"><use href="#i-cron"/></svg><h3>Box reservado</h3><p>O seu horário é do seu carro. Sem fila na calçada, sem encaixe na pressa.</p></div>
+      <div class="pilar"><svg aria-hidden="true"><use href="#i-camadas"/></svg><h3>Setor por setor</h3><p>Cada etapa é conferida antes da próxima, com o produto certo pra cada material.</p></div>
+      <div class="pilar"><svg aria-hidden="true"><use href="#i-luz"/></svg><h3>Resultado na luz</h3><p>A entrega é feita mostrando o resultado, com você olhando cada detalhe.</p></div>
+    </div>
+
+    <div class="volta-box">
+      <h3 class="revela">A sua volta no box</h3>
+      <ol class="passos">
+        <li class="revela"><span class="n"><i>01</i></span><b>Reserva</b><p>Você escolhe dia e horário no grid ou no WhatsApp. A equipe confirma.</p></li>
+        <li class="revela d1"><span class="n"><i>02</i></span><b>Check-in</b><p>Inspeção da pintura e do interior sob luz, com você junto, pra alinhar o que dá pra fazer.</p></li>
+        <li class="revela d2"><span class="n"><i>03</i></span><b>Execução</b><p>Serviço por etapas, sem pressa: o box é do seu carro.</p></li>
+        <li class="revela d3"><span class="n"><i>04</i></span><b>Bandeirada</b><p>Entrega com conferência final. Carro pronto pra foto.</p></li>
+      </ol>
+    </div>
+
+    <div class="radios">
+      <figure class="radio revela"><div class="radio__cab">Rádio · cliente no Google</div><div class="onda" aria-hidden="true"></div><blockquote>“Atendimento top, serviço de excelência, o carro ficou um espelho.”</blockquote><figcaption>— cliente no Google</figcaption></figure>
+      <figure class="radio revela d1"><div class="radio__cab">Rádio · cliente no Google</div><div class="onda" aria-hidden="true"></div><blockquote>“Todas as etapas feitas no detalhe e com resultado comprovado.”</blockquote><figcaption>— cliente no Google</figcaption></figure>
+      <figure class="radio revela d2"><div class="radio__cab">Rádio · cliente no Google</div><div class="onda" aria-hidden="true"></div><blockquote>“Tudo feito com muito capricho e com produtos de qualidade.”</blockquote><figcaption>— cliente no Google</figcaption></figure>
+    </div>
+
+    <div class="insta revela">
+      <svg aria-hidden="true"><use href="#i-camera"/></svg>
+      <div><b>@jan.carauto</b><p>811 seguidores · destaques: Motos, Lavagem técnica, Polimento, Higienização interna, Polimento de faróis e Martelinho.</p></div>
+      <a class="btn btn--sm" href="https://www.instagram.com/jan.carauto/" data-insta><span>Seguir no Instagram</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AGENDAMENTO ===================== -->
+<section class="secao" id="agendar" aria-labelledby="agendar-t">
+  <div class="wrap">
+    <header class="sec-cab revela">
+      <p class="eyebrow"><span class="num"><i>07</i></span>Agendamento</p>
+      <h2 id="agendar-t" tabindex="-1">Grid de largada: <em>escolha sua posição.</em></h2>
+      <p>Monte a reserva em cinco passos. No fim, a ficha vai pronta pro WhatsApp da JAN CAR e a equipe confirma o seu box.</p>
+    </header>
+
+    <div class="agenda">
+      <form class="revela" id="form-agenda" novalidate onsubmit="return false">
+        <fieldset class="passo">
+          <legend><span class="num">1</span>Serviço <small>pode marcar mais de um</small></legend>
+          <div class="chips" id="ag-servicos"></div>
+        </fieldset>
+
+        <fieldset class="passo">
+          <legend><span class="num">2</span>Veículo</legend>
+          <div class="chips" id="ag-porte">
+            <button type="button" class="chip" data-porte="hatch" aria-pressed="false"><span>Hatch</span></button>
+            <button type="button" class="chip" data-porte="seda" aria-pressed="false"><span>Sedã</span></button>
+            <button type="button" class="chip" data-porte="suv" aria-pressed="false"><span>SUV / Picape</span></button>
+            <button type="button" class="chip" data-porte="moto" aria-pressed="false"><span>Moto</span></button>
+          </div>
+          <div class="campo"><label for="ag-modelo">Modelo e ano (opcional)</label><input id="ag-modelo" type="text" autocomplete="off" placeholder="Ex.: Corolla 2019, CB 500" maxlength="60"></div>
+        </fieldset>
+
+        <fieldset class="passo">
+          <legend><span class="num">3</span>Dia <small>próximas duas semanas</small></legend>
+          <div class="dias" id="ag-dias"></div>
+        </fieldset>
+
+        <fieldset class="passo">
+          <legend><span class="num">4</span>Horário no grid</legend>
+          <div class="grid-largada" id="ag-grid"></div>
+          <div class="legenda-grid" aria-hidden="true"><span><i></i>Livre</span><span><i class="oc"></i>Ocupado / encerrado</span><span><i class="sel"></i>Sua posição</span></div>
+        </fieldset>
+
+        <fieldset class="passo">
+          <legend><span class="num">5</span>Piloto</legend>
+          <div class="campos2">
+            <div class="campo"><label for="ag-nome">Seu nome</label><input id="ag-nome" type="text" autocomplete="given-name" placeholder="Como a equipe te chama" maxlength="40" required></div>
+            <div class="campo"><label for="ag-obs">Observações (opcional)</label><textarea id="ag-obs" maxlength="240" placeholder="Ex.: risco na porta do motorista, carro dorme na rua"></textarea></div>
+          </div>
+        </fieldset>
+      </form>
+
+      <aside class="ficha revela d1" aria-labelledby="ficha-t">
+        <div class="ficha__cab">
+          <div><h3 id="ficha-t">Ficha do box</h3><small>Reserva · hora marcada</small></div>
+          <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#emblema"/></svg>
+        </div>
+        <dl>
+          <div><dt>Serviço</dt><dd id="f-serv">—</dd></div>
+          <div><dt>Veículo</dt><dd id="f-veic">—</dd></div>
+          <div><dt>Dia</dt><dd id="f-dia">—</dd></div>
+          <div><dt>Horário</dt><dd id="f-hora">—</dd></div>
+          <div><dt>Piloto</dt><dd id="f-nome">—</dd></div>
+          <div class="ficha__valor"><dt>Estimativa</dt><dd id="f-valor">—</dd></div>
+        </dl>
+        <p class="ficha__status" id="f-status" aria-live="polite">Falta: serviço, veículo, dia, horário, nome</p>
+        <a class="btn" id="ag-enviar" href="https://wa.me/5551981616194" target="_blank" rel="noopener"><span><svg aria-hidden="true"><use href="#i-chat"/></svg>Enviar reserva no WhatsApp</span></a>
+        <p class="ficha__aviso" id="ag-aviso" role="status"></p>
+        <p class="ficha__nota">Agenda ilustrativa: dias, horários e ocupação são de exemplo e os valores também. A reserva só vale depois da confirmação da equipe no WhatsApp.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="secao secao--alt" id="faq" aria-labelledby="faq-t">
+  <div class="wrap faq-grid">
+    <header class="sec-cab revela">
+      <p class="eyebrow"><span class="num"><i>08</i></span>FAQ</p>
+      <h2 id="faq-t">Dúvidas <em>de box.</em></h2>
+      <p>Não achou a sua? Chama a equipe que responde no WhatsApp.</p>
+      <a class="btn btn--ghost btn--sm" href="https://wa.me/5551981616194" data-wa="Oi, JAN CAR! Vi o site e tenho uma dúvida." style="margin-left:4px"><span>Perguntar no WhatsApp</span></a>
+    </header>
+    <div class="faq revela d1">
+      <details><summary>Precisa mesmo marcar horário?</summary><p>Precisa. A JAN CAR atende só com hora marcada: assim o seu carro tem o box, a equipe e o tempo certo pra cada etapa, sem fila e sem serviço apressado. Reserve pelo grid aqui do site ou chame no WhatsApp.</p></details>
+      <details><summary>Quanto tempo o carro fica na loja?</summary><p>Depende do serviço e do estado do carro. Lavagem técnica leva algumas horas; polimento corretivo e espelhamento podem levar o dia todo ou mais. O tempo certinho vem junto com a confirmação do horário.</p></details>
+      <details><summary>O polimento tira qualquer risco?</summary><p>Tira ou suaviza muito micro-riscos, hologramas, manchas de água e opacidade. Risco que pega na unha geralmente atravessou o verniz: melhora bastante, mas pode precisar de retoque. A equipe avalia antes e te fala a real.</p></details>
+      <details><summary>Qual a diferença entre técnico, corretivo e espelhamento?</summary><p>São níveis de correção. Técnico: uma etapa, devolve o brilho de pintura saudável. Corretivo: corte e refino, remove hologramas e micro-riscos. Espelhamento: várias etapas e acabamento fino, pra profundidade de showroom. Na dúvida, faça o <a href="#diagnostico">diagnóstico</a>.</p></details>
+      <details><summary>Vocês atendem moto?</summary><p>Sim! Moto tem destaque próprio aqui no box: lavagem técnica, polimento de tanque e carenagens e polimento de farol, também com hora marcada.</p></details>
+      <details><summary>Como funciona o orçamento de martelinho?</summary><p>Manda uma foto do amassado pelo WhatsApp, de frente e de lado, com boa luz. A equipe avalia se dá pra desamassar sem repintar e passa o valor.</p></details>
+      <details><summary>Quais as formas de pagamento?</summary><p><span data-loja="pagamento">Pix, cartão de débito e cartão de crédito</span>. <span class="selo-ex">exemplo · confirmar</span></p></details>
+      <details><summary>A loja mudou de endereço?</summary><p>A JAN CAR anunciou endereço novo em agosto. Antes de sair de casa, confirme a localização pelo botão do mapa ou no WhatsApp: junto com a confirmação do horário, a equipe manda o endereço certinho.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTATO ===================== -->
+<section class="secao" id="contato" aria-labelledby="contato-t">
+  <div class="wrap">
+    <header class="sec-cab revela">
+      <p class="eyebrow"><span class="num"><i>09</i></span>Contato</p>
+      <h2 id="contato-t">Endereço, horário e <em>canal direto.</em></h2>
+    </header>
+    <div class="contato-grid revela">
+      <div class="card-ct">
+        <svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>
+        <h3>Endereço</h3>
+        <p data-loja="endereco">R. Rocha Pombo, 160 - Santa Teresa, São Leopoldo - RS, 93020-190</p>
+        <p class="aviso-end"><svg aria-hidden="true"><use href="#i-alerta"/></svg><span data-loja="avisoEndereco">A JAN CAR anunciou endereço novo. Antes de vir, confirme pelo mapa ou no WhatsApp.</span></p>
+        <a class="btn btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=R.%20Rocha%20Pombo%2C%20160%20-%20Santa%20Teresa%2C%20S%C3%A3o%20Leopoldo%20-%20RS%2C%2093020-190" data-mapa><span>Abrir no mapa</span></a>
+      </div>
+      <div class="card-ct">
+        <svg class="ic" aria-hidden="true"><use href="#i-relogio"/></svg>
+        <h3>Horário</h3>
+        <p data-loja="horario">Só com hora marcada · fecha às 19h</p>
+        <p class="sub" data-loja="diasInfo">Dias de atendimento: confirme no WhatsApp</p>
+        <a class="btn btn--sm btn--ghost" href="#agendar"><span>Ver horários</span></a>
+      </div>
+      <div class="card-ct">
+        <svg class="ic" aria-hidden="true"><use href="#i-fone"/></svg>
+        <h3>WhatsApp e telefone</h3>
+        <p><a href="tel:+5551981616194" data-tel style="text-decoration:none" data-loja="telefone">(51) 98161-6194</a></p>
+        <p class="sub">Reserva, orçamento e foto de amassado.</p>
+        <a class="btn btn--sm" href="https://wa.me/5551981616194" data-wa="Oi, JAN CAR! Vi o site e quero reservar um horário."><span><svg aria-hidden="true"><use href="#i-chat"/></svg>Chamar no WhatsApp</span></a>
+      </div>
+      <div class="card-ct">
+        <svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>
+        <h3>Instagram</h3>
+        <p>@jan.carauto</p>
+        <p class="sub">Trabalhos recentes e destaques por serviço.</p>
+        <a class="btn btn--sm btn--ghost" href="https://www.instagram.com/jan.carauto/" data-insta><span>Abrir perfil</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="final-t">
+  <div class="final__xadrez" aria-hidden="true"></div>
+  <div class="wrap final__in">
+    <h2 id="final-t">Pra sair daqui dizendo: <span>bah, que brilho.</span></h2>
+    <p>Escolha o horário, a equipe confirma e o box fica reservado só pro seu carro.</p>
+    <div class="final__ctas">
+      <a class="btn btn--branco" href="#agendar"><span>Reservar meu box <svg aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+      <a class="btn btn--ghost" href="https://wa.me/5551981616194" data-wa="Oi, JAN CAR! Vi o site e quero reservar um horário."><span><svg aria-hidden="true"><use href="#i-chat"/></svg>Chamar no WhatsApp</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rodape__grid">
+      <div>
+        <div class="rodape__marca">
+          <svg viewBox="0 0 200 200" role="img" aria-label="Emblema JAN CAR Estética Automotiva"><use href="#emblema"/></svg>
+          <div><strong style="color:#fff;font:400 1.2rem var(--f-display)">JAN CAR</strong><br>Estética automotiva premium<br>São Leopoldo · RS</div>
+        </div>
+        <a class="demo-link" href="../whatsapp/index.html">Ver demo do atendimento automático</a>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#diagnostico">Diagnóstico de polimento</a></li>
+          <li><a href="#pacotes">Pacotes e valores</a></li>
+          <li><a href="#portfolio">Portfólio</a></li>
+          <li><a href="#agendar">Agendar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Box</h4>
+        <ul>
+          <li data-loja="enderecoCurto">R. Rocha Pombo, 160 · Santa Teresa</li>
+          <li data-loja="cidade">São Leopoldo · RS · 93020-190</li>
+          <li data-loja="horario">Só com hora marcada · fecha às 19h</li>
+          <li><a href="https://wa.me/5551981616194" data-wa="Oi, JAN CAR! Vi o site e quero reservar um horário." data-loja="telefone">(51) 98161-6194</a></li>
+          <li><a href="https://www.instagram.com/jan.carauto/" data-insta>@jan.carauto</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="credito">
+      <span>Protótipo de demonstração criado pela <strong>AVO Soluções Digitais</strong>.</span>
+      <span>Ilustrações vetoriais e valores de exemplo · não é o site oficial da loja.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="flutua" href="https://wa.me/5551981616194" data-wa="Oi, JAN CAR! Vi o site e quero reservar um horário no box." aria-label="Chamar a JAN CAR no WhatsApp"><span><svg aria-hidden="true"><use href="#i-chat"/></svg>Reservar</span></a>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+  var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var brl = function (v) { return "R$ " + Number(v).toLocaleString("pt-BR"); };
+  var wa = function (msg) { return "https://wa.me/" + LOJA.whatsapp + "?text=" + encodeURIComponent(msg); };
+  var mapa = function () { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(LOJA.endereco); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+
+  /* ---------- 1. dados da loja nos elementos ---------- */
+  $$("[data-loja]").forEach(function (el) {
+    var k = el.getAttribute("data-loja");
+    if (k === "avisoEndereco" && !LOJA.avisoEndereco) { var p = el.closest(".aviso-end"); if (p) p.hidden = true; return; }
+    if (LOJA[k] != null) el.textContent = LOJA[k];
+  });
+  $$("[data-wa]").forEach(function (a) {
+    a.href = wa(a.getAttribute("data-wa") || "Oi, JAN CAR! Vi o site e quero reservar um horário.");
+    a.target = "_blank"; a.rel = "noopener";
+  });
+  $$("[data-mapa]").forEach(function (a) { a.href = mapa(); a.target = "_blank"; a.rel = "noopener"; });
+  $$("[data-insta]").forEach(function (a) { a.href = "https://www.instagram.com/" + LOJA.instagram + "/"; a.target = "_blank"; a.rel = "noopener"; });
+  $$("[data-tel]").forEach(function (a) { a.href = "tel:+" + LOJA.whatsapp; });
+
+  /* ---------- 2. preços e tempos de exemplo ---------- */
+  var S = PRECOS.servicos;
+  var menorPreco = function (id) {
+    var vs = Object.keys(S[id].preco).map(function (k) { return S[id].preco[k]; }).filter(function (v) { return v != null; });
+    return Math.min.apply(null, vs);
+  };
+  $$("[data-preco]").forEach(function (el) { var id = el.getAttribute("data-preco"); if (S[id]) el.textContent = brl(menorPreco(id)); });
+  $$("[data-preco-moto]").forEach(function (el) { var id = el.getAttribute("data-preco-moto"); if (S[id] && S[id].preco.moto != null) el.textContent = brl(S[id].preco.moto); });
+  $$("[data-tempo]").forEach(function (el) { var id = el.getAttribute("data-tempo"); if (S[id]) el.textContent = S[id].tempo; });
+
+  /* ---------- 3. menu do celular ---------- */
+  var menuBtn = $(".menu-btn"), menu = $("#menu-movel");
+  function abreMenu(abrir) {
+    menu.classList.toggle("aberto", abrir);
+    menuBtn.setAttribute("aria-expanded", String(abrir));
+    menuBtn.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
+    document.body.classList.toggle("trava", abrir);
+  }
+  menuBtn.addEventListener("click", function () { abreMenu(menuBtn.getAttribute("aria-expanded") !== "true"); });
+  $$("a", menu).forEach(function (a) { a.addEventListener("click", function () { abreMenu(false); }); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && menu.classList.contains("aberto")) { abreMenu(false); menuBtn.focus(); }
+  });
+
+  /* ---------- 4. barra de volta (progresso) e link ativo ---------- */
+  var barra = $(".volta i");
+  function aoRolar() {
+    var h = document.documentElement;
+    var p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+    barra.style.transform = "scaleX(" + Math.min(1, p).toFixed(4) + ")";
+  }
+  window.addEventListener("scroll", aoRolar, { passive: true });
+  aoRolar();
+
+  var linksNav = $$(".nav a");
+  if ("IntersectionObserver" in window) {
+    var obsSec = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        linksNav.forEach(function (l) { l.classList.toggle("ativo", l.getAttribute("href") === "#" + en.target.id); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    $$("main section[id]").forEach(function (s) { obsSec.observe(s); });
+  }
+
+  /* ---------- 5. entrada das seções ---------- */
+  var rev = $$(".revela");
+  if ("IntersectionObserver" in window && !reduz) {
+    var ioRev = new IntersectionObserver(function (ents, obs) {
+      ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("vis"); obs.unobserve(en.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    rev.forEach(function (el) { ioRev.observe(el); });
+  } else {
+    rev.forEach(function (el) { el.classList.add("vis"); });
+  }
+
+  /* ---------- 6. luzes de largada ---------- */
+  var heroi = $(".heroi"), luzes = $$(".luz"), luzTxt = $(".luzes__txt");
+  function largou() { heroi.classList.add("largou"); luzTxt.textContent = "Luzes apagadas · valendo"; }
+  if (reduz) { largou(); }
+  else {
+    luzes.forEach(function (l, i) { setTimeout(function () { l.classList.add("on"); }, 450 + i * 380); });
+    setTimeout(function () { luzes.forEach(function (l) { l.classList.remove("on"); }); largou(); }, 450 + 5 * 380 + 700);
+  }
+
+  /* ---------- 7. torre de serviços (abas) ---------- */
+  var tabs = $$('.torre [role="tab"]');
+  function abreTab(t, foco) {
+    tabs.forEach(function (x) {
+      var sel = x === t;
+      x.setAttribute("aria-selected", String(sel));
+      x.tabIndex = sel ? 0 : -1;
+      document.getElementById(x.getAttribute("aria-controls")).hidden = !sel;
+    });
+    if (foco) t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { abreTab(t); });
+    t.addEventListener("keydown", function (e) {
+      var n = null;
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") n = tabs[(i + 1) % tabs.length];
+      if (e.key === "ArrowUp" || e.key === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (e.key === "Home") n = tabs[0];
+      if (e.key === "End") n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); abreTab(n, true); }
+    });
+  });
+
+  /* ---------- 8. diagnóstico (quiz) ---------- */
+  var QUIZ = [
+    { p: "Olhando a pintura no sol (ou num posto bem iluminado), o que mais aparece?", ops: [
+      { t: "Está opaca, sem vida, mas lisinha", s: { tecnico: 3 } },
+      { t: "Uma teia de micro-riscos em volta da luz (hologramas)", s: { corretivo: 3 } },
+      { t: "Manchas de chuva e água que não saem na lavagem", s: { corretivo: 2, tecnico: 1 } },
+      { t: "Riscos que pegam na unha", s: { corretivo: 2 }, flag: "unha" } ] },
+    { p: "Como ele costuma ser lavado?", ops: [
+      { t: "Lavagem técnica ou à mão, com cuidado", s: { tecnico: 2, espelhamento: 1 } },
+      { t: "Lava-rápido de rolo ou escova", s: { corretivo: 3 } },
+      { t: "Quase nunca é lavado", s: { corretivo: 2 } } ] },
+    { p: "Onde ele passa a noite?", ops: [
+      { t: "Garagem coberta", s: { tecnico: 1, espelhamento: 1 } },
+      { t: "Na rua, no sol e na chuva", s: { corretivo: 2 } },
+      { t: "Garagem, mas fica no sol durante o dia", s: { corretivo: 1, tecnico: 1 } } ] },
+    { p: "E o objetivo?", ops: [
+      { t: "Devolver o brilho pro dia a dia", s: { tecnico: 3 } },
+      { t: "Vender ou valorizar na troca", s: { corretivo: 3 } },
+      { t: "Deixar espelho: encontro, evento, carro de coleção", s: { espelhamento: 5 } } ] }
+  ];
+  var RES = {
+    tecnico: { nome: "Polimento técnico", curto: "polimento técnico", nivel: 1, texto: "Uma etapa de polimento pra tirar a opacidade e as marcas leves, devolvendo cor e brilho. Ideal pra pintura saudável que perdeu o viço." },
+    corretivo: { nome: "Polimento corretivo", curto: "polimento corretivo", nivel: 2, texto: "Corte + refino: duas etapas pra remover hologramas, micro-riscos e manchas de água. É aqui que o reflexo deixa de ser borrado." },
+    espelhamento: { nome: "Espelhamento", curto: "espelhamento", nivel: 3, texto: "Correção em várias etapas e acabamento fino pra profundidade de showroom. Pra quem quer ver o próprio rosto no capô." }
+  };
+  var qCorpo = $("#quiz-corpo"), qSet = $$("#quiz .setores i"), qCont = $("#quiz-contador");
+  var qPasso = 0, qResp = [];
+  function qFoco(sel) { var h = $(sel, qCorpo); if (h) h.focus({ preventScroll: true }); }
+  function qPergunta() {
+    var q = QUIZ[qPasso];
+    qSet.forEach(function (s, i) { s.className = i < qPasso ? "ok" : (i === qPasso ? "atual" : ""); });
+    qCont.textContent = "Setor " + (qPasso + 1) + " de " + QUIZ.length;
+    qCorpo.innerHTML = '<h3 class="quiz__p" tabindex="-1">' + q.p + '</h3><div class="quiz__ops">' +
+      q.ops.map(function (o, i) { return '<button type="button" class="op" data-i="' + i + '"><span class="op__l">' + "ABCD".charAt(i) + "</span><span>" + o.t + "</span></button>"; }).join("") +
+      "</div>" + (qPasso > 0 ? '<button type="button" class="link-volta" data-volta>← Voltar uma pergunta</button>' : "");
+  }
+  function qResultado() {
+    var pts = { tecnico: 0, corretivo: 0, espelhamento: 0 }, unha = false;
+    qResp.forEach(function (r, i) {
+      var o = QUIZ[i].ops[r];
+      Object.keys(o.s).forEach(function (k) { pts[k] += o.s[k]; });
+      if (o.flag === "unha") unha = true;
+    });
+    var melhor = ["corretivo", "espelhamento", "tecnico"].reduce(function (a, b) { return pts[b] > pts[a] ? b : a; });
+    var R = RES[melhor];
+    qSet.forEach(function (s) { s.className = "ok"; });
+    qCont.textContent = "Diagnóstico pronto";
+    var precos = ["hatch", "seda", "suv"].map(function (p) { return PRECOS.portes[p] + " <b>" + brl(S[melhor].preco[p]) + "</b>"; }).join(" · ");
+    var respostas = qResp.map(function (r, i) { return QUIZ[i].ops[r].t.toLowerCase(); }).join("; ");
+    var msg = "Oi, JAN CAR! Fiz o diagnóstico no site e deu " + R.nome.toUpperCase() + ". Minhas respostas: " + respostas + ". Podem avaliar e me passar um horário?";
+    qCorpo.innerHTML =
+      '<div class="res"><p class="res__tag">Diagnóstico · nível ' + R.nivel + " de 3</p>" +
+      '<h3 class="res__nome" tabindex="-1">' + R.nome + "</h3>" +
+      '<div class="res__nivel" aria-hidden="true"><i class="on"></i><i class="' + (R.nivel >= 2 ? "on" : "") + '"></i><i class="' + (R.nivel >= 3 ? "on" : "") + '"></i></div>' +
+      '<div class="res__escala" aria-hidden="true"><span>Técnico</span><span>Corretivo</span><span>Espelhamento</span></div>' +
+      "<p>" + R.texto + "</p>" +
+      (unha ? '<p class="res__alerta"><b>Sobre os riscos que pegam na unha:</b> geralmente atravessaram o verniz. O polimento suaviza bastante, mas alguns podem precisar de retoque. A equipe avalia no box.</p>' : "") +
+      '<p class="res__precos">' + precos + ' <span class="selo-ex">valores de exemplo</span></p>' +
+      '<div class="res__ctas"><button type="button" class="btn" data-reservar="' + melhor + '"><span>Reservar ' + R.curto + '</span></button>' +
+      '<a class="btn btn--ghost" href="' + esc(wa(msg)) + '" target="_blank" rel="noopener"><span>Mandar no WhatsApp</span></a></div>' +
+      '<button type="button" class="link-volta" data-refaz>↺ Refazer o diagnóstico</button>' +
+      '<p class="res__nota">Diagnóstico orientativo: a palavra final é da equipe, olhando a pintura sob luz no box.</p></div>';
+    qFoco(".res__nome");
+  }
+  qCorpo.addEventListener("click", function (e) {
+    var op = e.target.closest(".op");
+    if (op) {
+      qResp[qPasso] = Number(op.getAttribute("data-i"));
+      qPasso++;
+      if (qPasso >= QUIZ.length) qResultado(); else { qPergunta(); qFoco(".quiz__p"); }
+      return;
+    }
+    if (e.target.closest("[data-volta]")) { qPasso = Math.max(0, qPasso - 1); qPergunta(); qFoco(".quiz__p"); return; }
+    if (e.target.closest("[data-refaz]")) { qPasso = 0; qResp = []; qPergunta(); qFoco(".quiz__p"); }
+  });
+  qPergunta();
+
+  /* ---------- 9. pacotes e tabela por porte ---------- */
+  var porteV = "hatch";
+  function precoPacote(pac, p) {
+    var soma = 0;
+    for (var i = 0; i < pac.itens.length; i++) {
+      var v = S[pac.itens[i]].preco[p];
+      if (v == null) return null;
+      soma += v;
+    }
+    return { cheio: soma, final: Math.round(soma * (1 - pac.desconto) / 10) * 10 };
+  }
+  function renderPacotes() {
+    $$(".pac").forEach(function (card) {
+      var pac = PACOTES.filter(function (x) { return x.id === card.getAttribute("data-pacote"); })[0];
+      if (!pac) return;
+      var v = precoPacote(pac, porteV);
+      $(".pac__itens", card).innerHTML = pac.itens.map(function (id) { return "<li>" + S[id].nome + "</li>"; }).join("");
+      $(".pac__frase", card).textContent = pac.frase;
+      $("h3", card).textContent = pac.nome;
+      $(".pac__de", card).textContent = "Avulso: " + brl(v.cheio);
+      $(".pac__preco b", card).textContent = brl(v.final);
+      $(".pac__eco", card).textContent = "Economia de " + brl(v.cheio - v.final) + " no pacote";
+    });
+    $("#tabela-avulsos tbody").innerHTML = Object.keys(S).map(function (id) {
+      var s = S[id], v = s.preco[porteV];
+      return '<tr><th scope="row">' + s.nome + "</th><td>" + s.tempo + "</td><td>" + (v == null ? "—" : (s.aPartir ? "a partir de " : "") + brl(v)) + "</td></tr>";
+    }).join("");
+    $("#th-porte").textContent = PRECOS.portes[porteV];
+    $$(".porte button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-porte") === porteV)); });
+  }
+  $$(".porte button").forEach(function (b) { b.addEventListener("click", function () { porteV = b.getAttribute("data-porte"); renderPacotes(); }); });
+  renderPacotes();
+
+  /* ---------- 10. comparador antes/depois ---------- */
+  var cmp = $("#cmp"), cmpR = $(".cmp__range", cmp), arrastando = false;
+  function setPos(v) {
+    v = Math.max(0, Math.min(100, v));
+    cmp.style.setProperty("--pos", v.toFixed(2) + "%");
+    cmpR.value = Math.round(v);
+    cmpR.setAttribute("aria-valuetext", Math.round(v) + "% da imagem mostrando o antes");
+  }
+  function posDoPonteiro(e) { var r = cmp.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; }
+  cmpR.addEventListener("input", function () { setPos(Number(cmpR.value)); });
+  cmp.addEventListener("pointerdown", function (e) {
+    arrastando = true;
+    try { cmp.setPointerCapture(e.pointerId); } catch (err) { /* ok */ }
+    setPos(posDoPonteiro(e));
+    cmpR.focus({ preventScroll: true });
+  });
+  cmp.addEventListener("pointermove", function (e) { if (arrastando) setPos(posDoPonteiro(e)); });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (t) { cmp.addEventListener(t, function () { arrastando = false; }); });
+  var cenaBtns = $$(".cenas button");
+  cenaBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      cenaBtns.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      $$(".cmp__cena", cmp).forEach(function (c) { c.hidden = c.getAttribute("data-cena") !== b.getAttribute("data-cena"); });
+      $("#cmp-legenda").textContent = b.getAttribute("data-legenda");
+      setPos(50);
+    });
+  });
+  if (!reduz && "IntersectionObserver" in window) {
+    var ioCmp = new IntersectionObserver(function (ents, obs) {
+      if (!ents[0].isIntersecting) return;
+      obs.disconnect();
+      var t0 = null;
+      function anima(ts) {
+        if (arrastando) return;
+        if (t0 === null) t0 = ts;
+        var k = (ts - t0) / 1800;
+        if (k >= 1) { setPos(50); return; }
+        setPos(50 + Math.sin(k * Math.PI * 2) * 24);
+        requestAnimationFrame(anima);
+      }
+      setTimeout(function () { requestAnimationFrame(anima); }, 300);
+    }, { threshold: 0.55 });
+    ioCmp.observe(cmp);
+  }
+
+  /* ---------- 11. ondas do rádio ---------- */
+  $$(".onda").forEach(function (o, k) {
+    var h = "";
+    for (var i = 0; i < 34; i++) {
+      var a = Math.abs(Math.sin(i * 0.7 + k * 2.1) * Math.cos(i * 0.23 + k));
+      h += '<i style="height:' + Math.round(14 + a * 86) + '%"></i>';
+    }
+    o.innerHTML = h;
+  });
+
+  /* ---------- 12. agendamento · grid de largada ---------- */
+  var AG = { itens: [], pacote: null, porte: null, dia: null, hora: null };
+  var agServ = $("#ag-servicos"), agPorte = $("#ag-porte"), agDias = $("#ag-dias"), agGrid = $("#ag-grid");
+  var agNome = $("#ag-nome"), agModelo = $("#ag-modelo"), agObs = $("#ag-obs"), agEnviar = $("#ag-enviar"), agAviso = $("#ag-aviso");
+  var F = { serv: $("#f-serv"), veic: $("#f-veic"), dia: $("#f-dia"), hora: $("#f-hora"), nome: $("#f-nome"), valor: $("#f-valor"), status: $("#f-status") };
+  var DSEM = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+  var DABR = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
+  var MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  var MESL = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  var dois = function (n) { return (n < 10 ? "0" : "") + n; };
+  var iso = function (d) { return d.getFullYear() + "-" + dois(d.getMonth() + 1) + "-" + dois(d.getDate()); };
+  var deIso = function (s) { var p = s.split("-"); return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); };
+  var diaLongo = function (s) { var d = deIso(s); return DSEM[d.getDay()] + ", " + dois(d.getDate()) + "/" + dois(d.getMonth() + 1); };
+  var hash = function (s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; };
+  var ocupado = function (dia, hora) { return hash(dia + "|" + hora) % 100 < 36; };
+  var posDe = function (hora) { return "P" + (LOJA.horariosAgenda.indexOf(hora) + 1); };
+  var temItem = function (id) { return AG.itens.indexOf(id) > -1; };
+
+  agServ.innerHTML =
+    PACOTES.map(function (p) { return '<button type="button" class="chip chip--pac" data-pacote="' + p.id + '" aria-pressed="false"><span><small>Pacote</small>' + p.nome + "</span></button>"; }).join("") +
+    Object.keys(S).map(function (id) { return '<button type="button" class="chip" data-item="' + id + '" aria-pressed="false"><span>' + S[id].nome + "</span></button>"; }).join("");
+
+  var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  var dias = [];
+  for (var di = 0; di < 14; di++) { var d = new Date(hoje); d.setDate(hoje.getDate() + di); dias.push(d); }
+  agDias.innerHTML = dias.map(function (d, i) {
+    var aberto = LOJA.diasAgenda.indexOf(d.getDay()) > -1;
+    var rot = DSEM[d.getDay()] + ", " + d.getDate() + " de " + MESL[d.getMonth()] + (aberto ? "" : " (sem agenda)");
+    return '<button type="button" class="dia" data-dia="' + iso(d) + '" aria-pressed="false" aria-label="' + rot + '"' + (aberto ? "" : " disabled") + ">" +
+      '<span class="dia__s">' + (i === 0 ? "HOJE" : DABR[d.getDay()]) + "</span><b>" + dois(d.getDate()) + '</b><span class="dia__m">' + MES[d.getMonth()] + "</span></button>";
+  }).join("");
+
+  function agGridRender() {
+    if (!AG.dia) { agGrid.innerHTML = '<p class="grid-vazio">Escolha o dia ali em cima pra abrir o grid de largada.</p>'; return; }
+    var agora = new Date(), ehHoje = AG.dia === iso(agora), minAgora = agora.getHours() * 60 + agora.getMinutes();
+    agGrid.innerHTML = LOJA.horariosAgenda.map(function (h, i) {
+      var hm = h.split(":"), min = Number(hm[0]) * 60 + Number(hm[1]);
+      var passou = ehHoje && min <= minAgora + 60;
+      var oc = !passou && ocupado(AG.dia, h);
+      var livre = !passou && !oc;
+      var st = passou ? "Encerrado" : (oc ? "Ocupado" : "Livre");
+      return '<button type="button" class="vaga' + (oc ? " vaga--oc" : "") + '" data-hora="' + h + '" aria-pressed="' + (AG.hora === h) + '"' + (livre ? "" : " disabled") +
+        ' aria-label="Posição P' + (i + 1) + ", " + h + ", " + st.toLowerCase() + '">' +
+        '<span class="vaga__p" aria-hidden="true">P' + (i + 1) + '</span><span class="vaga__h">' + h + '</span><span class="vaga__st">' + st + "</span>" +
+        '<svg class="vaga__carro" viewBox="0 0 40 72" aria-hidden="true"><use href="#i-carro-top"/></svg></button>';
+    }).join("");
+  }
+
+  function agNomes() {
+    var n = [];
+    var pac = PACOTES.filter(function (p) { return p.id === AG.pacote; })[0];
+    if (pac) n.push("Pacote " + pac.nome);
+    AG.itens.forEach(function (id) { if (!(pac && pac.itens.indexOf(id) > -1)) n.push(S[id].nome); });
+    return n;
+  }
+  function agEstimativa() {
+    if (!AG.pacote && !AG.itens.length) return "Escolha o serviço";
+    if (!AG.porte) return "Escolha o veículo";
+    var total = 0, aval = false, aPartir = false;
+    var pac = PACOTES.filter(function (p) { return p.id === AG.pacote; })[0];
+    if (pac) { var vp = precoPacote(pac, AG.porte); if (vp) total += vp.final; else aval = true; }
+    AG.itens.forEach(function (id) {
+      if (pac && pac.itens.indexOf(id) > -1) return;
+      var v = S[id].preco[AG.porte];
+      if (v == null) aval = true; else { total += v; if (S[id].aPartir) aPartir = true; }
+    });
+    var t = total ? (aPartir ? "a partir de " : "") + brl(total) : "";
+    if (aval) t += (t ? " + " : "") + "itens sob avaliação";
+    return t + " (exemplo)";
+  }
+  function agFalta() {
+    var f = [];
+    if (!AG.pacote && !AG.itens.length) f.push({ rot: "serviço", el: agServ });
+    if (!AG.porte) f.push({ rot: "veículo", el: agPorte });
+    if (!AG.dia) f.push({ rot: "dia", el: agDias });
+    if (!AG.hora) f.push({ rot: "horário", el: AG.dia ? agGrid : agDias });
+    if (!agNome.value.trim()) f.push({ rot: "nome", el: agNome });
+    return f;
+  }
+  function agMensagem() {
+    var l = ["Oi, JAN CAR! Vi o site e quero reservar um box."];
+    var n = agNomes(), modelo = agModelo.value.trim(), obs = agObs.value.trim(), nome = agNome.value.trim();
+    if (n.length) l.push("• Serviço: " + n.join(" + "));
+    if (AG.porte) l.push("• Veículo: " + PRECOS.portes[AG.porte] + (modelo ? " (" + modelo + ")" : ""));
+    if (AG.dia) l.push("• Dia: " + diaLongo(AG.dia));
+    if (AG.hora) l.push("• Horário: " + AG.hora + " (posição " + posDe(AG.hora) + " no grid)");
+    if (nome) l.push("• Nome: " + nome);
+    if (obs) l.push("• Obs.: " + obs);
+    if (AG.porte && (AG.pacote || AG.itens.length)) l.push("Estimativa do site: " + agEstimativa());
+    l.push("Podem confirmar o meu horário?");
+    return l.join("\n");
+  }
+  function agAtualiza() {
+    $$("button[data-pacote]", agServ).forEach(function (b) { b.setAttribute("aria-pressed", String(AG.pacote === b.getAttribute("data-pacote"))); });
+    $$("button[data-item]", agServ).forEach(function (b) { b.setAttribute("aria-pressed", String(temItem(b.getAttribute("data-item")))); });
+    $$("button[data-porte]", agPorte).forEach(function (b) { b.setAttribute("aria-pressed", String(AG.porte === b.getAttribute("data-porte"))); });
+    $$("button[data-dia]", agDias).forEach(function (b) { b.setAttribute("aria-pressed", String(AG.dia === b.getAttribute("data-dia"))); });
+    var n = agNomes(), modelo = agModelo.value.trim();
+    F.serv.textContent = n.length ? n.join(" + ") : "—";
+    F.veic.textContent = AG.porte ? PRECOS.portes[AG.porte] + (modelo ? " · " + modelo : "") : "—";
+    F.dia.textContent = AG.dia ? diaLongo(AG.dia) : "—";
+    F.hora.textContent = AG.hora ? AG.hora + " · posição " + posDe(AG.hora) : "—";
+    F.nome.textContent = agNome.value.trim() || "—";
+    F.valor.textContent = agEstimativa();
+    var falta = agFalta();
+    agEnviar.classList.toggle("pronto", !falta.length);
+    agEnviar.href = wa(agMensagem());
+    F.status.textContent = falta.length ? "Falta: " + falta.map(function (f) { return f.rot; }).join(", ") : "Ficha completa. É só enviar!";
+    if (!falta.length) agAviso.textContent = "";
+  }
+
+  agServ.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    var pac = b.getAttribute("data-pacote"), item = b.getAttribute("data-item");
+    if (pac) AG.pacote = AG.pacote === pac ? null : pac;
+    if (item) { if (temItem(item)) AG.itens.splice(AG.itens.indexOf(item), 1); else AG.itens.push(item); }
+    agAtualiza();
+  });
+  agPorte.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-porte]"); if (!b) return;
+    AG.porte = b.getAttribute("data-porte"); agAtualiza();
+  });
+  agDias.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-dia]"); if (!b || b.disabled) return;
+    AG.dia = b.getAttribute("data-dia"); AG.hora = null; agGridRender(); agAtualiza();
+  });
+  agGrid.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-hora]"); if (!b || b.disabled) return;
+    AG.hora = b.getAttribute("data-hora");
+    $$(".vaga", agGrid).forEach(function (v) { v.setAttribute("aria-pressed", String(v === b)); });
+    agAtualiza();
+  });
+  [agNome, agModelo, agObs].forEach(function (el) { el.addEventListener("input", agAtualiza); });
+  agEnviar.addEventListener("click", function (e) {
+    var falta = agFalta();
+    if (!falta.length) return;
+    e.preventDefault();
+    agAviso.textContent = "Quase lá! Falta escolher: " + falta.map(function (f) { return f.rot; }).join(", ") + ".";
+    var alvo = falta[0].el;
+    var foco = alvo.matches("input") ? alvo : $("button:not(:disabled)", alvo);
+    (foco || alvo).focus();
+  });
+
+  /* botões "reservar" espalhados pelo site preenchem a ficha */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-reservar],[data-reservar-pacote],[data-reservar-porte]");
+    if (!b) return;
+    e.preventDefault();
+    var r = b.getAttribute("data-reservar"), rp = b.getAttribute("data-reservar-pacote"), rpo = b.getAttribute("data-reservar-porte");
+    if (r && !temItem(r)) AG.itens.push(r);
+    if (rp) { AG.pacote = rp; if (!AG.porte) AG.porte = porteV; }
+    if (rpo) AG.porte = rpo;
+    agAtualiza();
+    agAviso.textContent = "Ficha atualizada: " + agNomes().join(" + ") + ". Agora escolha dia e horário.";
+    var alvo = document.getElementById("agendar");
+    alvo.scrollIntoView({ behavior: reduz ? "auto" : "smooth", block: "start" });
+    var h2 = document.getElementById("agendar-t");
+    setTimeout(function () { h2.focus({ preventScroll: true }); }, reduz ? 0 : 600);
+  });
+
+  agGridRender();
+  agAtualiza();
+
+  /* ---------- 13. botão flutuante some perto da agenda e do rodapé ---------- */
+  var flutua = $(".flutua");
+  if (flutua && "IntersectionObserver" in window) {
+    var visiveis = new Set();
+    var ioF = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) { if (en.isIntersecting) visiveis.add(en.target); else visiveis.delete(en.target); });
+      flutua.classList.toggle("some", visiveis.size > 0);
+    }, { threshold: 0.15 });
+    [document.getElementById("agendar"), $(".rodape"), $(".final")].forEach(function (el) { if (el) ioF.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lavagem Automotiva JR · Lava-rápido em Petrópolis, Porto Alegre</title>
+<meta name="description" content="Lava-rápido na Av. Protásio Alves, 3654, em Petrópolis, Porto Alegre. Nota 5,0 com 919 avaliações no Google. Segunda a sábado, das 8h às 17h. Preços, plano mensal e agendamento pelo WhatsApp.">
+<meta name="theme-color" content="#0B4250">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 2C26 12 10 26 10 41a22 22 0 0 0 44 0C54 26 38 12 32 2z' fill='%230B4250'/%3E%3Cpath d='M27 31v14a5 5 0 0 1-10 0M34 52V31h6a5.5 5.5 0 0 1 0 11h-6m6 0 6 10' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M51 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill='%23FFC93C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ==========================================================================
+   LAVAGEM AUTOMOTIVA JR — landing page (protótipo AVO Soluções Digitais)
+   Conceito: "A lavagem que Porto Alegre aprovou 919 vezes."
+   A prova social é o herói: o número 919 e a nota 5,0 comandam a página.
+   Universo visual de água, espuma e brilho: gota como marca, bolhas que
+   sobem, ondas como divisórias, adesivo amarelo-sol de "5,0".
+   Paleta:  azul-petróleo #0B4250 (marca, textos fortes)
+            aqua #2FD3C5 (água, destaques)  ·  espuma #F2FAF9 (fundos)
+            amarelo-sol #FFC93C (CTA e brilho)  ·  tinta #0A2730 (texto)
+   Tipografia: Unbounded (títulos e números, geométrica e larga)
+               + Outfit (texto corrido, geométrica e leve).
+   ========================================================================== */
+:root{
+  --petrol-950:#05242B;
+  --petrol-900:#073240;
+  --petrol:#0B4250;
+  --petrol-700:#125B6B;
+  --aqua:#2FD3C5;
+  --aqua-400:#5FE0D4;
+  --aqua-200:#AEEFE8;
+  --aqua-100:#DDF7F3;
+  --foam:#F2FAF9;
+  --white:#FFFFFF;
+  --sun:#FFC93C;
+  --sun-300:#FFE08A;
+  --ink:#0A2730;
+  --muted:#46646C;
+  --line:#D3E7E4;
+  --mud:#6E5B41;
+
+  --hm-0:#DDF7F3;
+  --hm-1:#93E6DC;
+  --hm-2:#2BB5AA;
+  --hm-3:#0B4250;
+
+  --r-xl:36px;
+  --r-lg:28px;
+  --r:18px;
+  --r-sm:12px;
+  --shadow:0 24px 60px -28px rgba(7,50,64,.45);
+  --shadow-sm:0 10px 30px -18px rgba(7,50,64,.45);
+  --font-display:'Unbounded', 'Segoe UI', system-ui, sans-serif;
+  --font-body:'Outfit', 'Segoe UI', system-ui, sans-serif;
+  --wrap:1180px;
+  --pad:clamp(16px, 4.5vw, 36px);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;font-family:var(--font-body);font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--white);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--font-display);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:700}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--pad)}
+
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--sun);color:var(--petrol-900);padding:10px 16px;border-radius:999px;font-weight:600;text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
+
+/* ---------- faixa de demonstração ---------- */
+.demo-strip{background:var(--petrol-950);color:var(--aqua-200);font-size:.8125rem;text-align:center;padding:7px var(--pad);letter-spacing:.01em}
+.demo-strip strong{color:var(--white);font-weight:600}
+.demo-strip .pill{display:inline-block;background:var(--sun);color:var(--petrol-900);font-weight:700;font-size:.6875rem;text-transform:uppercase;letter-spacing:.08em;padding:2px 8px;border-radius:999px;margin-right:6px;vertical-align:1px}
+
+/* ---------- botões ---------- */
+.btn{--bg:var(--petrol);--fg:var(--white);display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:var(--bg);color:var(--fg);font-weight:600;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s;white-space:nowrap}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.btn:active{transform:translateY(0)}
+.btn-sun{--bg:var(--sun);--fg:var(--petrol-900)}
+.btn-sun:hover{--bg:#FFD45E}
+.btn-ghost{--bg:transparent;--fg:var(--petrol);border-color:var(--petrol)}
+.btn-ghost:hover{--bg:var(--white)}
+.btn-aqua{--bg:var(--aqua);--fg:var(--petrol-900)}
+.btn-light{--bg:var(--white);--fg:var(--petrol)}
+.btn-sm{min-height:44px;padding:0 18px;font-size:.9375rem}
+.btn-block{width:100%}
+
+/* ---------- cabeçalho ---------- */
+.header{position:sticky;top:0;z-index:60;background:rgba(242,250,249,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+.header.is-scrolled{border-color:var(--line);box-shadow:0 8px 24px -20px rgba(7,50,64,.5)}
+.header__in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--petrol)}
+.brand svg{width:40px;height:40px}
+.brand__txt{display:flex;flex-direction:column;line-height:1.05}
+.brand__name{font-family:var(--font-display);font-weight:800;font-size:1.0625rem;letter-spacing:-.01em}
+.brand__sub{font-size:.75rem;color:var(--muted);letter-spacing:.04em}
+.nav{display:none;gap:4px}
+.nav a{text-decoration:none;font-weight:500;color:var(--petrol);padding:8px 14px;border-radius:999px;transition:background .2s}
+.nav a:hover{background:var(--aqua-100)}
+.header .btn{min-height:44px;padding:0 18px;font-size:.9375rem}
+.header .btn .long{display:none}
+@media (min-width:960px){.nav{display:flex}.header .btn .long{display:inline}}
+
+/* ---------- utilitários de seção ---------- */
+.section{position:relative;padding-block:clamp(72px,11vw,128px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--petrol-700);background:var(--aqua-100);padding:7px 14px 7px 10px;border-radius:999px}
+.eyebrow svg{width:14px;height:14px;color:var(--aqua)}
+.on-dark .eyebrow{background:rgba(47,211,197,.14);color:var(--aqua-200)}
+.h2{font-size:clamp(1.75rem,4.6vw,3.05rem);margin-top:18px;max-width:20ch;text-wrap:balance}
+.lead{font-size:clamp(1.0625rem,1.6vw,1.25rem);color:var(--muted);margin-top:16px;max-width:58ch}
+.on-dark{color:var(--white)}
+.on-dark .lead{color:#BFDCDA}
+.tag-exemplo{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--petrol-900);background:var(--sun-300);border:1px dashed #C99A12;padding:4px 10px;border-radius:999px}
+.wave{position:absolute;left:0;right:0;top:0;transform:translateY(-99%);width:100%;height:clamp(28px,5vw,72px);color:inherit;pointer-events:none}
+
+/* entrada das seções */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .reveal.is-in{opacity:1;transform:none}
+.js .reveal[data-delay="1"]{transition-delay:.1s}
+.js .reveal[data-delay="2"]{transition-delay:.2s}
+.js .reveal[data-delay="3"]{transition-delay:.3s}
+
+/* ---------- HERÓI ---------- */
+.hero{position:relative;background:radial-gradient(900px 500px at 85% -10%,rgba(47,211,197,.28),transparent 60%),radial-gradient(700px 420px at -10% 110%,rgba(255,201,60,.18),transparent 60%),var(--foam);padding-block:clamp(36px,6vw,84px) clamp(88px,10vw,140px);overflow:hidden}
+.hero__grid{display:grid;gap:clamp(36px,5vw,64px);align-items:center}
+@media (min-width:980px){.hero__grid{grid-template-columns:1.08fr .92fr}}
+.hero h1{font-size:clamp(2.05rem,6.6vw,4.35rem);font-weight:800;letter-spacing:-.035em;margin-top:20px;text-wrap:balance}
+.mark{position:relative;display:inline-block;z-index:0;padding:0 .08em}
+.mark::before{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.42em;background:var(--sun);border-radius:.2em;z-index:-1;transform:skewX(-8deg) scaleX(0);transform-origin:left;animation:marker 1s .5s var(--ease) forwards}
+@keyframes marker{to{transform:skewX(-8deg) scaleX(1)}}
+.hero .lead{color:var(--muted);margin-top:20px}
+.hero__ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.rating{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-top:28px;font-weight:500;color:var(--petrol)}
+.stars{display:inline-flex;gap:2px;color:var(--sun)}
+.stars svg{width:20px;height:20px;filter:drop-shadow(0 1px 0 rgba(11,66,80,.35))}
+.rating__nota{font-family:var(--font-display);font-weight:800;font-size:1.25rem}
+.rating__txt{color:var(--muted);font-size:.9375rem}
+
+.hero__visual{position:relative}
+.hero__art{position:relative;border-radius:var(--r-xl);overflow:hidden;aspect-ratio:7/5;background:radial-gradient(circle at 82% 18%,var(--sun-300) 0 9%,rgba(255,201,60,.35) 9.5% 14%,transparent 14.5%),linear-gradient(165deg,#C9F4EE 0%,var(--aqua-400) 48%,#1A8C93 100%);box-shadow:var(--shadow)}
+.hero__art svg.car{position:absolute;inset:auto 0 0 0;width:100%;height:auto}
+.sticker{position:absolute;left:18px;top:18px;width:96px;height:96px;border-radius:50%;background:var(--sun);color:var(--petrol-900);display:grid;place-content:center;text-align:center;transform:rotate(-10deg);box-shadow:0 10px 24px -10px rgba(7,50,64,.6);font-weight:700;line-height:1}
+.sticker b{font-family:var(--font-display);font-size:1.75rem;font-weight:800}
+.sticker small{font-size:.6875rem;text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+@media (min-width:600px){.sticker{width:112px;height:112px;left:24px;top:24px}.sticker b{font-size:2rem}}
+.bubbles{position:absolute;inset:0;pointer-events:none}
+.bubbles span{position:absolute;bottom:-40px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),rgba(255,255,255,.25) 45%,rgba(255,255,255,.08) 70%);border:1.5px solid rgba(255,255,255,.7);animation:rise var(--d) linear var(--w) infinite}
+@keyframes rise{0%{transform:translate(0,0) scale(.7);opacity:0}10%{opacity:1}50%{transform:translate(14px,-220px) scale(1)}100%{transform:translate(-6px,-460px) scale(1.1);opacity:0}}
+
+/* widget: Hoje a JR abre? */
+.status{position:relative;margin:-56px 12px 0;background:var(--white);border-radius:var(--r-lg);padding:22px 22px 20px;box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--line)}
+@media (min-width:600px){.status{margin:-72px 0 0 -18px;max-width:390px}}
+@media (min-width:980px){.status{margin:-96px 0 0 -48px}}
+.status__eyebrow{font-family:var(--font-display);font-size:.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.status__title{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:1.375rem;color:var(--petrol);margin-top:8px;line-height:1.15}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--aqua);box-shadow:0 0 0 0 rgba(47,211,197,.6);animation:pulse 2s infinite}
+.status[data-estado="fechado"] .dot{background:#9AB3B6;animation:none}
+.status[data-estado="chuva"] .dot{background:#5B8FD9;animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,211,197,.55)}70%{box-shadow:0 0 0 12px rgba(47,211,197,0)}100%{box-shadow:0 0 0 0 rgba(47,211,197,0)}}
+.status__sub{color:var(--muted);margin-top:6px;font-size:.96875rem}
+.status__fila{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:.875rem;font-weight:500;color:var(--petrol)}
+.status__fila:empty{display:none}
+.status__fila i{width:10px;height:10px;border-radius:3px;flex:none}
+.status__dias{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.status__dias[hidden]{display:none}
+.status__dias button{border:1.5px solid var(--line);background:var(--foam);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.875rem;color:var(--petrol);cursor:pointer;min-height:40px;transition:background .2s,border-color .2s}
+.status__dias button[aria-pressed="true"]{background:var(--petrol);border-color:var(--petrol);color:var(--white)}
+.status__dias button:hover{border-color:var(--aqua)}
+.status .btn{margin-top:16px;width:100%}
+.status__ask{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-weight:600;color:var(--petrol);font-size:.9375rem}
+.toggle{display:inline-flex;background:var(--foam);border:1px solid var(--line);border-radius:999px;padding:3px}
+.toggle button{border:0;background:transparent;border-radius:999px;padding:7px 14px;font-weight:600;font-size:.875rem;cursor:pointer;color:var(--muted);min-height:36px}
+.toggle button[aria-pressed="true"]{background:var(--petrol);color:var(--white)}
+.status__semana{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;list-style:none;padding:0;margin:14px 0 0}
+.status__semana li{text-align:center;font-size:.6875rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--foam);border-radius:8px;padding:6px 0 5px;line-height:1.25}
+.status__semana li small{display:block;font-weight:500;text-transform:none;letter-spacing:0;font-size:.625rem;opacity:.85}
+.status__semana li[aria-current="date"]{background:var(--aqua-100);color:var(--petrol);box-shadow:inset 0 0 0 1.5px var(--aqua)}
+.status__semana li.off{opacity:.55}
+.status__rain{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background-image:repeating-linear-gradient(105deg,transparent 0 14px,rgba(91,143,217,.16) 14px 15px,transparent 15px 30px);background-size:200% 200%;animation:chuva .9s linear infinite}
+.status[data-estado="chuva"] .status__rain{opacity:1}
+.status[data-estado="chuva"]{background:linear-gradient(180deg,#EEF4FC,var(--white) 60%)}
+@keyframes chuva{to{background-position:-60px 160px}}
+
+/* ---------- PROVA SOCIAL (919) ---------- */
+.prova{background:var(--petrol);color:var(--white)}
+.prova .wave{color:var(--petrol)}
+.prova__top{display:grid;gap:32px;align-items:end}
+@media (min-width:980px){.prova__top{grid-template-columns:1.1fr .9fr}}
+.big919{font-family:var(--font-display);font-weight:800;font-size:clamp(5.5rem,24vw,13.5rem);line-height:.82;letter-spacing:-.06em;color:var(--sun);display:flex;align-items:flex-start;gap:.06em}
+.big919 sup{font-size:.22em;letter-spacing:0;color:var(--aqua);margin-top:.35em;font-weight:700}
+.big919__cap{font-size:clamp(1rem,1.6vw,1.1875rem);color:#BFDCDA;margin-top:18px;max-width:36ch}
+.big919__cap b{color:var(--white)}
+.reviews{display:grid;gap:18px;margin-top:clamp(40px,6vw,64px)}
+@media (min-width:760px){.reviews{grid-template-columns:repeat(3,1fr)}}
+.review{position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(174,239,232,.22);border-radius:var(--r-lg);padding:26px 24px 22px;display:flex;flex-direction:column;gap:18px;transition:transform .3s var(--ease),background .3s}
+.review:hover,.js .review.reveal.is-in:hover{transform:translateY(-4px);background:rgba(255,255,255,.09);transition-duration:.3s;transition-delay:0s}
+.review__tag{align-self:flex-start;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--petrol-900);background:var(--aqua);padding:4px 10px;border-radius:999px}
+.review blockquote{margin:0;font-size:1.1875rem;line-height:1.45;font-weight:500;flex:1}
+.review blockquote::before{content:"\201C";display:block;font-family:var(--font-display);font-size:3rem;line-height:.6;color:var(--sun);margin-bottom:10px}
+.review figcaption{font-size:.875rem;color:#9FC4C3;display:flex;align-items:center;gap:8px}
+.review figcaption::before{content:"";width:22px;height:2px;background:var(--aqua);border-radius:2px}
+.prova__link{display:inline-flex;align-items:center;gap:8px;margin-top:28px;color:var(--aqua-200);font-weight:600;text-underline-offset:4px}
+.prova__link:hover{color:var(--white)}
+
+/* ---------- PREÇOS ---------- */
+.precos{background:var(--white)}
+.precos .wave{color:var(--white)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--foam);border:1px solid var(--line);border-radius:22px;padding:5px;margin:0;min-width:0}
+.seg legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:17px;font-weight:600;font-size:.9375rem;color:var(--muted);cursor:pointer;transition:background .25s,color .25s;min-height:44px}
+.seg label svg{width:34px;height:17px;flex:none}
+.seg input:checked + label{background:var(--petrol);color:var(--white)}
+.seg input:focus-visible + label{outline:3px solid var(--sun);outline-offset:2px}
+.seg label:hover{color:var(--petrol)}
+.seg input:checked + label:hover{color:var(--white)}
+.porte-pick{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.porte-pick p{font-size:.9375rem;color:var(--muted)}
+.preco-grid{display:grid;gap:18px;margin-top:28px}
+@media (min-width:860px){.preco-grid{grid-template-columns:repeat(3,1fr);align-items:stretch}}
+.preco{position:relative;display:flex;flex-direction:column;background:var(--foam);border:1.5px solid var(--line);border-radius:var(--r-lg);padding:28px 24px 24px;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.preco:hover{transform:translateY(-4px);box-shadow:var(--shadow-sm);border-color:var(--aqua-200)}
+.preco--destaque{background:linear-gradient(180deg,var(--aqua-100),var(--white));border-color:var(--aqua)}
+.preco__flag{position:absolute;top:-13px;left:22px;background:var(--sun);color:var(--petrol-900);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:5px 12px;border-radius:999px}
+.preco h3{font-size:1.25rem;color:var(--petrol)}
+.preco__desc{color:var(--muted);margin-top:8px;font-size:.96875rem}
+.preco ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;font-size:.9375rem}
+.preco li{display:flex;gap:10px;align-items:flex-start}
+.preco li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--aqua) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%230B4250' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.preco__valor{display:flex;align-items:flex-start;gap:4px;margin-top:auto;padding-top:24px;font-family:var(--font-display);color:var(--petrol);line-height:1}
+.preco__valor small{font-size:1rem;font-weight:700;margin-top:.45em}
+.preco__valor strong{font-size:3rem;font-weight:800;letter-spacing:-.04em}
+.preco__valor.bump strong{animation:bump .45s var(--ease)}
+@keyframes bump{0%{transform:translateY(8px);opacity:.2}100%{transform:none;opacity:1}}
+.preco__porte{font-size:.8125rem;color:var(--muted);margin-top:6px}
+.preco .btn{margin-top:18px}
+.extras{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin-top:26px;padding:16px 20px;border-radius:var(--r);background:var(--foam);border:1px dashed var(--line);font-size:.9375rem;color:var(--muted)}
+.extras b{color:var(--petrol)}
+
+/* ---------- COMO FUNCIONA ---------- */
+.como{background:var(--white)}
+.como .wave{color:var(--white)}
+
+/* ---------- AGENDAMENTO (ticket) ---------- */
+.agendar{background:var(--foam)}
+.agendar .wave{color:var(--foam)}
+.booking{display:grid;gap:20px;margin-top:36px;align-items:start}
+.booking[hidden]{display:none}
+@media (min-width:980px){.booking{grid-template-columns:minmax(0,1fr) 360px;gap:28px}}
+.bk-main{display:grid;gap:18px;min-width:0}
+.bk-step{border:1px solid var(--line);background:var(--white);border-radius:var(--r-lg);padding:clamp(18px,3vw,28px);margin:0;min-width:0}
+.bk-step > legend{float:left;width:100%;display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:1.0625rem;color:var(--petrol);padding:0;margin-bottom:16px}
+.bk-step > legend + *{clear:both}
+.bk-n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--aqua);color:var(--petrol-900);font-size:.875rem;flex:none}
+.bk-label{display:block;font-weight:600;font-size:.9375rem;color:var(--petrol);margin:0 0 8px}
+.bk-porte{margin-bottom:16px}
+.bk-servs{display:grid;gap:10px}
+@media (min-width:700px){.bk-servs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sv{position:relative;cursor:pointer;display:block}
+.sv input,.xtra input{position:absolute;opacity:0;pointer-events:none}
+.sv__in{display:flex;flex-direction:column;gap:4px;height:100%;padding:14px 14px 12px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--foam);transition:border-color .2s,background .2s,box-shadow .2s}
+.sv__in b{color:var(--petrol);font-size:1rem}
+.sv__in small{color:var(--muted);font-size:.8125rem;line-height:1.35}
+.sv__meta{margin-top:auto;padding-top:6px;font-size:.8125rem;color:var(--muted)}
+.sv__meta em{font-style:normal;font-family:var(--font-display);font-weight:800;font-size:1.125rem;color:var(--petrol)}
+.sv:hover .sv__in{border-color:var(--aqua)}
+.sv input:checked + .sv__in{border-color:var(--petrol);background:var(--aqua-100);box-shadow:0 0 0 3px var(--aqua-200)}
+.sv input:focus-visible + .sv__in,.xtra input:focus-visible + span{outline:3px solid var(--sun);outline-offset:2px}
+.bk-extras{display:flex;flex-wrap:wrap;gap:8px}
+.xtra{position:relative;cursor:pointer}
+.xtra span{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border:1.5px solid var(--line);border-radius:999px;font-weight:500;font-size:.9375rem;color:var(--petrol);background:var(--white);min-height:44px;transition:background .2s,border-color .2s}
+.xtra span::before{content:"+";font-weight:700;color:var(--aqua)}
+.xtra em{font-style:normal;color:var(--muted);font-size:.8125rem}
+.xtra:hover span{border-color:var(--aqua)}
+.xtra input:checked + span{background:var(--petrol);border-color:var(--petrol);color:var(--white)}
+.xtra input:checked + span::before{content:"✓";color:var(--sun)}
+.xtra input:checked + span em{color:var(--aqua-200)}
+.bk-dias{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
+.bk-dias button{flex:none;min-width:84px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 12px;border:1.5px solid var(--line);border-radius:16px;background:var(--foam);cursor:pointer;color:var(--petrol);transition:background .2s,border-color .2s}
+.bk-dias button:hover:not(:disabled){border-color:var(--aqua)}
+.bk-dias b{font-size:.875rem}
+.bk-dias span{font-family:var(--font-display);font-weight:700;font-size:1.0625rem}
+.bk-dias small{font-size:.6875rem;color:var(--muted)}
+.bk-dias button[aria-pressed="true"]{background:var(--petrol);border-color:var(--petrol);color:var(--white)}
+.bk-dias button[aria-pressed="true"] small{color:var(--aqua-200)}
+.bk-dias button:disabled{opacity:.45;cursor:not-allowed}
+.bk-horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;margin-top:14px}
+.bk-horas button{position:relative;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--white);font-weight:600;color:var(--petrol);cursor:pointer;transition:background .2s,border-color .2s}
+.bk-horas button:hover{border-color:var(--aqua)}
+.bk-horas button.calmo i{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--aqua)}
+.bk-horas button[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:var(--petrol-900)}
+.bk-horas button[aria-pressed="true"] i{background:var(--petrol)}
+.bk-vazio{grid-column:1/-1;color:var(--muted);font-size:.9375rem;padding:10px 0}
+.bk-hint{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.875rem;color:var(--muted)}
+.bk-hint svg{width:20px;height:20px;flex:none;color:#3F74C4}
+.bk-hint .pt{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--aqua);margin:0 3px 1px 0}
+.bk-grid{display:grid;gap:12px 14px}
+@media (min-width:640px){.bk-grid{grid-template-columns:1fr 1fr}}
+.fld label{display:block;font-weight:600;font-size:.9375rem;color:var(--petrol);margin-bottom:6px}
+.fld input{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font:inherit;color:var(--ink);background:var(--foam);transition:border-color .2s,background .2s,box-shadow .2s}
+.fld input:focus{outline:none;border-color:var(--aqua);background:var(--white);box-shadow:0 0 0 3px var(--aqua-200)}
+.fld input[aria-invalid="true"]{border-color:#C2410C;background:#FFF7F2}
+#bkPlaca{text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.err{display:block;color:#B4380B;font-size:.8125rem;min-height:1.15em;margin-top:4px}
+.ticket{position:relative;background:var(--white);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow);border:1px solid var(--line)}
+@media (min-width:980px){.ticket{position:sticky;top:92px}}
+.ticket::before,.ticket::after{content:"";position:absolute;top:84px;width:22px;height:22px;border-radius:50%;background:var(--foam);border:1px solid var(--line)}
+.ticket::before{left:-12px;clip-path:inset(0 0 0 50%)}
+.ticket::after{right:-12px;clip-path:inset(0 50% 0 0)}
+.ticket__top{display:flex;align-items:center;gap:12px;padding-bottom:18px;border-bottom:2px dashed var(--line)}
+.ticket__top svg{width:44px;height:44px;flex:none}
+.ticket__top b{display:block;font-family:var(--font-display);color:var(--petrol)}
+.ticket__top small{color:var(--muted);font-size:.8125rem}
+.ticket__lin{display:grid;grid-template-columns:1fr auto;gap:8px 12px;margin:16px 0 0;font-size:.9375rem}
+.ticket__lin dt{color:var(--muted)}
+.ticket__lin dd{margin:0;text-align:right;font-weight:600;color:var(--petrol)}
+.ticket__total{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;padding-top:14px;border-top:2px dashed var(--line)}
+.ticket__total span{font-weight:600;color:var(--petrol)}
+.ticket__total b{font-family:var(--font-display);font-size:2.25rem;font-weight:800;color:var(--petrol);letter-spacing:-.03em}
+.ticket__dur{font-size:.8125rem;color:var(--muted);margin-top:2px}
+.ticket__err{color:#B4380B;font-size:.875rem;font-weight:600;min-height:1.2em;margin:10px 0 4px}
+.ticket__nota{font-size:.75rem;color:var(--muted);margin-top:10px;text-align:center}
+.ticket__aviso{font-size:.75rem;color:var(--petrol-900);background:var(--sun-300);border-radius:10px;padding:8px 10px;margin-top:10px}
+.bk-ok{margin-top:36px}
+.bk-ok[hidden]{display:none}
+.ok-card{max-width:620px;margin-inline:auto;background:var(--white);border-radius:var(--r-xl);padding:clamp(24px,4vw,40px);text-align:center;box-shadow:var(--shadow);border:1px solid var(--line)}
+.ok-ic{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;background:var(--aqua);display:grid;place-items:center;color:var(--petrol-900)}
+.ok-ic svg{width:36px;height:36px}
+.ok-card h3{font-size:clamp(1.5rem,4vw,2rem);color:var(--petrol)}
+.ok-card p{color:var(--muted);margin-top:10px}
+.ok-card .ok-total{font-family:var(--font-display);font-weight:700;color:var(--petrol);font-size:1.25rem}
+.ok-acoes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+.ok-card .ok-cod{font-size:.8125rem;margin-top:16px}
+.steps{list-style:none;padding:0;margin:40px 0 0;display:grid;gap:18px;counter-reset:passo}
+@media (min-width:860px){.steps{grid-template-columns:repeat(3,1fr);gap:24px}}
+.step{position:relative;padding:28px 24px;border-radius:var(--r-lg);background:var(--petrol-900);color:var(--white);overflow:hidden}
+.step::after{content:"";position:absolute;right:-40px;bottom:-60px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(47,211,197,.35),transparent 70%)}
+.step__n{display:grid;place-items:center;width:52px;height:60px;color:var(--petrol-900);font-family:var(--font-display);font-weight:800;font-size:1.25rem;padding-top:12px;background:var(--aqua);clip-path:path("M26 0C22 8 0 22 0 34a26 26 0 0 0 52 0C52 22 30 8 26 0z")}
+.step:nth-child(3) .step__n{background:var(--sun)}
+.step h3{font-size:1.125rem;margin-top:18px}
+.step p{color:#BFDCDA;margin-top:8px;font-size:.96875rem}
+
+/* ---------- ANTES / DEPOIS ---------- */
+.detalhes{background:var(--foam)}
+.detalhes .wave{color:var(--foam)}
+.det__grid{display:grid;gap:40px;align-items:center}
+@media (min-width:980px){.det__grid{grid-template-columns:.85fr 1.15fr;gap:64px}}
+.checklist{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
+.checklist li{display:flex;align-items:center;gap:12px;font-weight:500;color:var(--petrol);background:var(--white);border:1px solid var(--line);padding:10px 14px;border-radius:14px}
+.checklist li svg{width:22px;height:22px;color:var(--aqua);flex:none}
+.checklist li.real{border-color:var(--aqua)}
+.checklist small{margin-left:auto;font-size:.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--petrol-700);background:var(--aqua-100);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.ba{--pos:50%;position:relative;aspect-ratio:420/250;border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow);background:var(--aqua-100);user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.ba svg{position:absolute;inset:0;width:100%;height:100%}
+.ba__antes{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba__line{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:var(--white);box-shadow:0 0 0 1px rgba(11,66,80,.15);pointer-events:none}
+.ba__knob{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--sun);color:var(--petrol-900);display:grid;place-items:center;box-shadow:0 8px 20px -8px rgba(7,50,64,.6)}
+.ba__knob svg{position:static;width:26px;height:26px}
+.ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
+.ba:focus-within .ba__knob{outline:3px solid var(--petrol);outline-offset:3px}
+.ba__lbl{position:absolute;bottom:14px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:5px 12px;border-radius:999px;pointer-events:none}
+.ba__lbl--a{left:14px;background:rgba(110,91,65,.85);color:var(--white)}
+.ba__lbl--d{right:14px;background:var(--petrol);color:var(--white)}
+.foto-aqui{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;background:rgba(255,255,255,.92);color:var(--petrol);border:1.5px dashed var(--petrol-700);font-size:.75rem;font-weight:700;padding:6px 12px;border-radius:999px;pointer-events:none}
+.foto-aqui svg{position:static;width:16px;height:16px}
+.ba__hint{font-size:.875rem;color:var(--muted);margin-top:12px;text-align:center}
+
+/* ---------- MELHOR HORÁRIO (mapa de calor) ---------- */
+.movimento{background:var(--white)}
+.movimento .wave{color:var(--white)}
+.mov__grid{display:grid;gap:36px;margin-top:40px}
+@media (min-width:980px){.mov__grid{grid-template-columns:1.25fr .75fr;gap:48px;align-items:start}}
+.hm-card{background:var(--foam);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(14px,3vw,28px);position:relative}
+.hm-card h3{font-size:1rem;color:var(--petrol)}
+.hm-card .hm-sub{font-size:.8125rem;color:var(--muted);margin-top:4px}
+.hm{display:grid;grid-template-columns:34px repeat(9,minmax(0,1fr));gap:3px;margin-top:18px}
+.hm__h,.hm__d{font-size:.6875rem;font-weight:600;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.hm__d{justify-content:flex-start;text-transform:uppercase;letter-spacing:.04em}
+.hm__h{padding-bottom:4px}
+.hm__c{position:relative;aspect-ratio:1;min-height:28px;border:0;border-radius:6px;cursor:pointer;padding:0;transition:transform .2s var(--ease),box-shadow .2s}
+.hm__c[data-n="0"]{background:var(--hm-0)}
+.hm__c[data-n="1"]{background:var(--hm-1)}
+.hm__c[data-n="2"]{background:var(--hm-2)}
+.hm__c[data-n="3"]{background:var(--hm-3)}
+.hm__c:hover{transform:scale(1.08);z-index:2}
+.hm__c[aria-pressed="true"]{box-shadow:0 0 0 2px var(--white),0 0 0 4px var(--sun);z-index:3}
+.hm__c.is-agora::after{content:"";position:absolute;inset:50% auto auto 50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 2px var(--white)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-size:.8125rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.legend .agora{width:10px;height:10px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 2px var(--white),0 0 0 3px var(--line)}
+.hm-tip{position:absolute;z-index:10;pointer-events:none;background:var(--petrol-900);color:var(--white);font-size:.8125rem;font-weight:500;padding:6px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,calc(-100% - 10px));opacity:0;transition:opacity .15s}
+.hm-tip.on{opacity:1}
+.readout{background:var(--petrol);color:var(--white);border-radius:var(--r-lg);padding:26px 24px}
+.readout__q{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--aqua-200)}
+.readout__nivel{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:1.5rem;font-weight:700;margin-top:10px;line-height:1.15}
+.readout__nivel i{width:16px;height:16px;border-radius:5px;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.5)}
+.readout__txt{color:#BFDCDA;margin-top:10px}
+.readout__txt b{color:var(--sun);font-weight:600}
+.readout .btn{margin-top:20px;width:100%}
+.dicas{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.dicas li{display:flex;gap:12px;align-items:flex-start;font-size:.9375rem;color:var(--muted)}
+.dicas li b{color:var(--petrol)}
+.dicas svg{width:20px;height:20px;color:var(--aqua);flex:none;margin-top:2px}
+.nota-dado{font-size:.8125rem;color:var(--muted);margin-top:14px;font-style:italic}
+
+/* ---------- PLANO MENSAL ---------- */
+.plano{background:radial-gradient(800px 480px at 100% 0%,rgba(47,211,197,.22),transparent 60%),var(--petrol-900);color:var(--white)}
+.plano .wave{color:var(--petrol-900)}
+.plano__grid{display:grid;gap:28px;margin-top:40px}
+@media (min-width:980px){.plano__grid{grid-template-columns:1fr 1fr;gap:32px}}
+.calc{background:rgba(255,255,255,.05);border:1px solid rgba(174,239,232,.2);border-radius:var(--r-lg);padding:clamp(20px,3vw,32px);display:grid;gap:24px}
+.calc .field-t{display:block;font-weight:600;font-size:.9375rem;color:var(--aqua-200);margin-bottom:10px}
+.calc .seg{background:rgba(5,36,43,.6);border-color:rgba(174,239,232,.18)}
+.calc .seg label{color:#BFDCDA}
+.calc .seg label:hover{color:var(--white)}
+.calc .seg input:checked + label{background:var(--aqua);color:var(--petrol-900)}
+.calc .seg input:checked + label:hover{color:var(--petrol-900)}
+.qtd-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.qtd-row output{font-family:var(--font-display);font-weight:800;font-size:1.75rem;color:var(--sun)}
+.qtd-row output small{font-family:var(--font-body);font-weight:500;font-size:.875rem;color:#BFDCDA;margin-left:6px}
+input[type=range].range{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;margin:0}
+.range::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--aqua) var(--fill,33%),rgba(174,239,232,.2) var(--fill,33%))}
+.range::-moz-range-track{height:10px;border-radius:99px;background:rgba(174,239,232,.2)}
+.range::-moz-range-progress{height:10px;border-radius:99px;background:var(--aqua)}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;background:var(--sun);border:4px solid var(--petrol-900);box-shadow:0 0 0 2px var(--sun)}
+.range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--sun);border:4px solid var(--petrol-900);box-shadow:0 0 0 2px var(--sun)}
+.range:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+.ticks{display:flex;justify-content:space-between;font-size:.75rem;color:#8FB5B4;margin-top:2px;padding-inline:6px}
+.resultado{background:var(--white);color:var(--ink);border-radius:var(--r-lg);padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.resultado::before{content:"";position:absolute;right:-50px;top:-50px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--aqua-100),transparent 70%)}
+.resultado__nome{position:relative;font-family:var(--font-display);font-weight:700;font-size:1.0625rem;color:var(--petrol)}
+.compara{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.compara div{background:var(--foam);border-radius:var(--r);padding:14px 16px}
+.compara span{display:block;font-size:.8125rem;color:var(--muted)}
+.compara b{display:block;font-family:var(--font-display);font-size:1.25rem;color:var(--petrol);margin-top:4px}
+.compara .riscado b{text-decoration:line-through;text-decoration-color:rgba(10,39,48,.45);text-decoration-thickness:2px;color:var(--muted)}
+.compara .plano-v{background:var(--aqua-100);box-shadow:inset 0 0 0 1.5px var(--aqua)}
+.economia{position:relative;margin-top:20px;padding:20px;border-radius:var(--r);background:var(--sun)}
+.economia span{font-size:.875rem;font-weight:600;color:var(--petrol-900)}
+.economia b{display:block;font-family:var(--font-display);font-weight:800;font-size:clamp(2rem,6vw,2.75rem);color:var(--petrol-900);letter-spacing:-.03em;line-height:1.05;margin-top:4px}
+.economia small{display:block;font-size:.875rem;color:var(--petrol-900);margin-top:4px}
+.perks{position:relative;list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;font-size:.9375rem;color:var(--muted)}
+.perks li{display:flex;gap:10px}
+.perks svg{width:20px;height:20px;color:var(--aqua);flex:none;margin-top:2px}
+.resultado .btn{margin-top:22px}
+.resultado .tag-exemplo{position:relative;align-self:flex-start;margin-top:16px}
+
+/* ---------- LOCAL E HORÁRIO ---------- */
+.local{background:var(--foam)}
+.local .wave{color:var(--foam)}
+.local__grid{display:grid;gap:20px;margin-top:40px}
+@media (min-width:900px){.local__grid{grid-template-columns:1.1fr .9fr}}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(20px,3vw,30px)}
+.mapa-ilus{border-radius:var(--r);overflow:hidden;margin:-4px -4px 20px;border:1px solid var(--line)}
+.addr{font-family:var(--font-display);font-weight:700;font-size:1.1875rem;color:var(--petrol);line-height:1.3}
+.addr-sub{color:var(--muted);margin-top:4px}
+.card .btn{margin-top:18px}
+.horas{list-style:none;padding:0;margin:0}
+.horas li{display:flex;justify-content:space-between;gap:12px;padding:11px 12px;border-bottom:1px dashed var(--line);font-weight:500;border-radius:10px}
+.horas li:last-child{border-bottom:0}
+.horas li span:last-child{color:var(--petrol);font-weight:600}
+.horas li.hoje{background:var(--aqua-100);border-bottom-color:transparent}
+.horas li.hoje span:first-child::after{content:" · hoje";color:var(--petrol-700);font-weight:700}
+.horas li.fechado span:last-child{color:var(--muted);font-weight:500}
+.aviso-chuva{display:flex;gap:14px;align-items:flex-start;margin-top:18px;padding:16px;border-radius:var(--r);background:#EEF4FC;border:1px solid #C9DAF3}
+.aviso-chuva svg{width:30px;height:30px;flex:none;color:#3F74C4}
+.aviso-chuva b{display:block;color:var(--petrol)}
+.aviso-chuva p{font-size:.9375rem;color:var(--muted);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.875rem;font-weight:600;color:var(--petrol);background:var(--foam);border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+.chip svg{width:16px;height:16px;color:var(--petrol-700)}
+.fone{margin-top:16px;font-size:.9375rem;color:var(--muted)}
+.fone b{color:var(--petrol)}
+.fone em{font-style:normal;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--petrol-900);background:var(--sun-300);padding:2px 8px;border-radius:999px;margin-left:4px}
+
+/* ---------- FAQ ---------- */
+.faq{background:var(--white)}
+.faq .wave{color:var(--white)}
+.faq__grid{display:grid;gap:32px}
+@media (min-width:980px){.faq__grid{grid-template-columns:.8fr 1.2fr;gap:64px}}
+.faq__list{display:grid;gap:12px}
+.faq details{background:var(--foam);border:1px solid var(--line);border-radius:var(--r);transition:background .25s,border-color .25s}
+.faq details[open]{background:var(--white);border-color:var(--aqua);box-shadow:var(--shadow-sm)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;font-weight:600;font-size:1.0625rem;color:var(--petrol);border-radius:var(--r)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;background:var(--aqua-100) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 5v10M5 10h10' stroke='%230B4250' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg);background-color:var(--sun)}
+.faq details p{padding:0 20px 20px;color:var(--muted)}
+.faq details p a{color:var(--petrol);font-weight:600}
+
+/* ---------- CTA FINAL ---------- */
+.final{background:var(--sun);color:var(--petrol-900);text-align:center}
+.final .wave{color:var(--sun)}
+.final h2{font-size:clamp(2rem,6vw,4rem);font-weight:800;max-width:16ch;margin:18px auto 0;text-wrap:balance}
+.final .eyebrow{background:rgba(11,66,80,.1);color:var(--petrol-900)}
+.final .eyebrow svg{color:var(--petrol)}
+.final p.lead{color:var(--petrol-900);margin-inline:auto;opacity:.85}
+.final__ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+.final .btn-ghost{--fg:var(--petrol-900);border-color:var(--petrol-900)}
+.final .btn-ghost:hover{--bg:rgba(255,255,255,.4)}
+.final__mini{margin-top:22px;font-size:.9375rem;font-weight:600}
+.final__stars{display:flex;justify-content:center;gap:10px;margin-bottom:6px}
+.final__stars svg{width:clamp(28px,5vw,44px);height:auto;color:var(--petrol)}
+.js .final__stars svg{opacity:0;transform:scale(.4) rotate(-20deg);transition:transform .5s var(--ease),opacity .5s}
+.js .final.is-in .final__stars svg{opacity:1;transform:none}
+.final__stars svg:nth-child(2){transition-delay:.08s!important}
+.final__stars svg:nth-child(3){transition-delay:.16s!important}
+.final__stars svg:nth-child(4){transition-delay:.24s!important}
+.final__stars svg:nth-child(5){transition-delay:.32s!important}
+
+/* ---------- RODAPÉ ---------- */
+.footer{background:var(--petrol-950);color:#9FC4C3;padding:56px 0 110px;font-size:.9375rem}
+@media (min-width:900px){.footer{padding-bottom:40px}}
+.footer__grid{display:grid;gap:28px}
+@media (min-width:900px){.footer__grid{grid-template-columns:1.2fr 1fr 1fr;align-items:start}}
+.footer .brand{color:var(--white)}
+.footer .brand__sub{color:#9FC4C3}
+.footer h3{font-family:var(--font-body);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--aqua-200);margin-bottom:10px}
+.footer a{color:var(--white);text-underline-offset:3px}
+.footer a:hover{color:var(--sun)}
+.footer p + p{margin-top:6px}
+.footer__bottom{margin-top:40px;padding-top:22px;border-top:1px solid rgba(174,239,232,.14);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:.8125rem}
+.avo{letter-spacing:.02em}
+.avo strong{color:var(--white);font-weight:600}
+.demo-link{display:inline-flex;align-items:center;gap:8px;color:var(--aqua-200)!important}
+
+/* ---------- botão flutuante (celular) ---------- */
+.fab{position:fixed;right:14px;bottom:14px;z-index:70;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 16px;border-radius:999px;background:var(--sun);color:var(--petrol-900);font-weight:700;text-decoration:none;box-shadow:0 14px 30px -10px rgba(7,50,64,.6),0 0 0 3px rgba(255,255,255,.9);transition:transform .3s var(--ease),opacity .3s}
+.fab svg{width:24px;height:24px}
+.fab.is-hidden{transform:translateY(130%);opacity:0;pointer-events:none}
+@media (min-width:900px){.fab{display:none}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  .js .reveal{opacity:1;transform:none}
+  .bubbles{display:none}
+  .mark::before{transform:skewX(-8deg) scaleX(1)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- Sprites e formas reaproveitadas (carro em vista lateral, ícones) -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="carBody" d="M28 146C28 124 40 112 66 108L112 102C136 80 166 64 206 62L262 62C292 62 318 76 342 98L366 103C384 107 394 118 394 134L394 148C394 154 390 158 384 158L352 158A36 36 0 0 0 280 158L136 158A36 36 0 0 0 64 158L38 158C32 158 28 154 28 148Z"/>
+    <path id="carWin" d="M134 100C153 82 177 72 206 71L226 71L226 100ZM236 71L259 71C283 71 303 81 323 98L236 100Z"/>
+    <path id="carLines" d="M231 103V150M142 104V148M246 114h14M156 114h14"/>
+    <g id="carWheels"><circle cx="100" cy="158" r="27"/><circle cx="316" cy="158" r="27"/></g>
+    <g id="carRims"><circle cx="100" cy="158" r="14"/><circle cx="316" cy="158" r="14"/></g>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5c-5.2 0-9.5 3.8-9.5 8.6 0 2.4 1.1 4.6 2.9 6.2l-.8 4.2 4.4-2.2c1 .3 2 .4 3 .4 5.2 0 9.5-3.8 9.5-8.6S17.2 2.5 12 2.5zm-4 10a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm4 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm4 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6z"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5C9 7 5.5 10.5 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10.5 15 7 12 2.5z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 20 20"><path fill="currentColor" d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".18"/><path d="M7.5 12.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol>
+    <symbol id="i-rain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15.5a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18 8a3.8 3.8 0 0 1-.5 7.5z"/><path d="M8 18.5l-1 2.5M12 18.5l-1 2.5M16 18.5l-1 2.5"/></g></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 14.5h4"/></g></symbol>
+    <symbol id="i-nfc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 8.5a5 5 0 0 1 0 7M10.5 6a9 9 0 0 1 0 12M14 3.5a13 13 0 0 1 0 17"/></g></symbol>
+    <symbol id="i-wc" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="7.5" cy="4.5" r="2"/><circle cx="16.5" cy="4.5" r="2"/><path d="M5.5 8h4l.8 7H9v6H6v-6H4.7zM14.5 8h4l2 8h-2v5h-4v-5h-2z"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+    <symbol id="i-arrows" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="logo" viewBox="0 0 64 64"><path d="M32 2C26 12 10 26 10 41a22 22 0 0 0 44 0C54 26 38 12 32 2z" fill="#0B4250"/><path d="M27 31v14a5 5 0 0 1-10 0M34 52V31h6a5.5 5.5 0 0 1 0 11h-6m6 0 6 10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#FFC93C"/><path d="M20 22c2-3 4.5-6 7-8.5" fill="none" stroke="#5FE0D4" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="hatch" viewBox="0 0 48 24"><path fill="currentColor" d="M3 18V14c0-2 1.5-3 4-3.5L13 9l5-4c1.5-1 3-1.5 5-1.5h8c2 0 3.5 1 4.5 2.5L38 10c4 .5 7 2 7 5v3z"/><g fill="currentColor" stroke="var(--foam)" stroke-width="1.6"><circle cx="12" cy="18.5" r="3.6"/><circle cx="36" cy="18.5" r="3.6"/></g></symbol>
+    <symbol id="sedan" viewBox="0 0 48 24"><path fill="currentColor" d="M1.5 18v-3.5c0-2 1.5-3 4-3.5L13 10l6-4.5c1.5-1 3-1.5 5-1.5h6c2 0 3.5 1 5 2.5l3.5 3.5 4 .5c2.5.5 4 2 4 4.5V18z"/><g fill="currentColor" stroke="var(--foam)" stroke-width="1.6"><circle cx="11" cy="18.5" r="3.6"/><circle cx="37" cy="18.5" r="3.6"/></g></symbol>
+    <symbol id="suv" viewBox="0 0 48 24"><path fill="currentColor" d="M2.5 18v-7c0-2 1-3 3-3.5L9 3.5C9.7 2.6 10.6 2 12 2h21c1.5 0 2.6.7 3.3 2L39 8c4 .5 6.5 2 6.5 5v5z"/><g fill="currentColor" stroke="var(--foam)" stroke-width="1.6"><circle cx="12" cy="18.5" r="3.9"/><circle cx="36" cy="18.5" r="3.9"/></g></symbol>
+  </defs>
+</svg>
+
+<div class="demo-strip" role="note"><span class="pill">Demonstração</span>Protótipo criado pela <strong>AVO Soluções Digitais</strong>. Não é o site oficial da loja.</div>
+
+<header class="header" id="topo">
+  <div class="wrap header__in">
+    <a class="brand" href="#conteudo" aria-label="Lavagem Automotiva JR, início">
+      <svg aria-hidden="true"><use href="#logo"/></svg>
+      <span class="brand__txt"><span class="brand__name">Lavagem JR</span><span class="brand__sub">automotiva · Petrópolis</span></span>
+    </a>
+    <nav class="nav" aria-label="Seções da página">
+      <a href="#precos">Preços</a>
+      <a href="#agendar">Agendar</a>
+      <a href="#movimento">Melhor horário</a>
+      <a href="#plano">Plano mensal</a>
+      <a href="#local">Onde fica</a>
+    </nav>
+    <a class="btn btn-sun" href="https://wa.me/5551900000000" data-wa="Oi! Vi o site e quero agendar uma lavagem.">
+      <svg aria-hidden="true"><use href="#i-chat"/></svg><span><span class="long">Chamar no </span>WhatsApp</span>
+    </a>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+
+  <!-- ===================== HERÓI ===================== -->
+  <section class="hero" aria-labelledby="titulo-heroi">
+    <div class="wrap hero__grid">
+      <div>
+        <span class="eyebrow"><svg aria-hidden="true"><use href="#i-drop"/></svg>Lava-rápido · Petrópolis, Porto Alegre</span>
+        <h1 id="titulo-heroi">A lavagem que Porto&nbsp;Alegre aprovou <span class="mark"><span class="sr-only">919</span><span aria-hidden="true" data-count="919" data-auto>919</span></span> vezes.</h1>
+        <p class="lead">Nota 5,0 no Google e capricho até no porta-copo. De segunda a sábado, das 8h às 17h, na Av.&nbsp;Protásio&nbsp;Alves,&nbsp;3654.</p>
+        <div class="hero__ctas">
+          <a class="btn btn-sun" href="#agendar"><svg aria-hidden="true"><use href="#i-cal"/></svg>Agendar agora</a>
+          <a class="btn btn-ghost" href="https://wa.me/5551900000000" data-wa="Oi! Vi o site e quero agendar uma lavagem na JR."><svg aria-hidden="true"><use href="#i-chat"/></svg>Chamar no WhatsApp</a>
+        </div>
+        <div class="rating">
+          <span class="rating__nota">5,0</span>
+          <span class="stars" role="img" aria-label="5 de 5 estrelas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+          <span class="rating__txt">919 avaliações no Google</span>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="hero__art">
+          <div class="bubbles" aria-hidden="true">
+            <span style="--x:8%;--s:18px;--d:9s;--w:0s"></span>
+            <span style="--x:22%;--s:10px;--d:7s;--w:2s"></span>
+            <span style="--x:38%;--s:26px;--d:11s;--w:1s"></span>
+            <span style="--x:55%;--s:12px;--d:8s;--w:3.5s"></span>
+            <span style="--x:68%;--s:20px;--d:10s;--w:.5s"></span>
+            <span style="--x:80%;--s:9px;--d:6.5s;--w:2.5s"></span>
+            <span style="--x:91%;--s:16px;--d:9.5s;--w:4s"></span>
+          </div>
+          <div class="sticker" aria-hidden="true"><b>5,0</b><small>no Google</small></div>
+          <svg class="car" viewBox="0 0 420 300" role="img" aria-label="Ilustração de um carro brilhando, com espuma no teto">
+            <defs>
+              <linearGradient id="gBodyHero" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".18" stop-color="#E4FAF7"/><stop offset=".6" stop-color="#7FD9D0"/><stop offset="1" stop-color="#0B4250"/></linearGradient>
+              <linearGradient id="gWinHero" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B3440"/><stop offset="1" stop-color="#1E7380"/></linearGradient>
+            </defs>
+            <ellipse cx="212" cy="268" rx="186" ry="13" fill="#0B4250" opacity=".28"/>
+            <g transform="translate(0 82)">
+              <use href="#carBody" fill="url(#gBodyHero)"/>
+              <use href="#carBody" fill="none" stroke="#0B4250" stroke-opacity=".35" stroke-width="2"/>
+              <use href="#carWin" fill="url(#gWinHero)"/>
+              <path d="M150 98L178 74L192 74L162 98Z" fill="#fff" opacity=".22"/>
+              <path d="M262 98L282 76L292 78L272 98Z" fill="#fff" opacity=".18"/>
+              <use href="#carLines" fill="none" stroke="#0B4250" stroke-opacity=".4" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M70 122C160 113 270 111 374 117" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="4" stroke-linecap="round"/>
+              <use href="#carWheels" fill="#0A1F25"/>
+              <use href="#carRims" fill="#DDF7F3"/>
+              <circle cx="100" cy="158" r="5" fill="#0B4250"/><circle cx="316" cy="158" r="5" fill="#0B4250"/>
+              <ellipse cx="386" cy="121" rx="7" ry="4.5" fill="#FFC93C"/>
+              <rect x="29" y="116" width="8" height="13" rx="3" fill="#F08A5D"/>
+              <g fill="#fff" stroke="#AEEFE8" stroke-width="2">
+                <circle cx="180" cy="66" r="9"/><circle cx="196" cy="58" r="13"/><circle cx="268" cy="61" r="10"/><circle cx="252" cy="54" r="13"/><circle cx="214" cy="50" r="16"/><circle cx="234" cy="48" r="15"/>
+                <circle cx="352" cy="100" r="8"/><circle cx="378" cy="104" r="7"/><circle cx="365" cy="97" r="10"/>
+                <circle cx="70" cy="106" r="7"/><circle cx="84" cy="102" r="9"/>
+              </g>
+              <g fill="none" stroke="#fff" stroke-width="1.6" opacity=".9">
+                <circle cx="160" cy="40" r="5"/><circle cx="286" cy="36" r="4"/><circle cx="330" cy="70" r="3"/><circle cx="120" cy="80" r="3.5"/>
+              </g>
+            </g>
+            <path d="M180 22Q180 40 198 40Q180 40 180 58Q180 40 162 40Q180 40 180 22Z" fill="#FFC93C"/>
+            <path d="M356 118Q356 130 368 130Q356 130 356 142Q356 130 344 130Q356 130 356 118Z" fill="#fff"/>
+            <path d="M300 150Q300 158 308 158Q300 158 300 166Q300 158 292 158Q300 158 300 150Z" fill="#fff"/>
+          </svg>
+        </div>
+
+        <!-- Widget: Hoje a JR abre? -->
+        <aside class="status" id="status" data-estado="aberto" aria-labelledby="st-eyebrow">
+          <div class="status__rain" aria-hidden="true"></div>
+          <p class="status__eyebrow" id="st-eyebrow">Hoje a JR abre?</p>
+          <p class="status__title"><span class="dot" aria-hidden="true"></span><span id="stTitulo">Segunda a sábado, 8h às 17h</span></p>
+          <p class="status__sub" id="stSub">Domingo fechado. Em dia de chuva a loja não abre.</p>
+          <p class="status__fila" id="stFila"></p>
+          <div class="status__dias" id="stDias" role="group" aria-label="Escolha o próximo dia" hidden></div>
+          <a class="btn btn-sun btn-sm" id="stCta" href="https://wa.me/5551900000000" data-wa="Oi! Vi o site e quero agendar uma lavagem."><svg aria-hidden="true"><use href="#i-chat"/></svg><span id="stCtaTxt">Agendar pelo WhatsApp</span></a>
+          <div class="status__ask">
+            <span id="perg-chuva">Tá chovendo aí?</span>
+            <div class="toggle" role="group" aria-labelledby="perg-chuva">
+              <button type="button" data-chuva="1" aria-pressed="false">Sim</button>
+              <button type="button" data-chuva="0" aria-pressed="true">Não</button>
+            </div>
+          </div>
+          <ol class="status__semana" id="stSemana" aria-label="Horário da semana"></ol>
+          <p class="sr-only" id="stLive" aria-live="polite"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROVA SOCIAL ===================== -->
+  <section class="section prova on-dark" aria-labelledby="titulo-prova">
+    <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 52C180 18 360 6 560 30S960 82 1160 54 1360 14 1440 22V80H0Z"/></svg>
+    <div class="wrap">
+      <div class="prova__top">
+        <div class="reveal">
+          <span class="eyebrow"><svg aria-hidden="true"><use href="#i-star"/></svg>Prova social</span>
+          <h2 class="h2" id="titulo-prova">Nota máxima não é sorte. É capricho repetido carro após carro.</h2>
+          <p class="lead">Repara nos trechos abaixo: dois dos três começam com uma indicação. Na JR, quem lava volta e ainda traz o colega.</p>
+        </div>
+        <div class="reveal" data-delay="1">
+          <p class="big919" aria-hidden="true"><span data-count="919">919</span><sup>★ 5,0</sup></p>
+          <p class="big919__cap"><span class="sr-only">919 avaliações. </span><b>avaliações no Google</b> e a média segue 5,0. Uma das lavagens mais bem avaliadas de Porto Alegre.</p>
+        </div>
+      </div>
+
+      <div class="reviews">
+        <figure class="review reveal">
+          <span class="review__tag">O capricho</span>
+          <blockquote>Ótima lavagem, detalhes nas portas, porta-copo, freio de mão, tudo perfeito.</blockquote>
+          <figcaption>cliente no Google</figcaption>
+        </figure>
+        <figure class="review reveal" data-delay="1">
+          <span class="review__tag">Indicação do posto</span>
+          <blockquote>Fui abastecer no posto de gasolina e me indicaram este lugar, super recomendo.</blockquote>
+          <figcaption>cliente no Google</figcaption>
+        </figure>
+        <figure class="review reveal" data-delay="2">
+          <span class="review__tag">Indicação do trabalho</span>
+          <blockquote>Precisava lavar o carro e colegas de trabalho indicaram pelo excelente serviço.</blockquote>
+          <figcaption>cliente no Google</figcaption>
+        </figure>
+      </div>
+      <a class="prova__link" href="https://www.google.com/maps/search/?api=1&amp;query=Lavagem%20Automotiva%20JR%20Av.%20Prot%C3%A1sio%20Alves%203654%20Porto%20Alegre" target="_blank" rel="noopener">Ver todas as avaliações no Google <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- ===================== PREÇOS ===================== -->
+  <section class="section precos" id="precos" aria-labelledby="titulo-precos">
+    <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 30C220 70 420 76 640 46S1060 2 1260 26 1400 52 1440 46V80H0Z"/></svg>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow"><svg aria-hidden="true"><use href="#i-drop"/></svg>Serviços e preços</span>
+          <h2 class="h2" id="titulo-precos">Escolhe o porte. O preço aparece na hora.</h2>
+          <p class="lead">Sem tabela escondida e sem surpresa no caixa. Paga no crédito, no débito ou só encostando o cartão ou o celular.</p>
+        </div>
+        <span class="tag-exemplo">Valores de exemplo</span>
+      </div>
+
+      <div class="porte-pick reveal">
+        <fieldset class="seg" id="porteSeg">
+          <legend>Porte do carro</legend>
+          <input type="radio" name="porte" id="pP" value="P"><label for="pP"><svg aria-hidden="true"><use href="#hatch"/></svg>Hatch</label>
+          <input type="radio" name="porte" id="pM" value="M" checked><label for="pM"><svg aria-hidden="true"><use href="#sedan"/></svg>Sedã</label>
+          <input type="radio" name="porte" id="pG" value="G"><label for="pG"><svg aria-hidden="true"><use href="#suv"/></svg>SUV / picape</label>
+        </fieldset>
+        <p id="porteEx">Ex.: Virtus, Corolla, Cronos</p>
+      </div>
+
+      <div class="preco-grid" id="precoGrid" aria-live="polite"></div>
+      <p class="extras reveal" id="extras"></p>
+    </div>
+  </section>
+
+  <!-- ===================== AGENDAMENTO ===================== -->
+  <section class="section agendar" id="agendar" aria-labelledby="titulo-agendar">
+    <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 44C200 14 420 2 660 28S1080 80 1280 54 1410 26 1440 30V80H0Z"/></svg>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow"><svg aria-hidden="true"><use href="#i-cal"/></svg>Agende aqui</span>
+          <h2 class="h2" id="titulo-agendar">Marca tua lavagem em um minuto. Sem ligar, sem fila.</h2>
+          <p class="lead">Escolhe o serviço, vê só os horários que estão livres de verdade e confirma. A confirmação já sai pronta pro WhatsApp da JR.</p>
+        </div>
+        <span class="tag-exemplo">Valores de exemplo</span>
+      </div>
+
+      <form class="booking" id="booking" novalidate aria-label="Agendar lavagem">
+        <div class="bk-main">
+          <fieldset class="bk-step">
+            <legend><span class="bk-n" aria-hidden="true">1</span>O serviço</legend>
+            <div class="bk-porte">
+              <span class="bk-label" id="bkPorteLbl">Porte do carro</span>
+              <fieldset class="seg" aria-labelledby="bkPorteLbl">
+                <legend>Porte do carro</legend>
+                <input type="radio" name="bporte" id="bP" value="P"><label for="bP"><svg aria-hidden="true"><use href="#hatch"/></svg>Hatch</label>
+                <input type="radio" name="bporte" id="bM" value="M" checked><label for="bM"><svg aria-hidden="true"><use href="#sedan"/></svg>Sedã</label>
+                <input type="radio" name="bporte" id="bG" value="G"><label for="bG"><svg aria-hidden="true"><use href="#suv"/></svg>SUV / picape</label>
+              </fieldset>
+            </div>
+            <span class="bk-label" id="bkServLbl">Tipo de lavagem</span>
+            <div class="bk-servs" id="bkServs" role="radiogroup" aria-labelledby="bkServLbl"></div>
+            <span class="bk-label" id="bkExtrasLbl" style="margin-top:16px">Extras (opcional)</span>
+            <div class="bk-extras" id="bkExtras" role="group" aria-labelledby="bkExtrasLbl"></div>
+          </fieldset>
+
+          <fieldset class="bk-step">
+            <legend><span class="bk-n" aria-hidden="true">2</span>Dia e horário livre</legend>
+            <div class="bk-dias" id="bkDias" role="group" aria-label="Escolha o dia"></div>
+            <div class="bk-horas" id="bkHoras" role="group" aria-label="Escolha um horário livre"></div>
+            <p class="bk-hint"><svg aria-hidden="true"><use href="#i-rain"/></svg><span><span class="pt" aria-hidden="true"></span>= horário com menos fila. Em dia de chuva a JR não abre: se chover no teu dia, a gente avisa pelo WhatsApp e remarca.</span></p>
+          </fieldset>
+
+          <fieldset class="bk-step">
+            <legend><span class="bk-n" aria-hidden="true">3</span>Teus dados e o carro</legend>
+            <div class="bk-grid">
+              <div class="fld"><label for="bkNome">Teu nome</label><input id="bkNome" autocomplete="name" aria-describedby="bkNomeErr"><small class="err" id="bkNomeErr"></small></div>
+              <div class="fld"><label for="bkTel">WhatsApp / telefone</label><input id="bkTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(51) 99999-9999" aria-describedby="bkTelErr"><small class="err" id="bkTelErr"></small></div>
+              <div class="fld"><label for="bkPlaca">Placa</label><input id="bkPlaca" autocapitalize="characters" autocomplete="off" placeholder="ABC1D23" maxlength="8" aria-describedby="bkPlacaErr"><small class="err" id="bkPlacaErr"></small></div>
+              <div class="fld"><label for="bkModelo">Modelo do carro</label><input id="bkModelo" autocomplete="off" placeholder="Ex.: Onix prata" aria-describedby="bkModeloErr"><small class="err" id="bkModeloErr"></small></div>
+            </div>
+          </fieldset>
+        </div>
+
+        <aside class="ticket" aria-labelledby="tkTitulo">
+          <div class="ticket__top"><svg aria-hidden="true"><use href="#logo"/></svg><div><b id="tkTitulo">Teu ticket</b><small>Lavagem JR · Av. Protásio Alves, 3654</small></div></div>
+          <dl class="ticket__lin" id="tkLinhas"></dl>
+          <div class="ticket__total"><span>Total</span><b id="tkTotal" aria-live="polite">R$ 70</b></div>
+          <p class="ticket__dur" id="tkDur">Duração estimada: 1h · pagamento no local</p>
+          <p class="ticket__err" id="bkErro" role="alert"></p>
+          <button type="submit" class="btn btn-sun btn-block" id="bkEnviar"><svg aria-hidden="true"><use href="#i-check"/></svg>Confirmar agendamento</button>
+          <p class="ticket__nota">Paga na hora: crédito, débito ou aproximação. Valores de exemplo.</p>
+          <p class="ticket__aviso" id="bkAviso" hidden></p>
+        </aside>
+      </form>
+
+      <div class="bk-ok" id="bkOk" hidden tabindex="-1" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ===================== COMO FUNCIONA ===================== -->
+  <section class="section como" aria-labelledby="titulo-como">
+    <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 36C240 70 470 80 700 50S1120 4 1300 24 1420 44 1440 40V80H0Z"/></svg>
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow"><svg aria-hidden="true"><use href="#i-drop"/></svg>Como funciona</span>
+        <h2 class="h2" id="titulo-como">Três passos e o carro tá no ponto.</h2>
+      </div>
+      <ol class="steps">
+        <li class="step reveal"><span class="step__n" aria-hidden="true">1</span><h3>Agenda em um minuto</h3><p>Aqui no site ou no WhatsApp: escolhe o serviço, vê o horário livre e pronto. Sem precisar ligar.</p></li>
+        <li class="step reveal" data-delay="1"><span class="step__n" aria-hidden="true">2</span><h3>Vem pra Protásio</h3><p>Av. Protásio Alves, 3654, em Petrópolis. De manhã tem menos fila, e tem banheiro no local.</p></li>
+        <li class="step reveal" data-delay="2"><span class="step__n" aria-hidden="true">3</span><h3>Sai brilhando</h3><p>Paga no crédito, no débito ou por aproximação. Rapidinho, do jeito que tem de ser.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== ANTES / DEPOIS ===================== -->
+  <section class="section detalhes" aria-labelledby="titulo-det">
+    <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 40C200 8 380 4 600 34S1000 78 1200 50 1380 12 1440 18V80H0Z"/></svg>
+    <div class="wrap det__grid">
+      <div class="reveal">
+        <span class="eyebrow"><svg aria-hidden="true"><use href="#i-sun"/></svg>Antes e depois</span>
+        <h2 class="h2" id="titulo-det">Do pó da semana ao brilho de vitrine.</h2>
+        <p class="lead">Os clientes reparam no que pouca lavagem cuida. Arrasta o controle e compara.</p>
+        <ul class="checklist">
+          <li class="real"><svg aria-hidden="true"><use href="#i-check"/></svg>Detalhes nas portas<small>citado no Google</small></li>
+          <li class="real"><svg aria-hidden="true"><use href="#i-check"/></svg>Porta-copo<small>citado no Google</small></li>
+          <li class="real"><svg aria-hidden="true"><use href="#i-check"/></svg>Freio de mão<small>citado no Google</small></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Rodas, caixas de roda e pneus</li>
+        </ul>
+      </div>
+      <div class="reveal" data-delay="1">
+        <div class="ba" id="ba">
+          <!-- DEPOIS (embaixo) -->
+          <svg viewBox="0 0 420 250" aria-hidden="true">
+            <defs>
+              <linearGradient id="gBgDep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9FBF8"/><stop offset="1" stop-color="#AEEFE8"/></linearGradient>
+              <linearGradient id="gBodyDep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FE0D4"/><stop offset=".55" stop-color="#1A8C93"/><stop offset="1" stop-color="#0B4250"/></linearGradient>
+              <linearGradient id="gWinDep" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B3440"/><stop offset="1" stop-color="#2A8896"/></linearGradient>
+            </defs>
+            <rect width="420" height="250" fill="url(#gBgDep)"/>
+            <circle cx="350" cy="52" r="26" fill="#FFE08A"/>
+            <ellipse cx="212" cy="222" rx="190" ry="10" fill="#0B4250" opacity=".2"/>
+            <g transform="translate(0 36)">
+              <use href="#carBody" fill="url(#gBodyDep)"/>
+              <use href="#carWin" fill="url(#gWinDep)"/>
+              <path d="M150 98L178 74L192 74L162 98Z" fill="#fff" opacity=".3"/>
+              <path d="M262 98L282 76L292 78L272 98Z" fill="#fff" opacity=".25"/>
+              <use href="#carLines" fill="none" stroke="#073240" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M70 120C160 111 270 109 374 115" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"/>
+              <use href="#carWheels" fill="#0A1F25"/>
+              <use href="#carRims" fill="#DDF7F3"/>
+              <circle cx="100" cy="158" r="5" fill="#0B4250"/><circle cx="316" cy="158" r="5" fill="#0B4250"/>
+              <ellipse cx="386" cy="121" rx="7" ry="4.5" fill="#FFC93C"/>
+            </g>
+            <path d="M120 40Q120 54 134 54Q120 54 120 68Q120 54 106 54Q120 54 120 40Z" fill="#FFC93C"/>
+            <path d="M300 92Q300 101 309 101Q300 101 300 110Q300 101 291 101Q300 101 300 92Z" fill="#fff"/>
+            <path d="M210 150Q210 158 218 158Q210 158 210 166Q210 158 202 158Q210 158 210 150Z" fill="#fff"/>
+          </svg>
+          <!-- ANTES (por cima, recortado) -->
+          <div class="ba__antes">
+            <svg viewBox="0 0 420 250" aria-hidden="true">
+              <defs>
+                <linearGradient id="gDust" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E5B41" stop-opacity="0"/><stop offset="1" stop-color="#6E5B41" stop-opacity=".6"/></linearGradient>
+              </defs>
+              <rect width="420" height="250" fill="#ECE5D6"/>
+              <circle cx="350" cy="52" r="26" fill="#D9CFBB"/>
+              <ellipse cx="212" cy="222" rx="196" ry="12" fill="#8A7A5E" opacity=".4"/>
+              <g transform="translate(0 36)">
+                <use href="#carBody" fill="#9C9787"/>
+                <use href="#carBody" fill="url(#gDust)"/>
+                <use href="#carWin" fill="#A9AEA6"/>
+                <path d="M150 94L168 80M172 96L196 76M248 94L268 78M280 96L300 84M200 92L214 82" stroke="#868B82" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+                <use href="#carLines" fill="none" stroke="#5E594C" stroke-opacity=".6" stroke-width="2.5" stroke-linecap="round"/>
+                <use href="#carWheels" fill="#3B372F"/>
+                <use href="#carRims" fill="#857E6E"/>
+                <ellipse cx="386" cy="121" rx="7" ry="4.5" fill="#CFC6A8"/>
+                <g fill="#6E5B41" opacity=".9">
+                  <ellipse cx="72" cy="146" rx="11" ry="5"/><ellipse cx="92" cy="150" rx="6" ry="3.5"/><ellipse cx="142" cy="148" rx="15" ry="5"/>
+                  <ellipse cx="170" cy="140" rx="5" ry="3"/><ellipse cx="202" cy="150" rx="10" ry="4"/><ellipse cx="248" cy="145" rx="7" ry="4"/>
+                  <ellipse cx="264" cy="152" rx="12" ry="4"/><ellipse cx="300" cy="140" rx="5" ry="3"/><ellipse cx="354" cy="148" rx="10" ry="5"/>
+                  <ellipse cx="374" cy="140" rx="6" ry="3"/><ellipse cx="120" cy="132" rx="4" ry="3"/><ellipse cx="330" cy="130" rx="3" ry="2"/>
+                  <circle cx="100" cy="146" r="6"/><circle cx="316" cy="150" r="7"/><circle cx="84" cy="168" r="5"/><circle cx="330" cy="170" r="4"/>
+                  <path d="M186 150q2 10-1 16M226 152q2 8 0 12M58 140q1 8-1 12"/>
+                </g>
+                <g fill="#B8AE96" opacity=".7"><circle cx="230" cy="72" r="2"/><circle cx="196" cy="66" r="1.6"/><circle cx="260" cy="66" r="1.8"/><circle cx="96" cy="112" r="2"/><circle cx="350" cy="106" r="2"/></g>
+              </g>
+            </svg>
+          </div>
+          <span class="foto-aqui"><svg aria-hidden="true"><use href="#i-cam"/></svg>Foto real do seu trabalho aqui</span>
+          <span class="ba__lbl ba__lbl--a">Antes</span>
+          <span class="ba__lbl ba__lbl--d">Depois</span>
+          <div class="ba__line" aria-hidden="true"><span class="ba__knob"><svg><use href="#i-arrows"/></svg></span></div>
+          <label class="sr-only" for="baRange">Comparar antes e depois: arraste para mostrar mais do carro sujo ou do carro limpo</label>
+          <input type="range" id="baRange" min="0" max="100" value="50">
+        </div>
+        <p class="ba__hint">Ilustração. Na versão final, entram fotos reais de carros lavados na JR.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MELHOR HORÁRIO ===================== -->
+  <section class="section movimento" id="movimento" aria-labelledby="titulo-mov">
+    <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 26C200 60 440 80 680 50S1080 4 1280 24 1410 46 1440 40V80H0Z"/></svg>
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow"><svg aria-hidden="true"><use href="#i-clock"/></svg>Fuja da fila</span>
+        <h2 class="h2" id="titulo-mov">Quer pegar a JR tranquila? Vem de manhã.</h2>
+        <p class="lead">Pelo movimento que o Google mostra, as tardes de quarta, sexta e sábado são as mais cheias, com pico perto das 14h. Manhãs e começo de semana costumam ser mais calmos.</p>
+      </div>
+      <div class="mov__grid">
+        <div class="hm-card reveal">
+          <h3>Movimento estimado por dia e hora</h3>
+          <p class="hm-sub">Toca num quadradinho para ver o melhor horário daquele dia.</p>
+          <div class="hm" id="heatmap" role="group" aria-label="Mapa de movimento: dias da semana nas linhas, horários nas colunas"></div>
+          <div class="hm-tip" id="hmTip" aria-hidden="true"></div>
+          <div class="legend" aria-hidden="true">
+            <span><i style="background:var(--hm-0)"></i>Tranquilo</span>
+            <span><i style="background:var(--hm-1)"></i>Normal</span>
+            <span><i style="background:var(--hm-2)"></i>Movimentado</span>
+            <span><i style="background:var(--hm-3)"></i>Cheio</span>
+            <span><i class="agora"></i>Agora</span>
+          </div>
+          <p class="nota-dado">Estimativa feita a partir do padrão de movimento do Google. Não é contagem em tempo real.</p>
+        </div>
+        <div class="reveal" data-delay="1">
+          <div class="readout" aria-live="polite">
+            <p class="readout__q" id="roQ">Quarta, 14h</p>
+            <p class="readout__nivel"><i id="roCor" aria-hidden="true"></i><span id="roNivel">Cheio</span></p>
+            <p class="readout__txt" id="roTxt"></p>
+            <a class="btn btn-sun" id="roCta" href="#agendar"><svg aria-hidden="true"><use href="#i-cal"/></svg><span id="roCtaTxt">Agendar no horário tranquilo</span></a>
+          </div>
+          <ul class="dicas">
+            <li><svg aria-hidden="true"><use href="#i-sun"/></svg><span><b>Manhã é ouro.</b> Das 8h às 11h, a fila costuma ser curta.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Segunda e terça</b> são os dias mais calmos da semana.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span><b>Evita 13h às 16h</b> de quarta, sexta e sábado.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PLANO MENSAL ===================== -->
+  <section class="section plano on-dark" id="plano" aria-labelledby="titulo-plano">
+    <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 48C240 16 460 2 700 28S1120 80 1320 52 1420 24 1440 26V80H0Z"/></svg>
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow"><svg aria-hidden="true"><use href="#i-drop"/></svg>Plano mensal</span>
+        <h2 class="h2" id="titulo-plano">Carro limpo o mês inteiro, pagando menos por lavagem.</h2>
+        <p class="lead">Monta o teu plano: porte, tipo de lavagem e quantas vezes por mês. A conta aparece na hora.</p>
+      </div>
+      <div class="plano__grid">
+        <form class="calc reveal" id="calc" onsubmit="return false" aria-label="Calculadora do plano mensal">
+          <div>
+            <span class="field-t" id="lblPorteC">Porte do carro</span>
+            <fieldset class="seg" aria-labelledby="lblPorteC">
+              <legend>Porte do carro</legend>
+              <input type="radio" name="cporte" id="cP" value="P" checked><label for="cP"><svg aria-hidden="true"><use href="#hatch"/></svg>Hatch</label>
+              <input type="radio" name="cporte" id="cM" value="M"><label for="cM"><svg aria-hidden="true"><use href="#sedan"/></svg>Sedã</label>
+              <input type="radio" name="cporte" id="cG" value="G"><label for="cG"><svg aria-hidden="true"><use href="#suv"/></svg>SUV</label>
+            </fieldset>
+          </div>
+          <div>
+            <span class="field-t" id="lblTipoC">Lavagem</span>
+            <fieldset class="seg" aria-labelledby="lblTipoC">
+              <legend>Tipo de lavagem</legend>
+              <input type="radio" name="ctipo" id="tE" value="externa"><label for="tE">Externa</label>
+              <input type="radio" name="ctipo" id="tC" value="completa" checked><label for="tC">Completa</label>
+              <input type="radio" name="ctipo" id="tW" value="cera"><label for="tW">Com cera</label>
+            </fieldset>
+          </div>
+          <div>
+            <div class="qtd-row"><label class="field-t" for="qtd" style="margin:0">Lavagens por mês</label><output id="qtdOut" for="qtd">4<small>por mês</small></output></div>
+            <input class="range" type="range" id="qtd" min="2" max="8" step="1" value="4" aria-describedby="qtdDica">
+            <div class="ticks" aria-hidden="true"><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+            <p id="qtdDica" class="sr-only">De 2 a 8 lavagens por mês</p>
+          </div>
+        </form>
+
+        <div class="resultado reveal" data-delay="1" aria-live="polite">
+          <p class="resultado__nome" id="rNome">Plano Semanal · completa · hatch</p>
+          <div class="compara">
+            <div class="riscado"><span>Avulso no mês</span><b id="rAvulso">R$ 240</b></div>
+            <div class="plano-v"><span>No plano</span><b id="rPlano">R$ 190</b></div>
+          </div>
+          <div class="economia">
+            <span>Tu economiza</span>
+            <b id="rEco">R$ 50 por mês</b>
+            <small id="rAno">R$ 600 no ano · cada lavagem sai a R$ 47</small>
+          </div>
+          <ul class="perks">
+            <li><svg aria-hidden="true"><use href="#i-rain"/></svg><span><b>Choveu?</b> A lavagem não se perde: remarca pro próximo dia seco.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span>Horário garantido, de preferência nas manhãs tranquilas.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-nfc"/></svg><span>Paga no crédito, no débito ou por aproximação.</span></li>
+          </ul>
+          <a class="btn btn-sun" id="rCta" href="https://wa.me/5551900000000" data-wa="Oi! Quero saber do plano mensal da JR."><svg aria-hidden="true"><use href="#i-chat"/></svg>Quero esse plano</a>
+          <span class="tag-exemplo">Plano sugerido · valores de exemplo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== LOCAL E HORÁRIO ===================== -->
+  <section class="section local" id="local" aria-labelledby="titulo-local">
+    <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 34C220 64 420 78 660 52S1060 6 1260 22 1400 50 1440 44V80H0Z"/></svg>
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow"><svg aria-hidden="true"><use href="#i-pin"/></svg>Onde fica e quando abre</span>
+        <h2 class="h2" id="titulo-local">Na Protásio, em Petrópolis. De segunda a sábado.</h2>
+      </div>
+      <div class="local__grid">
+        <div class="card reveal">
+          <div class="mapa-ilus">
+            <svg viewBox="0 0 400 210" role="img" aria-label="Mapa ilustrativo da região, com a Av. Protásio Alves e o ponto da JR">
+              <rect width="400" height="210" fill="#E6F6F3"/>
+              <g fill="#fff" opacity=".9">
+                <rect x="14" y="14" width="90" height="56" rx="8"/><rect x="118" y="14" width="80" height="40" rx="8"/><rect x="286" y="14" width="100" height="30" rx="8"/>
+                <rect x="14" y="150" width="70" height="46" rx="8"/><rect x="250" y="150" width="136" height="46" rx="8"/><rect x="104" y="170" width="120" height="26" rx="8"/>
+              </g>
+              <circle cx="330" cy="92" r="26" fill="#AEEFE8"/>
+              <g stroke="#fff" stroke-width="10" stroke-linecap="round"><path d="M110 0V210"/><path d="M240 0V210"/><path d="M0 132H400"/></g>
+              <path d="M-10 168L410 44" stroke="#FFE08A" stroke-width="22" stroke-linecap="round"/>
+              <path d="M-10 168L410 44" stroke="#fff" stroke-width="2" stroke-dasharray="10 10"/>
+              <text x="60" y="140" transform="rotate(-16.4 60 140)" font-family="Outfit, sans-serif" font-size="12" font-weight="700" fill="#0B4250">Av. Protásio Alves</text>
+              <g transform="translate(196 52)">
+                <ellipse cx="18" cy="64" rx="12" ry="4" fill="#0B4250" opacity=".25"/>
+                <path d="M18 0C14 7 2 18 2 30a16 16 0 0 0 32 0C34 18 22 7 18 0z" transform="translate(0 10)" fill="#0B4250"/>
+                <text x="18" y="48" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="12" font-weight="800" fill="#fff">JR</text>
+              </g>
+            </svg>
+          </div>
+          <p class="addr">Av. Protásio Alves, 3654</p>
+          <p class="addr-sub">Petrópolis, Porto Alegre - RS, 90410-007</p>
+          <div class="chips" aria-label="Facilidades">
+            <span class="chip"><svg aria-hidden="true"><use href="#i-wc"/></svg>Banheiro</span>
+            <span class="chip"><svg aria-hidden="true"><use href="#i-card"/></svg>Crédito e débito</span>
+            <span class="chip"><svg aria-hidden="true"><use href="#i-nfc"/></svg>Aproximação (NFC)</span>
+          </div>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Prot%C3%A1sio%20Alves%2C%203654%20-%20Petr%C3%B3polis%2C%20Porto%20Alegre%20-%20RS%2C%2090410-007" data-mapa target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Abrir no Google Maps</a>
+        </div>
+        <div class="card reveal" data-delay="1">
+          <ul class="horas" id="horas" aria-label="Horário de funcionamento">
+            <li data-d="1"><span>Segunda</span><span>8h às 17h</span></li>
+            <li data-d="2"><span>Terça</span><span>8h às 17h</span></li>
+            <li data-d="3"><span>Quarta</span><span>8h às 17h</span></li>
+            <li data-d="4"><span>Quinta</span><span>8h às 17h</span></li>
+            <li data-d="5"><span>Sexta</span><span>8h às 17h</span></li>
+            <li data-d="6"><span>Sábado</span><span>8h às 17h</span></li>
+            <li data-d="0" class="fechado"><span>Domingo</span><span>Fechado</span></li>
+          </ul>
+          <div class="aviso-chuva">
+            <svg aria-hidden="true"><use href="#i-rain"/></svg>
+            <div><b>Dia de chuva: fechado.</b><p>Aviso da própria loja no Google: “Não abrimos em dias de chuva!”. Na dúvida, chama no WhatsApp antes de sair.</p></div>
+          </div>
+          <p class="fone">WhatsApp: <b>(51) 90000-0000</b> <em>número da loja aqui</em></p>
+          <a class="btn btn-sun" href="https://wa.me/5551900000000" data-wa="Oi! Vocês estão abertos hoje?"><svg aria-hidden="true"><use href="#i-chat"/></svg>Perguntar se abre hoje</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="section faq" id="duvidas" aria-labelledby="titulo-faq">
+    <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 50C200 20 400 4 640 30S1040 78 1240 50 1400 20 1440 24V80H0Z"/></svg>
+    <div class="wrap faq__grid">
+      <div class="reveal">
+        <span class="eyebrow"><svg aria-hidden="true"><use href="#i-drop"/></svg>Dúvidas</span>
+        <h2 class="h2" id="titulo-faq">Antes de vir, o que todo mundo pergunta.</h2>
+        <p class="lead">Não achou a tua? Manda no WhatsApp que a JR responde.</p>
+      </div>
+      <div class="faq__list reveal" data-delay="1">
+        <details><summary>A JR abre em dia de chuva?</summary><p>Não. É regra da casa: em dia de chuva a loja não abre. Se o céu estiver em dúvida, chama no WhatsApp antes de sair, e já aproveita para marcar o próximo dia seco.</p></details>
+        <details><summary>Preciso agendar?</summary><p>Agendando pelo WhatsApp tu garante o horário e foge da fila. Se preferir chegar direto, vem dentro do horário de funcionamento e evita as tardes de quarta, sexta e sábado.</p></details>
+        <details><summary>Quais as formas de pagamento?</summary><p>Crédito, débito e pagamento por aproximação, com cartão ou celular.</p></details>
+        <details><summary>Qual o melhor horário para ir?</summary><p>De manhã, principalmente no começo da semana. O pico costuma ser por volta das 14h nas tardes de quarta, sexta e sábado. <a href="#movimento">Ver o mapa de movimento</a>.</p></details>
+        <details><summary>Como funciona o plano mensal?</summary><p>Tu escolhe o porte, o tipo de lavagem e quantas vezes por mês, e paga menos por lavagem. Os valores desta página são de exemplo. <a href="#plano">Simular o meu plano</a>.</p></details>
+        <details><summary>Onde fica?</summary><p>Av. Protásio Alves, 3654, no bairro Petrópolis, em Porto Alegre (CEP 90410-007). <a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Prot%C3%A1sio%20Alves%2C%203654%20-%20Petr%C3%B3polis%2C%20Porto%20Alegre%20-%20RS%2C%2090410-007" data-mapa target="_blank" rel="noopener">Abrir no mapa</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA FINAL ===================== -->
+  <section class="section final" id="final" aria-labelledby="titulo-final">
+    <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 30C240 66 480 78 720 50S1160 6 1440 30V80H0Z"/></svg>
+    <div class="wrap">
+      <div class="final__stars" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></div>
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#i-drop"/></svg>Bora?</span>
+      <h2 id="titulo-final">Teu carro é o próximo cinco estrelas.</h2>
+      <p class="lead">Chama no WhatsApp, escolhe o horário e deixa o brilho com a JR.</p>
+      <div class="final__ctas">
+        <a class="btn btn-light" href="#agendar"><svg aria-hidden="true"><use href="#i-cal"/></svg>Agendar agora</a>
+        <a class="btn btn-ghost" href="https://wa.me/5551900000000" data-wa="Oi! Vi o site e quero deixar meu carro cinco estrelas. Tem horário?"><svg aria-hidden="true"><use href="#i-chat"/></svg>Chamar no WhatsApp</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Prot%C3%A1sio%20Alves%2C%203654%20-%20Petr%C3%B3polis%2C%20Porto%20Alegre%20-%20RS%2C%2090410-007" data-mapa target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Como chegar</a>
+      </div>
+      <p class="final__mini">Seg a sáb · 8h às 17h · Fechado em dia de chuva</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="#topo" aria-label="Voltar ao topo">
+          <svg aria-hidden="true"><use href="#logo"/></svg>
+          <span class="brand__txt"><span class="brand__name">Lavagem JR</span><span class="brand__sub">Lavagem Automotiva JR</span></span>
+        </a>
+        <p style="margin-top:14px">5,0 no Google com 919 avaliações.<br>Dados conferidos no Google em 09/12/2026.</p>
+      </div>
+      <div>
+        <h3>Endereço</h3>
+        <p>Av. Protásio Alves, 3654 - Petrópolis<br>Porto Alegre - RS, 90410-007</p>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Prot%C3%A1sio%20Alves%2C%203654%20-%20Petr%C3%B3polis%2C%20Porto%20Alegre%20-%20RS%2C%2090410-007" data-mapa target="_blank" rel="noopener">Ver no mapa</a></p>
+      </div>
+      <div>
+        <h3>Horário</h3>
+        <p>Segunda a sábado, 8h às 17h<br>Domingo e dias de chuva: fechado</p>
+        <p><a href="https://wa.me/5551900000000" data-wa="Oi! Vi o site e quero agendar uma lavagem.">WhatsApp (número da loja aqui)</a></p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="avo">Protótipo de demonstração criado pela <strong>AVO Soluções Digitais</strong>. Preços e plano: valores de exemplo.</p>
+      <span style="display:flex;flex-wrap:wrap;gap:8px 20px">
+        <a class="demo-link" href="../whatsapp/index.html"><svg width="16" height="16" aria-hidden="true"><use href="#i-chat"/></svg>Ver demo do atendimento automático</a>
+        <a class="demo-link" href="../sistema/index.html"><svg width="16" height="16" aria-hidden="true"><use href="#i-cal"/></svg>Sistema da loja (equipe)</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<a class="fab" id="fab" href="https://wa.me/5551900000000" data-wa="Oi! Vi o site e quero agendar uma lavagem na JR."><svg aria-hidden="true"><use href="#i-chat"/></svg>Chamar no WhatsApp</a>
+
+<script src="../comum/config.js"></script>
+<script src="../comum/dados.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  /* =====================================================================
+     DADOS DA LOJA, PREÇOS (VALORES DE EXEMPLO), HORÁRIO, BOXES E MOVIMENTO:
+     tudo vem de ../comum/config.js, o MESMO objeto usado pela demo do
+     WhatsApp e pelo sistema da loja. Agendamentos: ../comum/dados.js.
+     ===================================================================== */
+  const CFG = window.CONFIG_LOJA;
+  const LOJA = {
+    nome: CFG.nome, whatsapp: CFG.whatsapp, endereco: CFG.endereco,
+    abre: parseInt(CFG.horario.abre, 10), fecha: parseInt(CFG.horario.fecha, 10),
+    diasAbertos: CFG.horario.dias
+  };
+  const PRECOS = { portes: CFG.portes, servicos: CFG.servicos, extras: CFG.extras, plano: CFG.plano };
+  const MOVIMENTO = CFG.movimento;
+  const HORAS = [8, 9, 10, 11, 12, 13, 14, 15, 16];
+  const NIVEIS = ['Tranquilo', 'Normal', 'Movimentado', 'Cheio'];
+  const CORES = ['var(--hm-0)', 'var(--hm-1)', 'var(--hm-2)', 'var(--hm-3)'];
+  const DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+  const DIAS_C = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+  const reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const brl = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+  const wa = msg => 'https://wa.me/' + LOJA.whatsapp + '?text=' + encodeURIComponent(msg);
+  const MAPA = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(LOJA.endereco);
+  const nivel = (d, h) => {
+    const s = (MOVIMENTO.dia[d] || 0) * (MOVIMENTO.hora[h] || 0);
+    return s < 0.2 ? 0 : s < 0.4 ? 1 : s < 0.6 ? 2 : 3;
+  };
+
+  /* ---------- links de WhatsApp e mapa ---------- */
+  function ligarWa(a, msg) {
+    a.href = wa(msg);
+    a.target = '_blank';
+    a.rel = 'noopener';
+  }
+  $$('[data-wa]').forEach(a => ligarWa(a, a.dataset.wa || 'Oi! Vi o site e quero agendar uma lavagem.'));
+  $$('[data-mapa]').forEach(a => { a.href = MAPA; });
+
+  /* ---------- relógio de Porto Alegre (UTC-3, sem horário de verão) ---------- */
+  function agora() {
+    const d = new Date(Date.now() - 3 * 3600e3);
+    return { dow: d.getUTCDay(), h: d.getUTCHours(), m: d.getUTCMinutes(), ts: d.getTime() };
+  }
+  function proximosDias(n) {
+    const base = agora().ts, out = [];
+    for (let i = 1; out.length < n && i < 15; i++) {
+      const d = new Date(base + i * 864e5);
+      if (d.getUTCDay() !== 0) out.push({ dow: d.getUTCDay(), dia: d.getUTCDate(), mes: d.getUTCMonth() + 1, rel: i });
+    }
+    return out;
+  }
+  const dd = n => String(n).padStart(2, '0');
+  const fmtDia = d => DIAS_C[d.dow] + ', ' + dd(d.dia) + '/' + dd(d.mes);
+  const relNome = d => d.rel === 1 ? 'amanhã' : DIAS[d.dow];
+  const dur = m => m < 60 ? m + ' min' : Math.floor(m / 60) + 'h' + (m % 60 ? dd(m % 60) : '');
+
+  /* ---------- cabeçalho e botão flutuante ---------- */
+  const header = $('.header');
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- entrada das seções ---------- */
+  const reveals = $$('.reveal, .final');
+  if ('IntersectionObserver' in window && !reduz) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => io.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('is-in'));
+  }
+
+  /* esconde o botão flutuante quando o CTA final está na tela */
+  const fab = $('#fab');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => es.forEach(e => fab.classList.toggle('is-hidden', e.isIntersecting)), { threshold: 0.3 })
+      .observe($('#final'));
+  }
+
+  /* ---------- contador 919 ---------- */
+  function contar(el) {
+    const alvo = Number(el.dataset.count);
+    if (reduz) { el.textContent = alvo; return; }
+    const t0 = performance.now(), D = 1700;
+    el.textContent = '0';
+    const passo = t => {
+      const p = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(alvo * e);
+      if (p < 1) requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  }
+  $$('[data-count]').forEach(el => {
+    if (el.hasAttribute('data-auto') || !('IntersectionObserver' in window)) { contar(el); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { contar(e.target); io.disconnect(); }
+    }), { threshold: 0.5 });
+    io.observe(el);
+  });
+
+  /* =====================================================================
+     WIDGET "HOJE A JR ABRE?"
+     ===================================================================== */
+  const st = $('#status'), stTitulo = $('#stTitulo'), stSub = $('#stSub'), stFila = $('#stFila'),
+        stDias = $('#stDias'), stCta = $('#stCta'), stCtaTxt = $('#stCtaTxt'), stLive = $('#stLive');
+  let chuva = false, diaEscolhido = 0;
+
+  function montarSemana() {
+    const t = agora();
+    const ordem = [1, 2, 3, 4, 5, 6, 0];
+    $('#stSemana').innerHTML = ordem.map(d => {
+      const aberto = LOJA.diasAbertos.includes(d);
+      return '<li' + (d === t.dow ? ' aria-current="date"' : '') + (aberto ? '' : ' class="off"') + '>' +
+        DIAS_C[d] + '<small>' + (aberto ? '8–17h' : 'fechado') + '</small></li>';
+    }).join('');
+    const hoje = $('#horas li[data-d="' + t.dow + '"]');
+    if (hoje) hoje.classList.add('hoje');
+  }
+
+  function renderStatus() {
+    const t = agora();
+    const min = t.h * 60 + t.m, abre = LOJA.abre * 60, fecha = LOJA.fecha * 60;
+    const util = LOJA.diasAbertos.includes(t.dow);
+    const prox = proximosDias(3);
+    stFila.innerHTML = '';
+    stDias.hidden = true;
+
+    if (chuva) {
+      st.dataset.estado = 'chuva';
+      stTitulo.textContent = 'Com chuva, a JR não abre';
+      stSub.textContent = 'Regra da casa: dia de chuva, portão fechado. Garante já o próximo dia:';
+      stDias.hidden = false;
+      stDias.innerHTML = prox.map((d, i) =>
+        '<button type="button" data-i="' + i + '" aria-pressed="' + (i === diaEscolhido) + '">' + cap(fmtDia(d)) + '</button>').join('');
+      const d = prox[diaEscolhido];
+      stCtaTxt.textContent = 'Reservar ' + (d.rel === 1 ? 'amanhã' : DIAS_C[d.dow] + ' ' + dd(d.dia) + '/' + dd(d.mes));
+      ligarWa(stCta, 'Oi! Hoje está chovendo aqui. Quero agendar uma lavagem para ' + relNome(d) + ' (' + fmtDia(d) + '). Se chover de novo, a gente remarca?');
+      return;
+    }
+
+    if (util && min >= abre && min < fecha) {
+      st.dataset.estado = 'aberto';
+      stTitulo.textContent = 'Aberta agora';
+      stSub.textContent = 'Fecha às 17h · faltam ' + dur(fecha - min) + '.';
+      const n = nivel(t.dow, t.h);
+      stFila.innerHTML = '<i style="background:' + CORES[n] + ';box-shadow:inset 0 0 0 1px rgba(11,66,80,.25)"></i>Movimento estimado agora: ' + NIVEIS[n].toLowerCase();
+      stCtaTxt.textContent = 'Avisar que tô indo';
+      ligarWa(stCta, 'Oi! Tô indo aí lavar o carro agora. Tem fila?');
+    } else if (util && min < abre) {
+      st.dataset.estado = 'fechado';
+      stTitulo.textContent = 'Abre hoje às 8h';
+      stSub.textContent = 'Faltam ' + dur(abre - min) + '. A primeira hora é a mais tranquila do dia.';
+      stCtaTxt.textContent = 'Garantir horário hoje';
+      ligarWa(stCta, 'Oi! Quero agendar uma lavagem para hoje, logo cedo. Tem horário?');
+    } else {
+      st.dataset.estado = 'fechado';
+      const d = prox[0];
+      stTitulo.textContent = t.dow === 0 ? 'Domingo a JR descansa' : 'Fechada por hoje';
+      stSub.textContent = 'Abre ' + relNome(d) + ' (' + fmtDia(d) + ') às 8h. Se não chover, claro.';
+      stCtaTxt.textContent = 'Deixar agendado';
+      ligarWa(stCta, 'Oi! Quero deixar agendada uma lavagem para ' + relNome(d) + ' (' + fmtDia(d) + ').');
+    }
+  }
+
+  $$('.toggle button').forEach(b => b.addEventListener('click', () => {
+    chuva = b.dataset.chuva === '1';
+    diaEscolhido = 0;
+    $$('.toggle button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    renderStatus();
+    stLive.textContent = chuva
+      ? 'Modo chuva: com chuva a JR não abre. Escolha o próximo dia para agendar.'
+      : 'Sem chuva: mostrando o horário normal da loja.';
+  }));
+  stDias.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    diaEscolhido = Number(b.dataset.i);
+    renderStatus();
+    const nb = stDias.querySelector('[data-i="' + diaEscolhido + '"]');
+    if (nb) nb.focus();
+  });
+  montarSemana();
+  renderStatus();
+  setInterval(() => { if (!chuva) renderStatus(); }, 60000);
+
+  /* =====================================================================
+     PREÇOS POR PORTE
+     ===================================================================== */
+  const grid = $('#precoGrid');
+  function renderPrecos(porte, animar) {
+    const p = PRECOS.portes[porte];
+    grid.innerHTML = PRECOS.servicos.map(s =>
+      '<article class="preco' + (s.destaque ? ' preco--destaque' : '') + '">' +
+        (s.destaque ? '<span class="preco__flag">' + s.destaque + '</span>' : '') +
+        '<h3>' + s.nome + '</h3>' +
+        '<p class="preco__desc">' + s.desc + '</p>' +
+        '<ul>' + s.inclui.map(i => '<li>' + i + '</li>').join('') + '</ul>' +
+        '<p class="preco__valor' + (animar ? ' bump' : '') + '"><small>R$</small><strong>' + s.preco[porte] + '</strong></p>' +
+        '<p class="preco__porte">' + p.nome + ' · valor de exemplo</p>' +
+        '<a class="btn ' + (s.destaque ? 'btn-sun' : 'btn-ghost') + '" href="#agendar" data-agendar-servico="' + s.id +
+          '" data-agendar-porte="' + porte + '">Agendar essa</a>' +
+      '</article>').join('');
+    $('#porteEx').textContent = p.ex;
+  }
+  $$('input[name="porte"]').forEach(r => r.addEventListener('change', () => renderPrecos(r.value, true)));
+  renderPrecos('M', false);
+  $('#extras').innerHTML = '<b>Extras:</b> ' + PRECOS.extras.map(e => e.nome + ' ' + brl(e.preco)).join(' · ') +
+    ' <span class="tag-exemplo" style="margin-left:auto">Valores de exemplo</span>';
+
+  /* =====================================================================
+     ANTES / DEPOIS
+     ===================================================================== */
+  const ba = $('#ba'), baRange = $('#baRange');
+  baRange.addEventListener('input', () => ba.style.setProperty('--pos', baRange.value + '%'));
+
+  /* =====================================================================
+     MAPA DE CALOR — MELHOR HORÁRIO
+     ===================================================================== */
+  const hm = $('#heatmap'), tip = $('#hmTip'), hmCard = $('.hm-card');
+  let html = '<div aria-hidden="true"></div>' + HORAS.map(h => '<div class="hm__h" aria-hidden="true">' + h + 'h</div>').join('');
+  for (let d = 1; d <= 6; d++) {
+    html += '<div class="hm__d" aria-hidden="true">' + DIAS_C[d] + '</div>';
+    html += HORAS.map(h => {
+      const n = nivel(d, h);
+      return '<button type="button" class="hm__c" data-n="' + n + '" data-d="' + d + '" data-h="' + h + '" aria-pressed="false" aria-label="' +
+        cap(DIAS[d]) + ', ' + h + 'h: ' + NIVEIS[n] + '"></button>';
+    }).join('');
+  }
+  hm.innerHTML = html;
+
+  function janelas(d) {
+    const ns = HORAS.map(h => nivel(d, h));
+    const min = Math.min.apply(null, ns);
+    const hs = HORAS.filter((h, i) => ns[i] === min);
+    const grupos = [];
+    hs.forEach(h => {
+      const g = grupos[grupos.length - 1];
+      if (g && g[1] === h - 1) g[1] = h; else grupos.push([h, h]);
+    });
+    return { min, primeira: hs[0], texto: grupos.map(g => 'das ' + g[0] + 'h às ' + (g[1] + 1) + 'h').join(' e ') };
+  }
+
+  function escolher(btn, foco) {
+    $$('.hm__c', hm).forEach(c => c.setAttribute('aria-pressed', String(c === btn)));
+    const d = Number(btn.dataset.d), h = Number(btn.dataset.h), n = Number(btn.dataset.n);
+    const j = janelas(d);
+    $('#roQ').textContent = cap(DIAS[d]) + ', ' + h + 'h';
+    $('#roNivel').textContent = NIVEIS[n];
+    $('#roCor').style.background = CORES[n];
+    let txt;
+    if (n <= j.min) txt = 'Boa escolha: esse é dos horários mais tranquilos de ' + DIAS[d] + '. Melhor janela do dia: <b>' + j.texto + '</b>.';
+    else if (n === 3) txt = 'Horário de pico. Se puder, troca: em ' + DIAS[d] + ' o mais tranquilo é <b>' + j.texto + '</b>.';
+    else txt = 'Dá pra ir, mas tem horário melhor: em ' + DIAS[d] + ', <b>' + j.texto + '</b>.';
+    $('#roTxt').innerHTML = txt;
+    const hAg = n <= j.min ? h : j.primeira;
+    $('#roCtaTxt').textContent = 'Agendar ' + DIAS_C[d] + ' às ' + hAg + 'h';
+    const ro = $('#roCta');
+    ro.dataset.dow = d;
+    ro.dataset.hora = hAg;
+    if (foco) btn.focus();
+  }
+
+  function mostrarTip(btn) {
+    const r = btn.getBoundingClientRect(), rc = hmCard.getBoundingClientRect();
+    tip.textContent = btn.getAttribute('aria-label');
+    let x = r.left - rc.left + r.width / 2;
+    x = Math.max(80, Math.min(rc.width - 80, x));
+    tip.style.left = x + 'px';
+    tip.style.top = (r.top - rc.top) + 'px';
+    tip.classList.add('on');
+  }
+  hm.addEventListener('click', e => { const b = e.target.closest('.hm__c'); if (b) escolher(b, false); });
+  hm.addEventListener('mouseover', e => { const b = e.target.closest('.hm__c'); if (b) mostrarTip(b); });
+  hm.addEventListener('mouseleave', () => tip.classList.remove('on'));
+  hm.addEventListener('focusin', e => { const b = e.target.closest('.hm__c'); if (b) mostrarTip(b); });
+  hm.addEventListener('focusout', () => tip.classList.remove('on'));
+  hm.addEventListener('keydown', e => {
+    const b = e.target.closest('.hm__c');
+    if (!b) return;
+    const d = Number(b.dataset.d), i = HORAS.indexOf(Number(b.dataset.h));
+    const mov = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[e.key];
+    if (!mov) return;
+    e.preventDefault();
+    const nd = Math.min(6, Math.max(1, d + mov[0])), ni = Math.min(HORAS.length - 1, Math.max(0, i + mov[1]));
+    const alvo = hm.querySelector('.hm__c[data-d="' + nd + '"][data-h="' + HORAS[ni] + '"]');
+    if (alvo) escolher(alvo, true);
+  });
+
+  (function inicialHeatmap() {
+    const t = agora();
+    let alvo = null;
+    if (LOJA.diasAbertos.includes(t.dow) && t.h >= LOJA.abre && t.h < LOJA.fecha) {
+      alvo = hm.querySelector('.hm__c[data-d="' + t.dow + '"][data-h="' + t.h + '"]');
+      if (alvo) alvo.classList.add('is-agora');
+    }
+    if (!alvo) alvo = hm.querySelector('.hm__c[data-d="6"][data-h="14"]');
+    escolher(alvo, false);
+  })();
+
+  /* =====================================================================
+     CALCULADORA DO PLANO MENSAL
+     ===================================================================== */
+  const qtd = $('#qtd'), qtdOut = $('#qtdOut');
+  const valorAtual = {};
+  function animarValor(el, chave, alvo, fmt) {
+    const de = valorAtual[chave] == null ? alvo : valorAtual[chave];
+    valorAtual[chave] = alvo;
+    if (reduz || de === alvo) { el.textContent = fmt(alvo); return; }
+    const t0 = performance.now(), D = 450;
+    const passo = t => {
+      const p = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(de + (alvo - de) * e);
+      if (p < 1) requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  }
+  function calcular() {
+    const porte = $('input[name="cporte"]:checked').value;
+    const tipo = $('input[name="ctipo"]:checked').value;
+    const n = Number(qtd.value);
+    const serv = PRECOS.servicos.find(s => s.id === tipo);
+    const avulso = serv.preco[porte] * n;
+    const desc = PRECOS.plano.descontos[n] || 0;
+    const plano = Math.round(avulso * (1 - desc) / 5) * 5;
+    const eco = avulso - plano;
+    const nome = PRECOS.plano.nomes[n] || 'Plano sob medida';
+    const porteTxt = PRECOS.portes[porte].curto;
+    qtdOut.innerHTML = n + '<small>por mês</small>';
+    qtd.style.setProperty('--fill', ((n - 2) / 6 * 100) + '%');
+    $('#rNome').textContent = nome + ' · ' + serv.nome.replace('Lavagem ', '').toLowerCase() + ' · ' + porteTxt;
+    animarValor($('#rAvulso'), 'a', avulso, brl);
+    animarValor($('#rPlano'), 'p', plano, brl);
+    animarValor($('#rEco'), 'e', eco, v => brl(v) + ' por mês');
+    $('#rAno').textContent = brl(eco * 12) + ' no ano · cada lavagem sai a ' + brl(plano / n) + ' (' + Math.round(desc * 100) + '% off)';
+    ligarWa($('#rCta'), 'Oi! Simulei no site o ' + nome + ': ' + n + ' lavagens (' + serv.nome.toLowerCase() + ') por mês para ' +
+      PRECOS.portes[porte].nome.toLowerCase() + ', ' + brl(plano) + '/mês. Como faço pra assinar?');
+  }
+  $$('#calc input').forEach(i => i.addEventListener('input', calcular));
+  calcular();
+
+  /* =====================================================================
+     AGENDAMENTO COMPLETO — salva pela camada de dados (../comum/dados.js)
+     no armazenamento compartilhado com a demo do WhatsApp e o sistema da loja
+     ===================================================================== */
+  const U = Dados.util;
+  const bk = { porte: 'M', servico: 'completa', extras: [], data: null, hora: null, ocup: [] };
+  const bkServs = $('#bkServs'), bkExtras = $('#bkExtras'), bkDias = $('#bkDias'), bkHoras = $('#bkHoras');
+  const fmtDur = m => m < 60 ? m + ' min' : Math.floor(m / 60) + 'h' + (m % 60 ? dd(m % 60) : '');
+  const fmtHora = h => h.endsWith(':00') ? String(parseInt(h, 10)) + 'h' : parseInt(h, 10) + 'h' + h.slice(3);
+  const durAtual = () => U.duracao(bk.servico, bk.extras);
+  const livresDe = iso => iso ? U.calcularLivres(iso, durAtual(), bk.ocup) : [];
+  const dataCurta = iso => cap(DIAS_C[U.diaSemana(iso)]) + ', ' + iso.slice(8, 10) + '/' + iso.slice(5, 7);
+
+  function diasAgenda() {
+    const out = [], base = agora().ts;
+    for (let i = 0; out.length < 6 && i < 14; i++) {
+      const d = new Date(base + i * 864e5);
+      if (LOJA.diasAbertos.includes(d.getUTCDay())) out.push({ iso: d.toISOString().slice(0, 10), dow: d.getUTCDay(), dia: d.getUTCDate(), mes: d.getUTCMonth() + 1, rel: i });
+    }
+    return out;
+  }
+  function renderServs() {
+    bkServs.innerHTML = PRECOS.servicos.map(s =>
+      '<label class="sv"><input type="radio" name="bserv" value="' + s.id + '"' + (bk.servico === s.id ? ' checked' : '') + '>' +
+      '<span class="sv__in"><b>' + s.nome + '</b><small>' + s.resumo + '</small>' +
+      '<span class="sv__meta"><em>' + brl(s.preco[bk.porte]) + '</em> · ' + fmtDur(s.duracaoMin) + '</span></span></label>').join('');
+    bkExtras.innerHTML = PRECOS.extras.map(x =>
+      '<label class="xtra"><input type="checkbox" value="' + x.id + '"' + (bk.extras.includes(x.id) ? ' checked' : '') + '>' +
+      '<span>' + x.nome + ' <em>+' + brl(x.preco) + '</em></span></label>').join('');
+  }
+  function renderDias() {
+    const ds = diasAgenda();
+    if (!bk.data || !ds.some(d => d.iso === bk.data && livresDe(d.iso).length)) {
+      const prim = ds.find(d => livresDe(d.iso).length);
+      bk.data = prim ? prim.iso : null;
+    }
+    bkDias.innerHTML = ds.map(d => {
+      const n = livresDe(d.iso).length;
+      const nome = d.rel === 0 ? 'Hoje' : d.rel === 1 ? 'Amanhã' : cap(DIAS_C[d.dow]);
+      return '<button type="button" data-iso="' + d.iso + '" aria-pressed="' + (d.iso === bk.data) + '"' + (n ? '' : ' disabled') +
+        ' aria-label="' + nome + ', ' + dd(d.dia) + '/' + dd(d.mes) + ': ' + (n ? n + ' horários livres' : 'sem horário livre') + '">' +
+        '<b>' + nome + '</b><span>' + dd(d.dia) + '/' + dd(d.mes) + '</span><small>' + (n ? n + ' livres' : (d.rel === 0 ? 'encerrado' : 'lotado')) + '</small></button>';
+    }).join('');
+  }
+  function renderHoras() {
+    const l = livresDe(bk.data);
+    if (bk.hora && !l.some(x => x.hora === bk.hora)) bk.hora = null;
+    if (!l.length) { bkHoras.innerHTML = '<p class="bk-vazio">Sem horário livre nos próximos dias para esse serviço. Chama no WhatsApp que a gente dá um jeito.</p>'; return; }
+    const dow = U.diaSemana(bk.data);
+    bkHoras.innerHTML = l.map(x => {
+      const calmo = nivel(dow, parseInt(x.hora, 10)) <= 1;
+      return '<button type="button" data-hora="' + x.hora + '" aria-pressed="' + (x.hora === bk.hora) + '"' + (calmo ? ' class="calmo"' : '') + '>' +
+        fmtHora(x.hora) + (calmo ? '<i aria-hidden="true"></i><span class="sr-only"> (menos fila)</span>' : '') + '</button>';
+    }).join('');
+  }
+  function renderTicket() {
+    const s = U.servico(bk.servico), p = PRECOS.portes[bk.porte];
+    const linhas = [[s.nome + ' · ' + p.curto, brl(s.preco[bk.porte])]]
+      .concat(bk.extras.map(id => { const x = U.extra(id); return [x.nome, '+' + brl(x.preco)]; }));
+    const quando = bk.data && bk.hora ? dataCurta(bk.data) + ' às ' + fmtHora(bk.hora) : 'escolhe dia e horário';
+    $('#tkLinhas').innerHTML = linhas.map(l => '<dt>' + l[0] + '</dt><dd>' + l[1] + '</dd>').join('') + '<dt>Quando</dt><dd>' + quando + '</dd>';
+    $('#tkTotal').textContent = brl(U.valor(bk.servico, bk.porte, bk.extras));
+    $('#tkDur').textContent = 'Duração estimada: ' + fmtDur(durAtual()) + ' · pagamento no local';
+  }
+  function tudo() { renderDias(); renderHoras(); renderTicket(); }
+
+  $$('input[name="bporte"]').forEach(r => r.addEventListener('change', () => { bk.porte = r.value; renderServs(); renderTicket(); }));
+  bkServs.addEventListener('change', e => { if (e.target.name === 'bserv') { bk.servico = e.target.value; tudo(); } });
+  bkExtras.addEventListener('change', () => { bk.extras = $$('input:checked', bkExtras).map(i => i.value); tudo(); });
+  bkDias.addEventListener('click', e => {
+    const b = e.target.closest('button[data-iso]');
+    if (!b || b.disabled) return;
+    bk.data = b.dataset.iso; bk.hora = null; tudo();
+    const nb = bkDias.querySelector('[data-iso="' + bk.data + '"]'); if (nb) nb.focus();
+  });
+  bkHoras.addEventListener('click', e => {
+    const b = e.target.closest('button[data-hora]');
+    if (!b) return;
+    bk.hora = b.dataset.hora; $('#bkErro').textContent = '';
+    renderHoras(); renderTicket();
+    const nb = bkHoras.querySelector('[data-hora="' + bk.hora + '"]'); if (nb) nb.focus();
+  });
+  $('#bkPlaca').addEventListener('input', e => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g, ''); });
+  $('#bkTel').addEventListener('input', e => {
+    const d = U.soDigitos(e.target.value).slice(0, 11);
+    e.target.value = d.length > 6 ? '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length > 10 ? 7 : 6) + '-' + d.slice(d.length > 10 ? 7 : 6)
+      : d.length > 2 ? '(' + d.slice(0, 2) + ') ' + d.slice(2) : d;
+  });
+
+  function preselecionar(o) {
+    if (o.porte && PRECOS.portes[o.porte]) { bk.porte = o.porte; const r = $('input[name="bporte"][value="' + o.porte + '"]'); if (r) r.checked = true; }
+    if (o.servico && U.servico(o.servico)) bk.servico = o.servico;
+    renderServs();
+    if (o.dow != null) { const d = diasAgenda().find(x => x.dow === Number(o.dow) && livresDe(x.iso).length); if (d) bk.data = d.iso; }
+    renderDias();
+    if (o.hora != null) { const hs = dd(Number(o.hora)) + ':00'; bk.hora = livresDe(bk.data).some(x => x.hora === hs) ? hs : null; }
+    renderHoras(); renderTicket();
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-agendar-servico]');
+    if (a) preselecionar({ servico: a.dataset.agendarServico, porte: a.dataset.agendarPorte });
+    const ro = e.target.closest('#roCta');
+    if (ro && ro.dataset.dow) preselecionar({ dow: ro.dataset.dow, hora: ro.dataset.hora });
+  });
+
+  function validarForm() {
+    let primeiro = null;
+    const regras = [
+      ['bkNome', v => v.trim().length >= 2 || 'Diz teu nome, por favor.'],
+      ['bkTel', v => [10, 11].includes(U.soDigitos(v).length) || 'Telefone com DDD, ex.: (51) 99999-9999.'],
+      ['bkPlaca', v => !!U.formatarPlaca(v) || 'Placa no formato ABC1D23 (Mercosul) ou ABC-1234.'],
+      ['bkModelo', v => v.trim().length >= 2 || 'Qual o modelo do carro?']
+    ];
+    regras.forEach(([id, fn]) => {
+      const el = $('#' + id), r = fn(el.value), er = $('#' + id + 'Err');
+      if (r !== true) { el.setAttribute('aria-invalid', 'true'); er.textContent = r; primeiro = primeiro || el; }
+      else { el.removeAttribute('aria-invalid'); er.textContent = ''; }
+    });
+    let ok = !primeiro;
+    if (!bk.data || !bk.hora) { ok = false; $('#bkErro').textContent = 'Escolhe o dia e um horário livre.'; if (!primeiro) bkHoras.scrollIntoView({ behavior: reduz ? 'auto' : 'smooth', block: 'center' }); }
+    else $('#bkErro').textContent = primeiro ? 'Confere os campos marcados.' : '';
+    if (primeiro) primeiro.focus();
+    return ok;
+  }
+
+  function mensagemWa(ag) {
+    const s = U.servico(ag.servico.tipo);
+    const extras = ag.servico.extras.map(id => U.extra(id).nome.toLowerCase());
+    return 'Oi! Acabei de agendar pelo site da JR:\n' +
+      '• ' + s.nome + (extras.length ? ' + ' + extras.join(' + ') : '') + ' (' + PRECOS.portes[ag.carro.porte].curto + ')\n' +
+      '• ' + dataCurta(ag.data) + ' às ' + ag.hora + '\n' +
+      '• Carro: ' + ag.carro.modelo + ' · ' + ag.carro.placa + '\n' +
+      '• Nome: ' + ag.cliente.nome + '\n' +
+      '• Total: ' + brl(ag.servico.valorTotal) + '\n' +
+      'Código: #' + ag.id.slice(-5).toUpperCase();
+  }
+  const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function mostrarOk(ag, link) {
+    const s = U.servico(ag.servico.tipo), ok = $('#bkOk');
+    ok.innerHTML = '<div class="ok-card">' +
+      '<div class="ok-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
+      '<h3>Agendado, ' + escH(ag.cliente.nome.split(' ')[0]) + '!</h3>' +
+      '<p>' + s.nome + (ag.servico.extras.length ? ' + ' + ag.servico.extras.length + ' extra(s)' : '') + ' · ' + escH(ag.carro.modelo) + ' ' + escH(ag.carro.placa) +
+      '<br><b>' + dataCurta(ag.data) + ' às ' + fmtHora(ag.hora) + '</b> · ' + escH(CFG.boxes[ag.box - 1] || '') + '</p>' +
+      '<p class="ok-total">Total: ' + brl(ag.servico.valorTotal) + ' <span class="tag-exemplo">exemplo</span></p>' +
+      '<p>Abrimos o WhatsApp da JR com a confirmação pronta. Se não abriu, toca no botão:</p>' +
+      '<div class="ok-acoes"><a class="btn btn-sun" href="' + link + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>Enviar no WhatsApp</a>' +
+      '<button type="button" class="btn btn-ghost" id="bkNovo">Fazer outro agendamento</button></div>' +
+      '<p class="ok-cod">Código do agendamento: #' + ag.id.slice(-5).toUpperCase() + '. Se chover no dia, a gente avisa e remarca.</p></div>';
+    $('#booking').hidden = true;
+    ok.hidden = false;
+    ok.focus();
+    $('#bkNovo').addEventListener('click', () => {
+      ok.hidden = true; $('#booking').hidden = false;
+      bk.hora = null; $('#bkPlaca').value = ''; $('#bkModelo').value = '';
+      tudo();
+      $('#agendar').scrollIntoView({ behavior: reduz ? 'auto' : 'smooth' });
+    });
+  }
+
+  $('#booking').addEventListener('submit', ev => {
+    ev.preventDefault();
+    if (!validarForm()) return;
+    const btn = $('#bkEnviar');
+    btn.disabled = true;
+    const pedido = {
+      origem: 'site',
+      cliente: { nome: $('#bkNome').value.trim(), telefone: $('#bkTel').value },
+      carro: { placa: U.formatarPlaca($('#bkPlaca').value), modelo: $('#bkModelo').value.trim(), porte: bk.porte },
+      servico: { tipo: bk.servico, extras: bk.extras.slice() },
+      data: bk.data, hora: bk.hora,
+      obs: 'Agendado pelo site.'
+    };
+    Dados.criarAgendamento(pedido).then(ag => {
+      const link = wa(mensagemWa(ag));
+      mostrarOk(ag, link);
+      try { window.open(link, '_blank', 'noopener'); } catch (e) { /* o botão fica na tela */ }
+    }).catch(err => {
+      $('#bkErro').textContent = err.message || 'Não deu para salvar agora. Tenta de novo ou chama no WhatsApp.';
+      tudo();
+    }).then(() => { btn.disabled = false; });
+  });
+
+  renderServs();
+  tudo();
+  Dados.ouvirOcupacao(oc => { bk.ocup = oc || []; tudo(); });
+  setInterval(tudo, 60000);
+  if (!Dados.armazenamentoOk()) {
+    const av = $('#bkAviso');
+    av.hidden = false;
+    av.textContent = 'Aviso: este navegador bloqueou o armazenamento. O agendamento funciona, mas fica só nesta aba.';
+  }
+})();
+</script>
+</body>
+</html>

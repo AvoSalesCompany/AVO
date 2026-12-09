@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KM Center · Estética Automotiva e Residencial em Novo Hamburgo</title>
+<meta name="description" content="Laboratório de detalhamento em Novo Hamburgo/RS: polimento, vitrificação, cristalização, faróis, lavagem de motor e chassi e higienização de sofá. Nota 5,0 no Google com 100 avaliações. Agende pelo WhatsApp.">
+<meta name="theme-color" content="#07090C">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%2307090C' stroke='%2318C3E0' stroke-width='1.5'/%3E%3Cpath d='M11 33c1-3 4-4 7-5l5-4c2-1 4-2 7-2h7c2 0 4 1 5 2l4 4c4 0 7 1 8 3v2' fill='none' stroke='%2318C3E0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='32' y='48' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='13' fill='%23F4F7FA' text-anchor='middle'%3EKM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* =====================================================================
+   KM CENTER — Estética Automotiva e Residencial · Novo Hamburgo/RS
+   CONCEITO: "Laboratório de detalhamento". A página é uma prancheta
+   técnica: fundo preto-asfalto com grade milimetrada, traços finos em
+   ciano que se desenham e brilham como o contorno do carro da logo,
+   fichas técnicas com código (KMC-xx), marcas de corte nos cantos,
+   leituras de instrumento e números em fonte mono.
+   PALETA: preto #07090C · ciano #18C3E0 (o traço da logo) · branco #F4F7FA
+           grafites #0D1117 / #131820 / #1B222C · linha #26303C · cinza #8C98A6
+   FONTES: Sora (títulos e texto) + JetBrains Mono (specs, rótulos, números)
+   ===================================================================== */
+:root{
+  --ink:#07090C;
+  --ink-2:#0A0D12;
+  --g1:#0D1117;
+  --g2:#131820;
+  --g3:#1B222C;
+  --line:#26303C;
+  --line-2:#33404F;
+  --cyan:#18C3E0;
+  --cyan-hi:#8BEAF7;
+  --cyan-dim:rgba(24,195,224,.12);
+  --white:#F4F7FA;
+  --text:#CDD5DE;
+  --muted:#8C98A6;
+  --amber:#F2B544;
+  --fd:'Sora',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --fm:'JetBrains Mono',ui-monospace,'Cascadia Mono',Consolas,monospace;
+  --r:14px;
+  --wrap:1200px;
+  --hdr:68px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 16px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--fd);font-size:16px;line-height:1.6;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.menu-open{overflow:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--fd);color:var(--white);margin:0;line-height:1.08;letter-spacing:-.02em}
+p{margin:0}
+::selection{background:var(--cyan);color:var(--ink)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{width:min(100% - 40px,var(--wrap));margin-inline:auto}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.mono{font-family:var(--fm)}
+body[data-mode="auto"] [data-show="resid"],body[data-mode="resid"] [data-show="auto"]{display:none!important}
+
+/* ---------- pular para o conteúdo / faixa demo ---------- */
+.skip{position:absolute;left:12px;top:-80px;z-index:200;background:var(--cyan);color:var(--ink);font-weight:700;padding:12px 18px;border-radius:10px;text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
+.demo-strip{position:relative;z-index:60;background:linear-gradient(90deg,#08262d,#07090C 75%);border-bottom:1px solid var(--line);font-family:var(--fm);font-size:11.5px;letter-spacing:.03em;color:var(--muted);padding:8px 20px;text-align:center;line-height:1.55}
+.demo-strip strong{color:var(--cyan);font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin-right:4px}
+.demo-strip a{color:var(--white);text-underline-offset:3px;white-space:nowrap}
+.demo-strip a:hover{color:var(--cyan)}
+
+/* ---------- header ---------- */
+.hdr{position:sticky;top:0;z-index:50;height:var(--hdr);background:rgba(7,9,12,.74);-webkit-backdrop-filter:saturate(140%) blur(14px);backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+.hdr.scrolled{border-bottom-color:var(--line);background:rgba(7,9,12,.92)}
+.hdr-in{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.brand-mark{width:42px;height:42px;flex:none;filter:drop-shadow(0 0 10px rgba(24,195,224,.25))}
+.brand-word{display:flex;flex-direction:column;line-height:1}
+.brand-word b{font-weight:800;letter-spacing:.2em;color:var(--white);font-size:15px}
+.brand-word small{font-family:var(--fm);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:2px}
+.nav a{display:block;padding:8px 11px;border-radius:8px;text-decoration:none;font-size:14px;color:var(--text);position:relative;transition:color .2s}
+.nav a::after{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:1px;background:var(--cyan);box-shadow:0 0 6px var(--cyan);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav a:hover,.nav a[aria-current="true"]{color:var(--white)}
+.nav a:hover::after,.nav a[aria-current="true"]::after{transform:scaleX(1)}
+.nav .n-idx{display:none}
+.hdr-actions{display:flex;align-items:center;gap:10px}
+.burger{display:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line-2);background:var(--g1);cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:0}
+.burger span{display:block;width:20px;height:1.5px;background:var(--white);transition:transform .35s var(--ease),opacity .2s}
+.hdr.open .burger span:first-child{transform:translateY(3.75px) rotate(45deg)}
+.hdr.open .burger span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+@media (max-width:1099px){
+  .burger{display:inline-flex}
+  .nav{position:absolute;top:100%;left:0;right:0;height:calc(100vh - var(--hdr));height:calc(100dvh - var(--hdr));overflow-y:auto;background:rgba(7,9,12,.98);border-top:1px solid var(--line);padding:24px 20px 40px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s,transform .35s var(--ease),visibility 0s .35s}
+  .nav::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(24,195,224,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(24,195,224,.05) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+  .hdr.open .nav{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .35s var(--ease)}
+  .nav ul{flex-direction:column;gap:0;position:relative}
+  .nav li{border-bottom:1px solid var(--line)}
+  .nav a{display:flex;align-items:baseline;gap:14px;font-size:24px;font-weight:600;color:var(--white);padding:16px 4px}
+  .nav a::after{display:none}
+  .nav .n-idx{display:inline;font-family:var(--fm);font-size:12px;color:var(--cyan);font-weight:400}
+}
+@media (max-width:640px){.hdr-cta{display:none}.brand-word small{display:none}}
+
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;line-height:1.2;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .25s var(--ease),box-shadow .3s,background .25s,color .25s,border-color .25s;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-p{background:var(--cyan);color:var(--ink)}
+.btn-p:hover{background:var(--cyan-hi);box-shadow:0 12px 32px -10px rgba(24,195,224,.7);transform:translateY(-2px)}
+.btn-g{border-color:var(--line-2);color:var(--white);background:rgba(255,255,255,.02)}
+.btn-g:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
+.btn:focus-visible{outline-offset:4px;border-radius:999px}
+.btn-block{width:100%}
+.hdr-cta{min-height:42px;padding:0 18px;font-size:14px}
+@media (max-width:420px){.btn{white-space:normal;text-align:center;padding:10px 18px}}
+
+/* ---------- utilitários de seção ---------- */
+.sec{padding:clamp(76px,11vw,136px) 0;position:relative;border-top:1px solid var(--line)}
+.sec::after{content:attr(data-coord);position:absolute;top:14px;right:20px;font-family:var(--fm);font-size:10.5px;letter-spacing:.14em;color:#4A5664;pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--fm);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:18px}
+.eyebrow::before{content:"";width:24px;height:1px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.eyebrow b{color:var(--white);font-weight:500}
+.sec-h{max-width:780px;margin-bottom:clamp(32px,5vw,52px)}
+.sec-h h2{font-size:clamp(31px,4.8vw,56px);font-weight:700}
+.sec-h h2 em,.cta-final h2 em{font-style:normal;color:var(--cyan);text-shadow:0 0 28px rgba(24,195,224,.35)}
+.sec-h > p:not(.eyebrow){margin-top:18px;color:var(--muted);font-size:clamp(16px,1.6vw,18px);max-width:640px}
+.sec-head-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;margin-bottom:clamp(32px,5vw,52px)}
+.sec-head-row .sec-h{margin-bottom:0}
+.grid-bg{isolation:isolate}
+.grid-bg::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(24,195,224,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(24,195,224,.06) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(ellipse 75% 65% at 50% 40%,#000 25%,transparent 100%);mask-image:radial-gradient(ellipse 75% 65% at 50% 40%,#000 25%,transparent 100%)}
+.ticks{--tk:var(--cyan);--ts:10px;background:
+  linear-gradient(var(--tk),var(--tk)) 0 0/var(--ts) 1px,
+  linear-gradient(var(--tk),var(--tk)) 0 0/1px var(--ts),
+  linear-gradient(var(--tk),var(--tk)) 100% 0/var(--ts) 1px,
+  linear-gradient(var(--tk),var(--tk)) 100% 0/1px var(--ts),
+  linear-gradient(var(--tk),var(--tk)) 0 100%/var(--ts) 1px,
+  linear-gradient(var(--tk),var(--tk)) 0 100%/1px var(--ts),
+  linear-gradient(var(--tk),var(--tk)) 100% 100%/var(--ts) 1px,
+  linear-gradient(var(--tk),var(--tk)) 100% 100%/1px var(--ts),
+  var(--card-bg,var(--g1));
+  background-repeat:no-repeat;background-origin:border-box}
+.tag-ex{display:inline-flex;align-items:center;gap:6px;font-family:var(--fm);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(242,181,68,.4);border-radius:999px;padding:3px 9px;background:rgba(242,181,68,.06);white-space:nowrap}
+.tag-ex::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--amber)}
+.nota-ex{margin-top:22px;font-family:var(--fm);font-size:12px;color:var(--muted)}
+.nota-ex b{color:var(--amber);font-weight:500}
+
+/* ---------- entrada das seções ---------- */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+.card-in{animation:cardIn .6s var(--ease) both;animation-delay:calc(var(--i,0) * 55ms)}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px)}}
+
+/* ---------- seletor de modo (Automotivo | Residencial) ---------- */
+.mode-switch{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border:1px solid var(--line-2);border-radius:999px;background:var(--g1);flex:none}
+.mode-switch::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--cyan);box-shadow:0 0 24px rgba(24,195,224,.45);transition:transform .5s var(--ease)}
+body[data-mode="resid"] .mode-switch::before{transform:translateX(100%)}
+.mode-switch button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:none;padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;color:var(--text);cursor:pointer;transition:color .3s;min-height:44px;white-space:nowrap}
+.mode-switch button:hover{color:var(--white)}
+.mode-switch button[aria-pressed="true"]{color:var(--ink)}
+.mode-switch svg{width:20px;height:20px;flex:none}
+@media (max-width:400px){.mode-switch button{padding:10px 12px;font-size:13.5px;gap:6px}.mode-switch svg{width:17px;height:17px}}
+
+/* ---------- HERO ---------- */
+.hero{padding:clamp(40px,7vw,84px) 0 clamp(40px,6vw,72px);position:relative}
+.hero-top{display:grid;gap:28px;align-items:end}
+@media (min-width:980px){.hero-top{grid-template-columns:1.3fr .9fr;gap:56px}}
+.hero h1{font-size:clamp(46px,8.8vw,116px);font-weight:800;letter-spacing:-.045em;line-height:.94}
+.hero h1 .l2{display:block;color:transparent;-webkit-text-stroke:1.6px var(--cyan);text-shadow:0 0 30px rgba(24,195,224,.28)}
+@supports not (-webkit-text-stroke:1px red){.hero h1 .l2{color:var(--cyan)}}
+.hero .eyebrow{margin-bottom:22px}
+.hero-side{display:flex;flex-direction:column;gap:22px}
+.lead{font-size:clamp(16.5px,1.7vw,19px);color:var(--text);max-width:520px}
+.lead strong{color:var(--white);font-weight:600}
+.hero-q{display:flex;flex-direction:column;gap:10px}
+.mono-label{font-family:var(--fm);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.rating{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-size:14px;color:var(--text);width:max-content;max-width:100%;padding:6px 14px 6px 6px;border:1px solid var(--line);border-radius:999px;background:var(--g1);transition:border-color .25s}
+.rating:hover{border-color:var(--cyan)}
+.rating b{font-family:var(--fm);background:var(--cyan);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:14px}
+.stars{color:var(--cyan);letter-spacing:2px}
+
+.hero-art{margin:clamp(36px,5vw,56px) 0 0;position:relative;border:1px solid var(--line);border-radius:22px;background:radial-gradient(ellipse 60% 70% at 55% 60%,rgba(24,195,224,.09),transparent 70%),var(--ink-2);overflow:hidden;padding:clamp(14px,2.4vw,28px) clamp(10px,3vw,40px) clamp(14px,2vw,22px);isolation:isolate}
+.hero-art::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(24,195,224,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(24,195,224,.07) 1px,transparent 1px),linear-gradient(rgba(24,195,224,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(24,195,224,.035) 1px,transparent 1px);background-size:80px 80px,80px 80px,16px 16px,16px 16px}
+.hud{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;font-family:var(--fm);font-size:10.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.hud .on{color:var(--cyan)}
+.hud .on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--cyan);margin-right:8px;box-shadow:0 0 8px var(--cyan);animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.bp{width:100%;height:auto;margin-top:8px;overflow:visible}
+.bp .ln{fill:none;stroke:var(--cyan);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bp .ln-glow{filter:drop-shadow(0 0 5px rgba(24,195,224,.75))}
+.bp .ln-thin{stroke-width:1.2;opacity:.75}
+.bp .ln-dash{stroke-dasharray:4 6;opacity:.6}
+.bp .ground{stroke:var(--line-2);stroke-width:1.5;stroke-dasharray:2 8}
+.bp .co-ln{fill:none;stroke:var(--cyan);stroke-width:1;opacity:.75}
+.bp .co-dot{fill:var(--ink);stroke:var(--cyan);stroke-width:2}
+.bp .co-ring{fill:none;stroke:var(--cyan);stroke-width:1;opacity:.6;transform-box:fill-box;transform-origin:center;animation:ring 2.4s var(--ease) infinite}
+@keyframes ring{from{transform:scale(.6);opacity:.8}to{transform:scale(2.4);opacity:0}}
+.bp .co-t{font-family:var(--fm);font-size:14px;font-weight:700;fill:var(--white);letter-spacing:.1em}
+.bp .co-s{font-family:var(--fm);font-size:12px;fill:var(--muted)}
+.bp .scan{animation:scan 6.5s linear infinite}
+@keyframes scan{from{transform:translateX(0)}to{transform:translateX(980px)}}
+.js .bp .draw{stroke-dasharray:2400;stroke-dashoffset:2400}
+.js .bp.drawing .draw{animation:draw 2.6s var(--ease) forwards;animation-delay:calc(var(--d,0) * .16s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.js .bp .co{opacity:0}
+.js .bp.drawing .co{animation:coIn .7s var(--ease) forwards;animation-delay:calc(1.3s + var(--d,0) * .16s)}
+@keyframes coIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ruler{height:12px;margin-top:10px;border-top:1px solid var(--line-2);background-image:repeating-linear-gradient(90deg,var(--line-2) 0 1px,transparent 1px 10px),repeating-linear-gradient(90deg,var(--muted) 0 1px,transparent 1px 100px);background-size:100% 6px,100% 12px;background-repeat:no-repeat;opacity:.7}
+.art-points{display:none;flex-wrap:wrap;gap:8px;list-style:none;margin:14px 0 0;padding:0}
+.art-points li{font-family:var(--fm);font-size:11px;padding:5px 10px;border:1px solid var(--line-2);border-radius:999px;color:var(--text);background:rgba(7,9,12,.6)}
+.art-points li b{color:var(--cyan);font-weight:700;margin-right:4px}
+@media (max-width:640px){.bp .co{display:none}.art-points{display:flex}}
+
+.specbar{display:grid;grid-template-columns:repeat(2,1fr);border:1px solid var(--line);border-radius:18px;margin-top:20px;background:var(--g1);overflow:hidden}
+.spec{padding:18px 18px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px;min-width:0}
+.spec:nth-child(2n){border-right:0}
+.spec:nth-child(n+3){border-bottom:0}
+.spec-v{font-family:var(--fm);font-size:clamp(22px,3vw,30px);font-weight:700;color:var(--white);line-height:1.1}
+.spec-v small{color:var(--cyan);font-size:.7em;margin-left:4px}
+.spec-k{font-size:12.5px;color:var(--muted);line-height:1.4}
+@media (min-width:860px){.specbar{grid-template-columns:repeat(4,1fr)}.spec{border-bottom:0}.spec:nth-child(2n){border-right:1px solid var(--line)}.spec:last-child{border-right:0}}
+
+/* ---------- SERVIÇOS ---------- */
+.serv-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.ficha{--card-bg:var(--g1);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 16px;display:flex;flex-direction:column;gap:14px;transition:border-color .3s,transform .35s var(--ease),box-shadow .35s}
+.ficha:hover{border-color:rgba(24,195,224,.55);transform:translateY(-3px);box-shadow:0 22px 44px -24px rgba(24,195,224,.45)}
+.ficha-top{display:flex;justify-content:space-between;font-family:var(--fm);font-size:11px;letter-spacing:.12em;color:var(--muted)}
+.ficha-cod{color:var(--cyan)}
+.ficha h3{font-size:22px;font-weight:700}
+.ficha > p{color:var(--muted);font-size:15px;line-height:1.55}
+.specs{margin:0;border-top:1px dashed var(--line-2)}
+.specs div{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line-2);font-size:13.5px;line-height:1.45}
+.specs dt{font-family:var(--fm);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.specs dd{margin:0;color:var(--white)}
+.ficha-foot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:4px}
+.preco{font-family:var(--fm);color:var(--white);font-size:20px;font-weight:700;line-height:1.1}
+.preco small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-bottom:5px}
+.preco sup{color:var(--amber);font-size:12px;margin-left:2px}
+.link-arrow{font-size:14px;font-weight:600;color:var(--cyan);text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:8px 0;white-space:nowrap}
+.link-arrow::after{content:"→";transition:transform .25s var(--ease)}
+.link-arrow:hover::after{transform:translateX(4px)}
+.ficha-ponte{--card-bg:transparent;border-style:dashed;justify-content:center}
+.ficha-ponte .btn{align-self:flex-start;margin-top:4px}
+
+/* ---------- CORTE TÉCNICO (vitrificação) ---------- */
+.cs{display:grid;gap:22px}
+@media (min-width:980px){.cs{grid-template-columns:1.35fr 1fr;gap:28px;align-items:start}}
+.cs-fig{--card-bg:var(--ink-2);margin:0;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px}
+.cs-fig svg{width:100%;height:auto;margin:12px 0 14px;border-radius:8px}
+.cs-layer{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);opacity:0;transition:transform .6s var(--ease),opacity .4s}
+.cs-layer.on{transform:none;opacity:1}
+.cs-drops{transition:transform .7s var(--ease)}
+.cs-drops circle{transition:cy .7s var(--ease)}
+#cs-pores{transition:opacity .5s}
+.cs-legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12.5px;color:var(--muted)}
+.cs-legend li{display:flex;align-items:center;gap:8px}
+.cs-legend i{width:14px;height:10px;border-radius:2px;flex:none;border:1px solid rgba(255,255,255,.12)}
+.cs-ctl{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--g1);display:flex;flex-direction:column;gap:18px}
+.seg4{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media (min-width:520px){.seg4{grid-template-columns:repeat(4,1fr)}}
+.seg4 button{border:1px solid var(--line-2);background:var(--ink-2);border-radius:12px;padding:10px 8px;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--text);transition:border-color .25s,background .25s,color .25s;line-height:1.25}
+.seg4 button small{display:block;font-family:var(--fm);font-size:10.5px;font-weight:400;color:var(--muted);margin-top:3px}
+.seg4 button:hover{border-color:var(--cyan)}
+.seg4 button[aria-pressed="true"]{border-color:var(--cyan);background:var(--cyan-dim);color:var(--white);box-shadow:inset 0 0 0 1px var(--cyan)}
+.cs-big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.cs-big span{font-family:var(--fm);font-size:clamp(56px,8vw,84px);font-weight:700;color:var(--white);line-height:1;text-shadow:0 0 30px rgba(24,195,224,.35)}
+.cs-big small{font-family:var(--fm);font-size:13px;letter-spacing:.08em;color:var(--cyan);text-transform:uppercase}
+.meters{margin:0;display:grid;gap:10px}
+.meters div{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
+.meters dt{color:var(--text)}
+.meters dd{margin:0}
+.meter{display:inline-flex;gap:4px}
+.meter i{width:24px;height:6px;border-radius:2px;background:var(--line-2);transition:background .35s,box-shadow .35s}
+.meter[data-v="1"] i:nth-child(-n+1),.meter[data-v="2"] i:nth-child(-n+2),.meter[data-v="3"] i:nth-child(-n+3),.meter[data-v="4"] i:nth-child(-n+4){background:var(--cyan);box-shadow:0 0 8px rgba(24,195,224,.6)}
+.cs-txt{color:var(--muted);font-size:15px;min-height:3.1em}
+.cs-price{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px dashed var(--line-2);padding-top:14px;font-size:13.5px;color:var(--muted)}
+.cs-price strong{font-family:var(--fm);color:var(--white);font-size:22px}
+.cs-price sup{color:var(--amber)}
+
+/* ---------- PROTOCOLO ---------- */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:st;position:relative}
+@media (min-width:900px){.steps{grid-template-columns:repeat(4,1fr);gap:18px}.steps::before{content:"";position:absolute;left:0;right:0;top:34px;height:1px;background:linear-gradient(90deg,var(--cyan),rgba(24,195,224,.1));box-shadow:0 0 10px rgba(24,195,224,.5)}}
+.step{position:relative;border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--g1)}
+.step-n{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--cyan);font-family:var(--fm);font-weight:700;color:var(--cyan);background:var(--ink);box-shadow:0 0 18px rgba(24,195,224,.3);margin-bottom:16px;position:relative;z-index:1}
+.step h3{font-size:20px;margin-bottom:8px}
+.step p{font-size:14.5px;color:var(--muted)}
+.step .tool{display:block;margin-top:14px;font-family:var(--fm);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text);border-top:1px dashed var(--line-2);padding-top:10px}
+
+/* ---------- MONTADOR ---------- */
+.builder{display:grid;gap:20px}
+@media (min-width:980px){.builder{grid-template-columns:1.4fr 1fr;gap:28px;align-items:start}.b-out{position:sticky;top:calc(var(--hdr) + 20px)}}
+.b-porte{border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 12px;background:var(--g1)}
+.b-porte legend{font-family:var(--fm);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:0 6px}
+.b-porte .seg{margin-top:4px}
+.b-list{display:grid;gap:10px}
+.brow{display:grid;gap:12px;border:1px solid var(--line);border-radius:var(--r);padding:16px;background:var(--g1);transition:border-color .25s,background .25s}
+.brow.is-on{border-color:rgba(24,195,224,.6);background:linear-gradient(90deg,rgba(24,195,224,.07),transparent 60%),var(--g1)}
+.brow.is-off{opacity:.55}
+.brow-main{display:flex;flex-direction:column;gap:3px;min-width:0}
+.brow-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brow-cod{font-family:var(--fm);font-size:10.5px;letter-spacing:.12em;color:var(--cyan)}
+.brow-nome{font-weight:600;color:var(--white);font-size:16px}
+.brow-desc{font-size:13.5px;color:var(--muted)}
+.brow-price{font-family:var(--fm);font-size:14px;color:var(--white);white-space:nowrap}
+.brow-chk{grid-template-columns:auto 1fr auto;align-items:center;cursor:pointer}
+.brow-chk:hover{border-color:var(--line-2)}
+.brow-chk.is-off{cursor:not-allowed}
+.chk{width:24px;height:24px;border-radius:7px;border:1.5px solid var(--line-2);display:grid;place-items:center;transition:background .2s,border-color .2s}
+.chk::after{content:"";width:11px;height:6px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg) translate(1px,-1px) scale(0);transition:transform .2s var(--ease)}
+.brow-chk input:checked + .chk{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 12px rgba(24,195,224,.5)}
+.brow-chk input:checked + .chk::after{transform:rotate(-45deg) translate(1px,-1px) scale(1)}
+.brow-chk input:focus-visible + .chk{outline:2px solid var(--cyan);outline-offset:3px}
+.brow-chk.is-addon{margin-left:clamp(10px,3vw,28px);border-style:dashed}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border:1px solid var(--line-2);background:var(--ink-2);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--text);text-align:left;line-height:1.25;transition:border-color .2s,background .2s,color .2s}
+.seg button small{display:block;font-family:var(--fm);font-weight:400;font-size:11px;color:var(--muted);margin-top:2px}
+.seg button:hover:not(:disabled){border-color:var(--cyan)}
+.seg button[aria-pressed="true"]{border-color:var(--cyan);background:var(--cyan-dim);color:var(--white);box-shadow:inset 0 0 0 1px var(--cyan)}
+.seg button[aria-pressed="true"] small{color:var(--cyan-hi)}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+.brow-qty{grid-template-columns:1fr auto;align-items:center}
+.qty-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.qty{display:flex;align-items:center;border:1px solid var(--line-2);border-radius:999px;overflow:hidden}
+.qty button{width:42px;height:40px;border:0;background:var(--ink-2);cursor:pointer;font-size:20px;line-height:1;color:var(--white);transition:background .2s,color .2s}
+.qty button:hover{background:var(--cyan);color:var(--ink)}
+.qty output{min-width:34px;text-align:center;font-family:var(--fm);font-weight:700;color:var(--white)}
+.b-out{--card-bg:var(--ink-2);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.b-out .hud{align-items:center}
+.b-lines{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+.b-lines li{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed var(--line-2);padding-bottom:8px}
+.b-lines li b{font-family:var(--fm);font-weight:500;color:var(--white);white-space:nowrap}
+.b-lines .vazio{color:var(--muted);border:0}
+.b-sum{display:grid;gap:6px;font-size:13.5px;color:var(--muted)}
+.b-sum div{display:flex;justify-content:space-between;gap:12px}
+.b-sum span:last-child{font-family:var(--fm);color:var(--text)}
+.b-total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px solid var(--line-2);padding-top:14px;flex-wrap:wrap}
+.b-total span{font-family:var(--fm);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.b-total strong{font-family:var(--fm);font-size:clamp(34px,4.6vw,46px);color:var(--white);line-height:1;text-shadow:0 0 24px rgba(24,195,224,.4)}
+.b-time{font-family:var(--fm);font-size:12.5px;color:var(--cyan)}
+.b-note{font-size:13px;color:var(--amber);border-left:2px solid var(--amber);padding-left:10px}
+.b-reset{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;align-self:center;padding:6px}
+.b-reset:hover{color:var(--white)}
+.btn.is-disabled{opacity:.45;pointer-events:none}
+
+/* ---------- PORTFÓLIO / ANTES E DEPOIS ---------- */
+.ba-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.ba-tabs button{border:1px solid var(--line-2);background:var(--g1);border-radius:999px;padding:9px 18px;cursor:pointer;font-weight:600;font-size:14px;color:var(--text);transition:border-color .2s,background .2s,color .2s}
+.ba-tabs button:hover{border-color:var(--cyan)}
+.ba-tabs button[aria-pressed="true"]{background:var(--white);color:var(--ink);border-color:var(--white)}
+.ba{--pos:50%;position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line);touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;background:var(--g1)}
+@media (max-width:600px){.ba{aspect-ratio:4/3}}
+.ba-layer{position:absolute;inset:0}
+.ba-after{clip-path:inset(0 0 0 var(--pos))}
+.ba .s{display:none;width:100%;height:100%}
+.ba[data-subject="pintura"] .s-pintura,.ba[data-subject="farol"] .s-farol,.ba[data-subject="sofa"] .s-sofa{display:block}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:var(--cyan);box-shadow:0 0 14px var(--cyan);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:rgba(7,9,12,.85);border:1.5px solid var(--cyan);display:grid;place-items:center;box-shadow:0 0 22px rgba(24,195,224,.45)}
+.ba-handle span::before{content:"\2039\00a0\203A";font-family:var(--fm);color:var(--white);font-size:20px;line-height:1;transform:translateY(-1px)}
+.ba.focus .ba-handle span{outline:2px solid var(--white);outline-offset:3px}
+.ba-tag{position:absolute;top:14px;font-family:var(--fm);font-size:11px;letter-spacing:.16em;padding:5px 10px;border-radius:999px;pointer-events:none}
+.ba-tag.l{left:14px;background:rgba(7,9,12,.75);color:var(--text);border:1px solid var(--line-2)}
+.ba-tag.r{right:14px;background:var(--cyan);color:var(--ink);font-weight:700}
+.ba-cap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-family:var(--fm);font-size:12px;color:var(--muted)}
+.ba-cap b{color:var(--amber);font-weight:500}
+.sub-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:clamp(48px,7vw,72px) 0 18px}
+.sub-h h3{font-size:clamp(22px,2.6vw,28px)}
+.sub-h a{font-size:14px}
+.pf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:700px){.pf-grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1100px){.pf-grid{grid-template-columns:repeat(9,1fr)}}
+.pf{--card-bg:var(--g1);position:relative;aspect-ratio:4/5;border:1px dashed var(--line-2);border-radius:14px;display:flex;flex-direction:column;justify-content:space-between;padding:12px;text-decoration:none;overflow:hidden;transition:border-color .3s,transform .35s var(--ease)}
+.pf:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.pf svg{width:44%;height:auto;margin:auto;color:var(--cyan);opacity:.85;transition:transform .4s var(--ease)}
+.pf:hover svg{transform:scale(1.08)}
+.pf-n{font-family:var(--fm);font-size:10px;letter-spacing:.12em;color:var(--muted)}
+.pf-t{font-weight:600;color:var(--white);font-size:14px;line-height:1.2}
+.pf-t small{display:block;font-family:var(--fm);font-weight:400;font-size:10px;color:var(--amber);margin-top:4px;letter-spacing:.04em}
+
+/* ---------- ESPECIALISTA ---------- */
+.exp{display:grid;gap:28px;align-items:center}
+@media (min-width:940px){.exp{grid-template-columns:.85fr 1.15fr;gap:56px}}
+.exp-photo{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);max-width:460px}
+.exp-photo svg{width:100%;height:auto}
+.exp-badge{position:absolute;left:16px;bottom:16px;right:16px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(7,9,12,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(24,195,224,.45)}
+.exp-badge svg{width:34px;height:34px;flex:none}
+.exp-badge b{display:block;color:var(--white);font-size:14px;line-height:1.25}
+.exp-badge small{font-family:var(--fm);font-size:10.5px;letter-spacing:.1em;color:var(--cyan);text-transform:uppercase}
+.exp-copy p.big{font-size:clamp(17px,1.8vw,20px);color:var(--text);margin-top:20px}
+.exp-copy strong{color:var(--white)}
+.exp-specs{margin:26px 0 28px;border-top:1px solid var(--line)}
+.exp-specs div{display:grid;grid-template-columns:minmax(110px,.6fr) 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.exp-specs dt{font-family:var(--fm);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.exp-specs dd{margin:0;color:var(--white)}
+.exp-specs dd b{font-family:var(--fm);color:var(--cyan)}
+.exp-ctas{display:flex;flex-wrap:wrap;gap:12px}
+
+/* ---------- AVALIAÇÕES ---------- */
+.rev{display:grid;gap:18px}
+@media (min-width:900px){.rev{grid-template-columns:.8fr 1fr 1fr;gap:20px}}
+.rev-score{--card-bg:var(--g1);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.rev-score .n{font-family:var(--fm);font-size:clamp(70px,10vw,104px);font-weight:700;color:var(--white);line-height:.9;text-shadow:0 0 34px rgba(24,195,224,.4)}
+.rev-score .stars{font-size:22px}
+.rev-score p{color:var(--muted);font-size:14px}
+.rev-score a{color:var(--cyan);font-weight:600;font-size:14px}
+.quote{margin:0;border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--g1);display:flex;flex-direction:column;justify-content:space-between;gap:20px;position:relative;overflow:hidden}
+.quote::before{content:"\201C";position:absolute;top:-28px;right:14px;font-size:150px;line-height:1;color:rgba(24,195,224,.12);font-family:Georgia,serif}
+.quote blockquote{margin:0;font-size:clamp(19px,2vw,23px);font-weight:600;color:var(--white);line-height:1.35;position:relative}
+.quote figcaption{font-family:var(--fm);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.quote figcaption .stars{margin-right:8px}
+
+/* ---------- CANAIS ---------- */
+.links{display:grid;gap:12px}
+@media (min-width:760px){.links{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.links{grid-template-columns:repeat(4,1fr)}}
+.lk{--card-bg:var(--g1);display:flex;flex-direction:column;gap:14px;padding:22px;border:1px solid var(--line);border-radius:18px;text-decoration:none;transition:border-color .3s,transform .35s var(--ease),box-shadow .35s;min-height:190px}
+.lk:hover{border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 22px 44px -26px rgba(24,195,224,.55)}
+.lk-ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line-2);color:var(--cyan)}
+.lk-ico svg{width:22px;height:22px}
+.lk-k{font-family:var(--fm);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lk-t{font-size:19px;font-weight:700;color:var(--white);line-height:1.2;word-break:break-word}
+.lk-d{font-size:14px;color:var(--muted);margin-top:auto}
+.lk-d b{color:var(--cyan);font-family:var(--fm);font-weight:500}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;gap:10px;max-width:900px}
+.faq details{border:1px solid var(--line);border-radius:var(--r);background:var(--g1);transition:border-color .25s}
+.faq details[open]{border-color:rgba(24,195,224,.5)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;font-weight:600;color:var(--white);font-size:16.5px;border-radius:var(--r)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line-2);background:linear-gradient(var(--cyan),var(--cyan)) center/12px 1.5px no-repeat,linear-gradient(var(--cyan),var(--cyan)) center/1.5px 12px no-repeat;transition:transform .35s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary .q-n{font-family:var(--fm);font-size:11px;color:var(--cyan);margin-right:12px;font-weight:400}
+.faq .a{padding:0 20px 20px 20px;color:var(--muted);font-size:15px;max-width:720px}
+.faq .a b{color:var(--text)}
+
+/* ---------- CONTATO ---------- */
+.ct{display:grid;gap:22px}
+@media (min-width:940px){.ct{grid-template-columns:1fr 1.1fr;gap:28px;align-items:stretch}}
+.ct-info{border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,30px);background:var(--g1);display:flex;flex-direction:column;gap:20px}
+.ct-row{display:grid;grid-template-columns:110px 1fr;gap:14px;border-bottom:1px dashed var(--line-2);padding-bottom:16px}
+.ct-row:last-of-type{border-bottom:0;padding-bottom:0}
+.ct-row dt{font-family:var(--fm);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.ct-row dd{margin:0;color:var(--white);font-size:16px}
+.ct-row dd small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.ct-row dd a{color:var(--white);text-decoration-color:var(--cyan);text-underline-offset:4px}
+.ct dl{margin:0;display:grid;gap:16px}
+.ct-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.map{position:relative;display:block;border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:300px;text-decoration:none;background:var(--ink-2)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map-cap{position:absolute;left:14px;bottom:14px;right:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--fm);font-size:11.5px;color:var(--muted)}
+.map-cap b{color:var(--ink);background:var(--cyan);padding:7px 12px;border-radius:999px;font-weight:700;letter-spacing:.04em}
+.map:hover .map-cap b{background:var(--cyan-hi)}
+.pin-pulse{transform-box:fill-box;transform-origin:center;animation:ring 2.2s var(--ease) infinite}
+
+/* ---------- CTA FINAL / RODAPÉ ---------- */
+.cta-final{text-align:center;padding:clamp(80px,12vw,140px) 0}
+.cta-final h2{font-size:clamp(32px,5.4vw,64px);font-weight:800;max-width:900px;margin:0 auto}
+.cta-final p{color:var(--muted);max-width:560px;margin:20px auto 30px;font-size:17px}
+.cta-final .hero-ctas{justify-content:center}
+.ftr{border-top:1px solid var(--line);padding:56px 0 calc(28px + env(safe-area-inset-bottom));background:var(--ink-2)}
+.ftr-in{display:grid;gap:30px}
+@media (min-width:860px){.ftr-in{grid-template-columns:1.3fr 1fr 1fr}}
+.ftr-brand{display:flex;gap:18px;align-items:center}
+.ftr-logo{width:96px;height:96px;flex:none}
+.ftr-brand p{font-size:14px;color:var(--muted)}
+.ftr-brand p b{color:var(--white);display:block;font-size:15px;margin-bottom:4px}
+.ftr h4{font-family:var(--fm);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:400;margin:0 0 12px}
+.ftr ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+.ftr ul a{text-decoration:none;color:var(--text)}
+.ftr ul a:hover{color:var(--cyan)}
+.ftr-bottom{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:12.5px;color:var(--muted)}
+.ftr-bottom .avo{font-family:var(--fm);font-size:11.5px;letter-spacing:.02em}
+.ftr-bottom .avo strong{color:var(--white);font-weight:500}
+.ftr-bottom a{color:var(--text);text-underline-offset:3px}
+.ftr-bottom a:hover{color:var(--cyan)}
+
+/* ---------- botão flutuante (celular) ---------- */
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:none;align-items:center;gap:10px;height:56px;padding:0 20px 0 16px;border-radius:999px;background:var(--cyan);color:var(--ink);font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 14px 34px -10px rgba(24,195,224,.75),0 0 0 6px rgba(7,9,12,.6)}
+.fab svg{width:24px;height:24px}
+.fab:active{transform:scale(.97)}
+@media (max-width:899px){.fab{display:inline-flex}.ftr{padding-bottom:110px}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .js .reveal{opacity:1;transform:none}
+  .js .bp .draw{stroke-dashoffset:0}
+  .js .bp .co{opacity:1}
+  .bp .scan,.bp .co-ring,.pin-pulse{display:none}
+}
+</style>
+</head>
+<body data-mode="auto">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="demo-strip" role="note">
+  <strong>Demonstração</strong> Protótipo criado pela AVO Soluções Digitais. Não é o site oficial da KM Center. · <a href="../whatsapp/index.html">Ver demo do atendimento automático</a>
+</div>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="#inicio" aria-label="KM Center, início">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19.25" fill="#07090C" stroke="#18C3E0" stroke-opacity=".6" stroke-width="1"/><path d="M7.5 21.5c.6-1.6 2.4-2.3 4.4-2.6l3.3-2.4c1-.6 2.2-1 3.6-1h4.4c1.3 0 2.4.5 3.2 1.3l2.2 2.1c2.2.2 3.8.8 4.3 2.1" fill="none" stroke="#18C3E0" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="20" y="30.6" text-anchor="middle" font-family="Sora,Arial,sans-serif" font-weight="800" font-size="8.6" letter-spacing=".4" fill="#F4F7FA">KM</text></svg>
+      <span class="brand-word"><b>KMCENTER</b><small>Estética automotiva e residencial</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <ul>
+        <li><a href="#servicos"><span class="n-idx">01</span>Serviços</a></li>
+        <li><a href="#vitrificacao"><span class="n-idx">02</span>Vitrificação</a></li>
+        <li><a href="#montador"><span class="n-idx">03</span>Montador</a></li>
+        <li><a href="#portfolio"><span class="n-idx">04</span>Portfólio</a></li>
+        <li><a href="#especialista"><span class="n-idx">05</span>O especialista</a></li>
+        <li><a href="#duvidas"><span class="n-idx">06</span>Dúvidas</a></li>
+        <li><a href="#contato"><span class="n-idx">07</span>Contato</a></li>
+      </ul>
+    </nav>
+    <div class="hdr-actions">
+      <a class="btn btn-p hdr-cta" href="https://wa.me/5551991088220" data-wa="Oi! Vi o site da KM Center e quero agendar um horário.">Agendar</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- ============================ HERO ============================ -->
+<section class="hero grid-bg" id="inicio" aria-labelledby="hero-t">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <p class="eyebrow">Lab. de detalhamento <b>· Novo Hamburgo/RS</b></p>
+        <h1 id="hero-t">Brilho não é sorte. <span class="l2">É método.</span></h1>
+      </div>
+      <div class="hero-side">
+        <p class="lead">Polimento, vitrificação e higienização com diagnóstico antes e método em cada etapa. Quem assina é o Mário, <strong>aplicador credenciado Soft99 Brasil</strong>. No carro, na moto e no sofá da sala.</p>
+        <div class="hero-q">
+          <span class="mono-label" id="hq-l">O que vamos tratar?</span>
+          <div class="mode-switch" role="group" aria-labelledby="hq-l">
+            <button type="button" data-mode-set="auto" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15v-2.5c0-.8.5-1.4 1.3-1.6L7 10l2.2-2.6c.5-.6 1.2-.9 2-.9h4c.8 0 1.5.4 1.9 1L19 10c1.3.2 2 .9 2 2v3"/><circle cx="7.5" cy="15.5" r="2"/><circle cx="16.5" cy="15.5" r="2"/><path d="M9.5 15.5h5"/></svg>Automotivo</button>
+            <button type="button" data-mode-set="resid" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v4H3z"/><path d="M5 17v2M19 17v2"/></svg>Residencial</button>
+          </div>
+        </div>
+        <div class="hero-ctas">
+          <a class="btn btn-p" href="https://wa.me/5551991088220" data-wa="Oi! Vi o site da KM Center e quero agendar um diagnóstico."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>Agendar no WhatsApp</a>
+          <a class="btn btn-g" href="#montador">Montar meu pacote</a>
+        </div>
+        <a class="rating" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Victor%20Hugo%20Kunz%2C%20839%20-%20Hamburgo%20Velho%2C%20Novo%20Hamburgo%20-%20RS%2C%2093510-150" target="_blank" rel="noopener"><b>5,0</b><span class="stars" aria-hidden="true">★★★★★</span><span>100 avaliações no Google</span></a>
+      </div>
+    </div>
+
+    <figure class="hero-art" id="hero-art">
+      <div class="hud" aria-hidden="true">
+        <span class="on"><span data-show="auto">Ref. KMC-01 · vista lateral</span><span data-show="resid">Ref. KMC-SF · vista frontal</span></span>
+        <span>Esc. 1:25 · traço 0,3 · inspeção ativa</span>
+      </div>
+
+      <!-- Desenho técnico: carro -->
+      <svg class="bp bp-auto drawing" data-show="auto" viewBox="0 0 800 320" data-vb="0 0 800 320" data-vb-sm="34 58 740 210" role="img" aria-label="Desenho técnico de um carro com os pontos tratados: interior, pintura, faróis, motor e chassi">
+        <defs>
+          <linearGradient id="scanG" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#18C3E0" stop-opacity="0"/><stop offset=".85" stop-color="#18C3E0" stop-opacity=".18"/><stop offset="1" stop-color="#8BEAF7" stop-opacity=".85"/></linearGradient>
+        </defs>
+        <path class="ground" d="M10 260 H790"/>
+        <g class="ln-glow">
+          <path class="ln draw" style="--d:0" d="M60 212 C50 200 48 182 56 168 C64 154 96 146 150 140 L236 100 C262 86 300 74 350 70 L470 70 C500 70 522 80 546 98 L590 130 C650 138 700 146 736 160 C752 168 760 184 758 200 L754 212 L672 214 A64 64 0 0 0 548 214 L252 214 A64 64 0 0 0 128 214 Z"/>
+          <path class="ln draw" style="--d:2" d="M242 120 L288 88 C310 78 334 76 358 76 L462 76 C484 76 502 84 520 98 L548 120 Z"/>
+          <circle class="ln draw" style="--d:3" cx="190" cy="216" r="44"/>
+          <circle class="ln draw" style="--d:3" cx="610" cy="216" r="44"/>
+        </g>
+        <g>
+          <path class="ln ln-thin draw" style="--d:4" d="M400 76 V120 M400 120 V206 M262 122 C256 150 256 180 262 206 M544 122 C552 150 552 180 548 206 M262 206 H548"/>
+          <path class="ln ln-thin draw" style="--d:5" d="M96 158 C260 147 520 141 730 164"/>
+          <path class="ln ln-thin draw" style="--d:5" d="M330 152 h22 M468 152 h22 M548 110 l16 -2 l3 10 l-14 2 z M716 158 C730 160 744 166 752 174 L736 176 C728 170 720 166 716 158 Z M56 168 C62 160 76 156 88 156 L86 168 Z"/>
+          <circle class="ln ln-thin draw" style="--d:6" cx="190" cy="216" r="28"/>
+          <circle class="ln ln-thin draw" style="--d:6" cx="610" cy="216" r="28"/>
+          <path class="ln ln-thin draw" style="--d:7" d="M190 209V188 M196.7 213.8L216.6 207.3 M194.1 221.7L206.5 238.7 M185.9 221.7L173.5 238.7 M183.3 213.8L163.4 207.3 M610 209V188 M616.7 213.8L636.6 207.3 M614.1 221.7L626.5 238.7 M605.9 221.7L593.5 238.7 M603.3 213.8L583.4 207.3"/>
+          <path class="ln ln-dash" d="M600 132 C640 150 680 160 712 176"/>
+        </g>
+        <rect class="scan" x="-90" y="56" width="90" height="206" fill="url(#scanG)"/>
+        <g class="co" style="--d:0">
+          <path class="co-ln" d="M330 100 L300 54 H30"/><circle class="co-ring" cx="330" cy="100" r="6"/><circle class="co-dot" cx="330" cy="100" r="5"/>
+          <text class="co-t" x="30" y="26">INTERIOR</text><text class="co-s" x="30" y="44">bancos · carpetes · teto</text>
+        </g>
+        <g class="co" style="--d:1">
+          <path class="co-ln" d="M470 172 L510 54 H690"/><circle class="co-ring" cx="470" cy="172" r="6"/><circle class="co-dot" cx="470" cy="172" r="5"/>
+          <text class="co-t" x="518" y="26">PINTURA</text><text class="co-s" x="518" y="44">polimento · vitrificação</text>
+        </g>
+        <g class="co" style="--d:2">
+          <path class="co-ln" d="M738 168 L780 196 V280 H700"/><circle class="co-ring" cx="738" cy="168" r="6"/><circle class="co-dot" cx="738" cy="168" r="5"/>
+          <text class="co-t" x="780" y="298" text-anchor="end">FARÓIS</text><text class="co-s" x="780" y="314" text-anchor="end">restauração das lentes</text>
+        </g>
+        <g class="co" style="--d:3">
+          <path class="co-ln" d="M688 152 L668 280 H470"/><circle class="co-ring" cx="688" cy="152" r="6"/><circle class="co-dot" cx="688" cy="152" r="5"/>
+          <text class="co-t" x="470" y="298">MOTOR</text><text class="co-s" x="470" y="314">lavagem técnica</text>
+        </g>
+        <g class="co" style="--d:4">
+          <path class="co-ln" d="M400 236 V280 H30"/><circle class="co-ring" cx="400" cy="236" r="6"/><circle class="co-dot" cx="400" cy="236" r="5"/>
+          <text class="co-t" x="30" y="298">CHASSI</text><text class="co-s" x="30" y="314">lavagem por baixo</text>
+        </g>
+      </svg>
+
+      <!-- Desenho técnico: sofá -->
+      <svg class="bp bp-resid drawing" data-show="resid" viewBox="0 0 800 320" data-vb="0 0 800 320" data-vb-sm="90 40 620 232" role="img" aria-label="Desenho técnico de um sofá com os pontos tratados: tecido, espuma, manchas e secagem">
+        <defs>
+          <linearGradient id="scanG2" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#18C3E0" stop-opacity="0"/><stop offset=".85" stop-color="#18C3E0" stop-opacity=".18"/><stop offset="1" stop-color="#8BEAF7" stop-opacity=".85"/></linearGradient>
+        </defs>
+        <path class="ground" d="M10 262 H790"/>
+        <g class="ln-glow">
+          <path class="ln draw" style="--d:0" d="M176 150 V82 C176 64 190 54 210 54 H590 C610 54 624 64 624 82 V150"/>
+          <path class="ln draw" style="--d:1" d="M112 240 V138 C112 120 124 110 146 110 C168 110 182 120 182 138 V240 M688 240 V138 C688 120 676 110 654 110 C632 110 618 120 618 138 V240"/>
+          <rect class="ln draw" style="--d:2" x="104" y="198" width="592" height="42" rx="8"/>
+        </g>
+        <g>
+          <rect class="ln ln-thin draw" style="--d:3" x="192" y="70" width="136" height="80" rx="14"/>
+          <rect class="ln ln-thin draw" style="--d:3" x="332" y="70" width="136" height="80" rx="14"/>
+          <rect class="ln ln-thin draw" style="--d:3" x="472" y="70" width="136" height="80" rx="14"/>
+          <rect class="ln ln-thin draw" style="--d:4" x="184" y="152" width="142" height="46" rx="10"/>
+          <rect class="ln ln-thin draw" style="--d:4" x="329" y="152" width="142" height="46" rx="10"/>
+          <rect class="ln ln-thin draw" style="--d:4" x="474" y="152" width="142" height="46" rx="10"/>
+          <path class="ln ln-thin draw" style="--d:5" d="M138 240 L132 262 M662 240 L668 262"/>
+          <path class="ln ln-dash" d="M202 80 H318 M342 80 H458 M482 80 H598 M194 162 H316 M339 162 H461 M484 162 H606"/>
+        </g>
+        <rect class="scan" x="-90" y="50" width="90" height="212" fill="url(#scanG2)"/>
+        <g class="co" style="--d:0">
+          <path class="co-ln" d="M260 110 L240 54 H30"/><circle class="co-ring" cx="260" cy="110" r="6"/><circle class="co-dot" cx="260" cy="110" r="5"/>
+          <text class="co-t" x="30" y="26">TECIDO</text><text class="co-s" x="30" y="44">identificação da fibra</text>
+        </g>
+        <g class="co" style="--d:1">
+          <path class="co-ln" d="M560 110 L600 54 H780"/><circle class="co-ring" cx="560" cy="110" r="6"/><circle class="co-dot" cx="560" cy="110" r="5"/>
+          <text class="co-t" x="780" y="26" text-anchor="end">ESPUMA</text><text class="co-s" x="780" y="44" text-anchor="end">extração profunda</text>
+        </g>
+        <g class="co" style="--d:2">
+          <path class="co-ln" d="M252 176 L232 280 H30"/><circle class="co-ring" cx="252" cy="176" r="6"/><circle class="co-dot" cx="252" cy="176" r="5"/>
+          <text class="co-t" x="30" y="298">MANCHAS</text><text class="co-s" x="30" y="314">pré-tratamento localizado</text>
+        </g>
+        <g class="co" style="--d:3">
+          <path class="co-ln" d="M654 150 L700 196 V280 H560"/><circle class="co-ring" cx="654" cy="150" r="6"/><circle class="co-dot" cx="654" cy="150" r="5"/>
+          <text class="co-t" x="560" y="298">SECAGEM</text><text class="co-s" x="560" y="314">sem encharcar a espuma</text>
+        </g>
+      </svg>
+
+      <div class="ruler" aria-hidden="true"></div>
+      <ul class="art-points" data-show="auto" aria-label="Pontos tratados no carro">
+        <li><b>01</b>Interior</li><li><b>02</b>Pintura</li><li><b>03</b>Faróis</li><li><b>04</b>Motor</li><li><b>05</b>Chassi</li>
+      </ul>
+      <ul class="art-points" data-show="resid" aria-label="Pontos tratados no sofá">
+        <li><b>01</b>Tecido</li><li><b>02</b>Espuma</li><li><b>03</b>Manchas</li><li><b>04</b>Secagem</li>
+      </ul>
+    </figure>
+
+    <div class="specbar reveal">
+      <div class="spec"><span class="spec-v">5,0<small>★</small></span><span class="spec-k">nota no Google, com 100 avaliações</span></div>
+      <div class="spec"><span class="spec-v">Soft99</span><span class="spec-k">aplicador credenciado Soft99 Brasil</span></div>
+      <div class="spec"><span class="spec-v">2</span><span class="spec-k">bancadas: automotiva e residencial</span></div>
+      <div class="spec"><span class="spec-v">17h30</span><span class="spec-k">horário de fechamento · Hamburgo Velho</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SERVIÇOS ============================ -->
+<section class="sec" id="servicos" data-coord="X 01 · SERVIÇOS" aria-labelledby="serv-t">
+  <div class="wrap">
+    <div class="sec-head-row">
+      <div class="sec-h reveal">
+        <p class="eyebrow">01 <b>Serviços</b></p>
+        <h2 id="serv-t">Duas bancadas. <em>Um só padrão.</em></h2>
+        <p><span data-show="auto">Do chassi ao teto: lavagem técnica, correção de pintura e proteção que dura. Cada serviço tem ficha, tempo e indicação, pra você saber exatamente o que está contratando.</span><span data-show="resid">O mesmo rigor do detalhamento automotivo aplicado no sofá, nas poltronas e nos estofados da sua casa: limpeza que chega na espuma, não só na superfície.</span></p>
+      </div>
+      <div class="mode-switch reveal" role="group" aria-label="Tipo de serviço">
+        <button type="button" data-mode-set="auto" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15v-2.5c0-.8.5-1.4 1.3-1.6L7 10l2.2-2.6c.5-.6 1.2-.9 2-.9h4c.8 0 1.5.4 1.9 1L19 10c1.3.2 2 .9 2 2v3"/><circle cx="7.5" cy="15.5" r="2"/><circle cx="16.5" cy="15.5" r="2"/><path d="M9.5 15.5h5"/></svg>Automotivo</button>
+        <button type="button" data-mode-set="resid" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v4H3z"/><path d="M5 17v2M19 17v2"/></svg>Residencial</button>
+      </div>
+    </div>
+    <p class="sr-only" id="mode-status" role="status" aria-live="polite"></p>
+    <div class="serv-grid" id="serv-grid">
+      <noscript><p>Ative o JavaScript para ver a lista de serviços, ou chame no WhatsApp (51) 99108-8220.</p></noscript>
+    </div>
+    <p class="nota-ex"><b>*</b> Valores e prazos de exemplo nesta demonstração. O valor final sai depois do diagnóstico do carro ou do estofado.</p>
+  </div>
+</section>
+
+<!-- ============================ CORTE TÉCNICO ============================ -->
+<section class="sec grid-bg" id="vitrificacao" data-coord="X 02 · CORTE A-A" aria-labelledby="cs-t">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <p class="eyebrow">02 <b>Corte técnico</b></p>
+      <h2 id="cs-t">Quanto dura uma vitrificação? <em>Conte as camadas.</em></h2>
+      <p>Escolha o número de camadas e veja, em corte, o que acontece com a pintura: a camada cerâmica fecha os poros do verniz, a água vira gota e escorre levando a sujeira junto.</p>
+    </div>
+    <div class="cs reveal">
+      <figure class="cs-fig ticks">
+        <div class="hud" aria-hidden="true"><span class="on">Corte A-A · pintura automotiva</span><span>Fora de escala</span></div>
+        <svg id="cs-svg" viewBox="0 0 800 330" role="img" aria-labelledby="cs-svg-t">
+          <title id="cs-svg-t">Corte da pintura: chapa, primer, base de cor, verniz e as camadas de vitrificação com gotas de água por cima</title>
+          <defs>
+            <linearGradient id="cs-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B6570"/><stop offset="1" stop-color="#262C33"/></linearGradient>
+            <linearGradient id="cs-paint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0F2C4A"/><stop offset=".5" stop-color="#1A5288"/><stop offset="1" stop-color="#0F2C4A"/></linearGradient>
+            <radialGradient id="cs-water" cx=".34" cy=".3" r=".8"><stop offset="0" stop-color="#F2FDFF" stop-opacity=".95"/><stop offset=".22" stop-color="#9FE9F7" stop-opacity=".5"/><stop offset="1" stop-color="#18C3E0" stop-opacity=".1"/></radialGradient>
+            <pattern id="cs-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="#ffffff" stroke-opacity=".08" stroke-width="2"/></pattern>
+            <pattern id="cs-pore" width="26" height="8" patternUnits="userSpaceOnUse"><path d="M2 0 L7 6 L12 0 M16 0 L19 4 L22 0" fill="#07090C" stroke="#BFE6F2" stroke-opacity=".55" stroke-width="1"/></pattern>
+            <clipPath id="cs-clip"><rect x="0" y="-200" width="800" height="400"/></clipPath>
+          </defs>
+          <rect width="800" height="330" fill="#07090C"/>
+          <rect x="0" y="270" width="800" height="60" fill="url(#cs-metal)"/>
+          <rect x="0" y="270" width="800" height="60" fill="url(#cs-hatch)"/>
+          <rect x="0" y="248" width="800" height="22" fill="#3A424D"/>
+          <rect x="0" y="222" width="800" height="26" fill="url(#cs-paint)"/>
+          <rect x="0" y="200" width="800" height="22" fill="#BFE6F2" fill-opacity=".14"/>
+          <path d="M0 200 H800" stroke="#BFE6F2" stroke-opacity=".45"/>
+          <rect id="cs-pores" x="0" y="200" width="800" height="8" fill="url(#cs-pore)"/>
+          <g class="cs-layer"><rect x="0" y="186" width="800" height="14" fill="#18C3E0" fill-opacity=".2"/><path d="M0 186 H800" stroke="#18C3E0" stroke-width="1.5"/></g>
+          <g class="cs-layer"><rect x="0" y="172" width="800" height="14" fill="#18C3E0" fill-opacity=".28"/><path d="M0 172 H800" stroke="#18C3E0" stroke-width="1.5"/></g>
+          <g class="cs-layer"><rect x="0" y="158" width="800" height="14" fill="#18C3E0" fill-opacity=".36"/><path d="M0 158 H800" stroke="#8BEAF7" stroke-width="1.5"/></g>
+          <g id="cs-drops" class="cs-drops">
+            <g clip-path="url(#cs-clip)">
+              <circle cx="180" cy="200" r="34" fill="url(#cs-water)" stroke="#8BEAF7" stroke-opacity=".7" stroke-width="1.5"/>
+              <circle cx="410" cy="200" r="22" fill="url(#cs-water)" stroke="#8BEAF7" stroke-opacity=".7" stroke-width="1.5"/>
+              <circle cx="620" cy="200" r="44" fill="url(#cs-water)" stroke="#8BEAF7" stroke-opacity=".7" stroke-width="1.5"/>
+            </g>
+          </g>
+        </svg>
+        <ul class="cs-legend">
+          <li><i style="background:#18C3E0"></i>Vitrificação</li>
+          <li><i style="background:#3B4D57"></i>Verniz</li>
+          <li><i style="background:#1A5288"></i>Base de cor</li>
+          <li><i style="background:#3A424D"></i>Primer</li>
+          <li><i style="background:#5B6570"></i>Chapa</li>
+        </ul>
+      </figure>
+
+      <div class="cs-ctl">
+        <span class="mono-label" id="cs-l">Camadas cerâmicas</span>
+        <div class="seg4" role="group" aria-labelledby="cs-l">
+          <button type="button" data-cam="0" aria-pressed="false">Sem<small>só verniz</small></button>
+          <button type="button" data-cam="1" aria-pressed="false">1 camada<small>entrada</small></button>
+          <button type="button" data-cam="2" aria-pressed="true">2 camadas<small>equilíbrio</small></button>
+          <button type="button" data-cam="3" aria-pressed="false">3 camadas<small>máxima</small></button>
+        </div>
+        <div class="cs-big" aria-live="polite"><span id="cs-meses">24</span><small id="cs-meses-u">meses de proteção*</small></div>
+        <dl class="meters">
+          <div><dt>Repelência à água</dt><dd><span class="meter" id="m-rep" data-v="4" role="img" aria-label="4 de 4"><i></i><i></i><i></i><i></i></span></dd></div>
+          <div><dt>Brilho e profundidade</dt><dd><span class="meter" id="m-bri" data-v="4" role="img" aria-label="4 de 4"><i></i><i></i><i></i><i></i></span></dd></div>
+          <div><dt>Facilidade pra lavar</dt><dd><span class="meter" id="m-lav" data-v="4" role="img" aria-label="4 de 4"><i></i><i></i><i></i><i></i></span></dd></div>
+        </dl>
+        <p class="cs-txt" id="cs-txt"></p>
+        <p class="cs-price"><span>Com polimento de refino, carro hatch:</span><span><strong id="cs-preco">R$ 1.450</strong><sup>*</sup></span></p>
+        <a class="btn btn-p btn-block" id="cs-wa" href="https://wa.me/5551991088220" data-wa="Oi! Vi o corte técnico no site e quero orçamento de vitrificação.">Quero vitrificar meu carro</a>
+        <p class="nota-ex" style="margin-top:0"><b>*</b> Durabilidade e valores de referência para esta demonstração. A durabilidade real depende do produto, do uso e da manutenção.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PROTOCOLO ============================ -->
+<section class="sec" id="protocolo" data-coord="X 03 · PROTOCOLO" aria-labelledby="pr-t">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <p class="eyebrow">03 <b>Protocolo</b></p>
+      <h2 id="pr-t">Quatro etapas. <em>Nenhuma pulada.</em></h2>
+      <p>Detalhamento é processo. Todo carro passa pela mesma sequência, na ordem certa, e você sabe o que está pagando em cada uma.</p>
+    </div>
+    <ol class="steps reveal">
+      <li class="step"><span class="step-n">01</span><h3>Diagnóstico</h3><p>Inspeção da pintura e do interior com luz de detalhamento. Você vê o que tem, o que dá pra corrigir e quanto custa, antes de começar.</p><span class="tool">Luz de inspeção · checklist</span></li>
+      <li class="step"><span class="step-n">02</span><h3>Descontaminação</h3><p>Lavagem detalhada, rodas, caixas de roda e remoção dos contaminantes grudados na pintura. Superfície limpa de verdade.</p><span class="tool">Lavagem técnica · motor e chassi</span></li>
+      <li class="step"><span class="step-n">03</span><h3>Correção</h3><p>Polimento em etapas para tirar riscos finos, hologramas e opacidade. É aqui que a cor volta a ter profundidade.</p><span class="tool">Polimento refino ou corretivo</span></li>
+      <li class="step"><span class="step-n">04</span><h3>Proteção</h3><p>Cristalização ou vitrificação, conforme o uso do carro. Na entrega, a gente explica como lavar pra proteção render.</p><span class="tool">Cristalização · vitrificação</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ MONTADOR ============================ -->
+<section class="sec grid-bg" id="montador" data-coord="X 04 · MONTADOR" aria-labelledby="mt-t">
+  <div class="wrap">
+    <div class="sec-head-row">
+      <div class="sec-h reveal">
+        <p class="eyebrow">04 <b>Montador de pacote</b></p>
+        <h2 id="mt-t">Monte o pacote. <em>Veja o total na hora.</em></h2>
+        <p>Marque o que <span data-show="auto">o seu carro</span><span data-show="resid">o seu sofá</span> precisa. A regra técnica vem junto: vitrificação sem polimento antes, por exemplo, aqui não passa.</p>
+      </div>
+      <div class="mode-switch reveal" role="group" aria-label="Tipo de pacote">
+        <button type="button" data-mode-set="auto" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15v-2.5c0-.8.5-1.4 1.3-1.6L7 10l2.2-2.6c.5-.6 1.2-.9 2-.9h4c.8 0 1.5.4 1.9 1L19 10c1.3.2 2 .9 2 2v3"/><circle cx="7.5" cy="15.5" r="2"/><circle cx="16.5" cy="15.5" r="2"/><path d="M9.5 15.5h5"/></svg>Automotivo</button>
+        <button type="button" data-mode-set="resid" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v4H3z"/><path d="M5 17v2M19 17v2"/></svg>Residencial</button>
+      </div>
+    </div>
+
+    <div class="builder reveal" id="builder">
+      <div class="b-opts">
+        <div data-show="auto">
+          <fieldset class="b-porte">
+            <legend>Porte do veículo</legend>
+            <div class="seg" id="b-portes"></div>
+          </fieldset>
+          <div class="b-list" id="bl-auto"></div>
+        </div>
+        <div data-show="resid">
+          <div class="b-list" id="bl-resid"></div>
+        </div>
+      </div>
+      <aside class="b-out ticks" aria-label="Resumo do pacote">
+        <div class="hud"><span class="on">Leitura do pacote</span><span class="tag-ex">valores de exemplo</span></div>
+        <p class="mono-label" id="b-porte-out">Hatch / compacto</p>
+        <ul class="b-lines" id="b-lines"></ul>
+        <div class="b-sum">
+          <div><span>Subtotal</span><span id="b-sub">R$ 0</span></div>
+          <div><span id="b-desc-rot">Combo</span><span id="b-desc">—</span></div>
+        </div>
+        <div class="b-total"><span>Total estimado</span><strong id="b-total" aria-live="polite">R$ 0</strong></div>
+        <p class="b-time" id="b-time"></p>
+        <p class="b-note" id="b-note" hidden></p>
+        <a class="btn btn-p btn-block" id="b-wa" href="https://wa.me/5551991088220" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>Enviar pacote no WhatsApp</a>
+        <button class="b-reset" type="button" id="b-reset">Limpar seleção</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PORTFÓLIO ============================ -->
+<section class="sec" id="portfolio" data-coord="X 05 · PORTFÓLIO" aria-labelledby="pf-t">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <p class="eyebrow">05 <b>Portfólio</b></p>
+      <h2 id="pf-t">Antes e depois. <em>Sem filtro.</em></h2>
+      <p>Arraste a linha pra comparar. As ilustrações marcam o lugar das fotos reais dos trabalhos da KM Center, que entram aqui na versão final.</p>
+    </div>
+
+    <div class="reveal">
+      <div class="ba-tabs" role="group" aria-label="Escolha o que comparar">
+        <button type="button" data-subj="pintura" aria-pressed="true">Pintura</button>
+        <button type="button" data-subj="farol" aria-pressed="false">Faróis</button>
+        <button type="button" data-subj="sofa" aria-pressed="false">Sofá</button>
+      </div>
+
+      <div class="ba" id="ba" data-subject="pintura">
+        <!-- ANTES -->
+        <div class="ba-layer ba-before" aria-hidden="true">
+          <svg class="s s-pintura" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="pa-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3139"/><stop offset=".5" stop-color="#1C2128"/><stop offset=".64" stop-color="#242A31"/><stop offset="1" stop-color="#15191E"/></linearGradient>
+              <filter id="pa-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+            </defs>
+            <rect width="800" height="450" fill="url(#pa-bg)"/>
+            <g filter="url(#pa-blur)" opacity=".42" transform="translate(400 170) skewX(-20) translate(-400 -170)">
+              <rect x="292" y="40" width="26" height="230" fill="#D8DDE3"/><rect x="344" y="40" width="26" height="230" fill="#D8DDE3"/><rect x="396" y="40" width="26" height="230" fill="#D8DDE3"/><rect x="448" y="40" width="26" height="230" fill="#D8DDE3"/>
+            </g>
+            <path d="M0 312 C220 290 560 282 800 296" stroke="#8A96A3" stroke-opacity=".3" stroke-width="1.5" fill="none"/>
+            <path d="M0 314 C220 292 560 284 800 298 V450 H0Z" fill="#000" fill-opacity=".22"/>
+            <g id="pa-swirls" fill="none" stroke="#ffffff"></g>
+            <g id="pa-spots"></g>
+            <rect width="800" height="450" fill="#9A8F78" opacity=".08"/>
+          </svg>
+          <svg class="s s-farol" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="fa-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A2028"/><stop offset="1" stop-color="#0B0E12"/></linearGradient>
+              <radialGradient id="fa-proj" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#8F8A78"/><stop offset=".6" stop-color="#3A3B36"/><stop offset="1" stop-color="#1A1C1C"/></radialGradient>
+              <clipPath id="fa-lens"><path d="M120 252 C136 176 262 122 420 114 C560 108 664 130 704 160 C720 172 716 202 692 216 C622 258 472 292 302 300 C200 304 110 298 120 252 Z"/></clipPath>
+              <filter id="fa-blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5"/></filter>
+            </defs>
+            <rect width="800" height="450" fill="url(#fa-bg)"/>
+            <path d="M0 340 C200 328 600 328 800 348" stroke="#2B3644" stroke-width="2" fill="none"/>
+            <path d="M120 252 C136 176 262 122 420 114 C560 108 664 130 704 160 C720 172 716 202 692 216 C622 258 472 292 302 300 C200 304 110 298 120 252 Z" fill="#14181C" stroke="#3A4148" stroke-width="3"/>
+            <g clip-path="url(#fa-lens)">
+              <g filter="url(#fa-blur)">
+                <circle cx="520" cy="196" r="62" fill="#161A1D" stroke="#555A5E" stroke-width="2"/>
+                <circle cx="520" cy="196" r="40" fill="url(#fa-proj)"/>
+                <circle cx="330" cy="214" r="46" fill="#161A1D" stroke="#555A5E" stroke-width="2"/>
+                <circle cx="330" cy="214" r="28" fill="url(#fa-proj)"/>
+                <path d="M170 252 C260 190 460 140 690 150" stroke="#6E6A5C" stroke-width="7" stroke-linecap="round" fill="none"/>
+              </g>
+              <rect x="100" y="100" width="640" height="220" fill="#C9A24E" opacity=".55"/>
+              <rect x="100" y="100" width="640" height="220" fill="#EADFC2" opacity=".2"/>
+              <g id="fa-cracks" fill="none" stroke="#F6EBCF"></g>
+            </g>
+          </svg>
+          <svg class="s s-sofa" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="sa-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E2227"/><stop offset="1" stop-color="#121519"/></linearGradient>
+              <linearGradient id="sa-fab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B8371"/><stop offset="1" stop-color="#655D4E"/></linearGradient>
+              <filter id="sa-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+            </defs>
+            <rect width="800" height="450" fill="url(#sa-wall)"/>
+            <rect y="362" width="800" height="88" fill="#0C0F12"/>
+            <g stroke="#4A4338" stroke-width="2" fill="url(#sa-fab)">
+              <rect x="160" y="120" width="480" height="130" rx="26"/>
+              <rect x="110" y="200" width="80" height="152" rx="28"/>
+              <rect x="610" y="200" width="80" height="152" rx="28"/>
+              <rect x="176" y="134" width="148" height="112" rx="18"/>
+              <rect x="326" y="134" width="148" height="112" rx="18"/>
+              <rect x="476" y="134" width="148" height="112" rx="18"/>
+              <rect x="110" y="300" width="580" height="52" rx="14"/>
+              <rect x="180" y="248" width="146" height="58" rx="14"/>
+              <rect x="327" y="248" width="146" height="58" rx="14"/>
+              <rect x="474" y="248" width="146" height="58" rx="14"/>
+            </g>
+            <rect x="140" y="352" width="12" height="12" fill="#2A251E"/><rect x="648" y="352" width="12" height="12" fill="#2A251E"/>
+            <g filter="url(#sa-blur)" fill="#3E2F1B">
+              <ellipse cx="250" cy="270" rx="30" ry="14" opacity=".6"/><ellipse cx="420" cy="282" rx="22" ry="10" opacity=".5"/><ellipse cx="560" cy="190" rx="26" ry="20" opacity=".45"/><ellipse cx="150" cy="215" rx="22" ry="10" opacity=".55"/><ellipse cx="650" cy="215" rx="22" ry="10" opacity=".55"/><ellipse cx="380" cy="170" rx="16" ry="12" opacity=".35"/>
+            </g>
+            <g fill="#D8CDB0" opacity=".35"><circle cx="230" cy="290" r="1.6"/><circle cx="262" cy="296" r="1.2"/><circle cx="410" cy="292" r="1.5"/><circle cx="452" cy="288" r="1.1"/><circle cx="540" cy="295" r="1.4"/><circle cx="590" cy="286" r="1.2"/><circle cx="300" cy="200" r="1.1"/><circle cx="500" cy="220" r="1.3"/></g>
+          </svg>
+        </div>
+        <!-- DEPOIS -->
+        <div class="ba-layer ba-after" aria-hidden="true">
+          <svg class="s s-pintura" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="pd-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1A28"/><stop offset=".46" stop-color="#04070B"/><stop offset=".64" stop-color="#0B1622"/><stop offset="1" stop-color="#020408"/></linearGradient>
+              <linearGradient id="pd-bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#BDF3FF" stop-opacity="0"/><stop offset=".25" stop-color="#F4FDFF"/><stop offset=".75" stop-color="#F4FDFF"/><stop offset="1" stop-color="#BDF3FF" stop-opacity="0"/></linearGradient>
+              <radialGradient id="pd-glow" cx=".5" cy=".35" r=".6"><stop offset="0" stop-color="#18C3E0" stop-opacity=".22"/><stop offset="1" stop-color="#18C3E0" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="800" height="450" fill="url(#pd-bg)"/>
+            <rect width="800" height="450" fill="url(#pd-glow)"/>
+            <g transform="translate(400 170) skewX(-20) translate(-400 -170)">
+              <rect x="298" y="40" width="14" height="230" rx="3" fill="url(#pd-bar)"/><rect x="350" y="40" width="14" height="230" rx="3" fill="url(#pd-bar)"/><rect x="402" y="40" width="14" height="230" rx="3" fill="url(#pd-bar)"/><rect x="454" y="40" width="14" height="230" rx="3" fill="url(#pd-bar)"/>
+            </g>
+            <g opacity=".3" transform="translate(400 380) skewX(-14) translate(-400 -380)">
+              <rect x="300" y="322" width="10" height="110" fill="url(#pd-bar)"/><rect x="352" y="322" width="10" height="110" fill="url(#pd-bar)"/><rect x="404" y="322" width="10" height="110" fill="url(#pd-bar)"/><rect x="456" y="322" width="10" height="110" fill="url(#pd-bar)"/>
+            </g>
+            <path d="M0 312 C220 290 560 282 800 296" stroke="#8BEAF7" stroke-opacity=".55" stroke-width="1.5" fill="none"/>
+            <path d="M0 314 C220 292 560 284 800 298 V450 H0Z" fill="#000" fill-opacity=".3"/>
+            <g id="pd-beads"></g>
+          </svg>
+          <svg class="s s-farol" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="fd-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121922"/><stop offset="1" stop-color="#05070A"/></linearGradient>
+              <radialGradient id="fd-proj" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#F2FDFF"/><stop offset=".35" stop-color="#8FBFCC"/><stop offset=".7" stop-color="#1D2A33"/><stop offset="1" stop-color="#0B1117"/></radialGradient>
+              <linearGradient id="fd-chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A4653"/><stop offset=".5" stop-color="#A9B8C6"/><stop offset="1" stop-color="#2A333D"/></linearGradient>
+              <clipPath id="fd-lens"><path d="M120 252 C136 176 262 122 420 114 C560 108 664 130 704 160 C720 172 716 202 692 216 C622 258 472 292 302 300 C200 304 110 298 120 252 Z"/></clipPath>
+            </defs>
+            <rect width="800" height="450" fill="url(#fd-bg)"/>
+            <path d="M0 340 C200 328 600 328 800 348" stroke="#2B3644" stroke-width="2" fill="none"/>
+            <path d="M120 252 C136 176 262 122 420 114 C560 108 664 130 704 160 C720 172 716 202 692 216 C622 258 472 292 302 300 C200 304 110 298 120 252 Z" fill="#0B1218" stroke="#4A5A6A" stroke-width="3"/>
+            <g clip-path="url(#fd-lens)">
+              <rect x="100" y="100" width="640" height="220" fill="url(#fd-chrome)" opacity=".3"/>
+              <circle cx="520" cy="196" r="62" fill="#0D151C" stroke="#7F93A6" stroke-width="2"/>
+              <circle cx="520" cy="196" r="40" fill="url(#fd-proj)"/>
+              <circle cx="330" cy="214" r="46" fill="#0D151C" stroke="#7F93A6" stroke-width="2"/>
+              <circle cx="330" cy="214" r="28" fill="url(#fd-proj)"/>
+              <path d="M170 252 C260 190 460 140 690 150" stroke="#18C3E0" stroke-width="9" stroke-linecap="round" fill="none" opacity=".55"/>
+              <path d="M170 252 C260 190 460 140 690 150" stroke="#EFFDFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              <path d="M210 150 C330 118 470 108 600 118" stroke="#ffffff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <path d="M250 166 C340 140 420 132 500 134" stroke="#ffffff" stroke-opacity=".25" stroke-width="3" stroke-linecap="round" fill="none"/>
+            </g>
+            <path d="M120 252 C136 176 262 122 420 114 C560 108 664 130 704 160 C720 172 716 202 692 216 C622 258 472 292 302 300 C200 304 110 298 120 252 Z" fill="none" stroke="#9FE9F7" stroke-opacity=".4" stroke-width="1.5"/>
+          </svg>
+          <svg class="s s-sofa" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="sd-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18202A"/><stop offset="1" stop-color="#0D1218"/></linearGradient>
+              <linearGradient id="sd-fab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B4BFCA"/><stop offset="1" stop-color="#85919E"/></linearGradient>
+            </defs>
+            <rect width="800" height="450" fill="url(#sd-wall)"/>
+            <rect y="362" width="800" height="88" fill="#090D11"/>
+            <path d="M0 362 H800" stroke="#26303C"/>
+            <g stroke="#5E6A77" stroke-width="2" fill="url(#sd-fab)">
+              <rect x="160" y="120" width="480" height="130" rx="26"/>
+              <rect x="110" y="200" width="80" height="152" rx="28"/>
+              <rect x="610" y="200" width="80" height="152" rx="28"/>
+              <rect x="176" y="134" width="148" height="112" rx="18"/>
+              <rect x="326" y="134" width="148" height="112" rx="18"/>
+              <rect x="476" y="134" width="148" height="112" rx="18"/>
+              <rect x="110" y="300" width="580" height="52" rx="14"/>
+              <rect x="180" y="248" width="146" height="58" rx="14"/>
+              <rect x="327" y="248" width="146" height="58" rx="14"/>
+              <rect x="474" y="248" width="146" height="58" rx="14"/>
+            </g>
+            <rect x="140" y="352" width="12" height="12" fill="#2D3640"/><rect x="648" y="352" width="12" height="12" fill="#2D3640"/>
+            <g fill="#ffffff" opacity=".18"><rect x="190" y="142" width="120" height="6" rx="3"/><rect x="340" y="142" width="120" height="6" rx="3"/><rect x="490" y="142" width="120" height="6" rx="3"/></g>
+            <g fill="#8BEAF7"><path d="M250 190 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3z"/><path d="M560 170 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2z"/><path d="M420 268 l2.5 7 l7 2.5 l-7 2.5 l-2.5 7 l-2.5 -7 l-7 -2.5 l7 -2.5z"/><path d="M660 232 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2z"/></g>
+          </svg>
+        </div>
+        <span class="ba-tag l" aria-hidden="true">ANTES</span>
+        <span class="ba-tag r" aria-hidden="true">DEPOIS</span>
+        <div class="ba-handle" aria-hidden="true"><span></span></div>
+        <label class="sr-only" for="ba-range">Comparar antes e depois: mova para a esquerda para ver mais do depois</label>
+        <input class="sr-only" type="range" id="ba-range" min="0" max="100" value="50">
+      </div>
+      <p class="ba-cap"><span><b>Ilustração</b> · aqui entra a foto real do trabalho da KM Center</span><span id="ba-cap-s">Pintura: hologramas e riscos finos × polimento + vitrificação</span></p>
+    </div>
+
+    <div class="sub-h reveal">
+      <h3>Destaques do <span style="color:var(--cyan)">@mariodetail_</span></h3>
+      <a class="link-arrow" href="https://www.instagram.com/mariodetail_/" target="_blank" rel="noopener">Ver tudo no Instagram</a>
+    </div>
+    <div class="pf-grid reveal" id="pf-grid"></div>
+  </div>
+</section>
+
+<!-- ============================ ESPECIALISTA ============================ -->
+<section class="sec grid-bg" id="especialista" data-coord="X 06 · QUEM ASSINA" aria-labelledby="ex-t">
+  <div class="wrap exp">
+    <div class="exp-photo ticks reveal">
+      <svg viewBox="0 0 400 480" role="img" aria-label="Espaço reservado para a foto do Mário">
+        <defs>
+          <pattern id="mp-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#18C3E0" stroke-opacity=".08"/></pattern>
+          <radialGradient id="mp-glow" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#18C3E0" stop-opacity=".16"/><stop offset="1" stop-color="#18C3E0" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="400" height="480" fill="#0A0D12"/>
+        <rect width="400" height="480" fill="url(#mp-grid)"/>
+        <rect width="400" height="480" fill="url(#mp-glow)"/>
+        <circle cx="200" cy="176" r="92" fill="none" stroke="#18C3E0" stroke-opacity=".35" stroke-dasharray="3 7"/>
+        <path d="M200 70 V96 M200 256 V282 M94 176 H120 M280 176 H306" stroke="#18C3E0" stroke-opacity=".6"/>
+        <circle cx="200" cy="170" r="58" fill="none" stroke="#18C3E0" stroke-width="1.6"/>
+        <path d="M84 440 C92 340 148 292 200 292 C252 292 308 340 316 440" fill="none" stroke="#18C3E0" stroke-width="1.6"/>
+        <text x="20" y="32" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2" fill="#8C98A6">REF. KMC-CEO</text>
+        <text x="380" y="32" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2" fill="#18C3E0">@MARIODETAIL_</text>
+        <text x="200" y="400" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="2" fill="#F2B544">FOTO DO MÁRIO AQUI</text>
+      </svg>
+      <div class="exp-badge">
+        <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="none" stroke="#18C3E0" stroke-width="1.4"/><path d="M10.5 17.5l4.2 4.2 8.8-9.2" fill="none" stroke="#18C3E0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><small>Credencial</small><b>Aplicador credenciado Soft99 Brasil</b></span>
+      </div>
+    </div>
+    <div class="exp-copy reveal">
+      <p class="eyebrow">06 <b>Quem assina</b></p>
+      <h2 id="ex-t" style="font-size:clamp(31px,4.8vw,56px)">Mário. <span style="color:var(--cyan)">O detalhista por trás da KM Center.</span></h2>
+      <p class="big">CEO da KM Center e especialista em detalhamento automotivo, o Mário é <strong>aplicador credenciado Soft99 Brasil</strong> e mostra o passo a passo dos trabalhos no <strong>@mariodetail_</strong>. Polimento, vitrificação e higienização, com o carro do cliente como vitrine.</p>
+      <dl class="exp-specs">
+        <div><dt>Credencial</dt><dd>Aplicador credenciado Soft99 Brasil</dd></div>
+        <div><dt>Especialidade</dt><dd>Detalhamento automotivo: polimento, vitrificação, higienização</dd></div>
+        <div><dt>@mariodetail_</dt><dd><b>39,8 mil</b> seguidores · bastidores e antes/depois</dd></div>
+        <div><dt>@kmcenter_</dt><dd><b>10 mil</b> seguidores · perfil oficial da loja</dd></div>
+      </dl>
+      <div class="exp-ctas">
+        <a class="btn btn-p" href="https://www.instagram.com/mariodetail_/" target="_blank" rel="noopener">Seguir @mariodetail_</a>
+        <a class="btn btn-g" href="https://www.instagram.com/kmcenter_/" target="_blank" rel="noopener">Seguir @kmcenter_</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ AVALIAÇÕES ============================ -->
+<section class="sec" id="avaliacoes" data-coord="X 07 · PROVA" aria-labelledby="av-t">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <p class="eyebrow">07 <b>Prova</b></p>
+      <h2 id="av-t">100 avaliações no Google. <em>Média 5,0.</em></h2>
+    </div>
+    <div class="rev reveal">
+      <div class="rev-score ticks">
+        <div><div class="n">5,0</div><div class="stars" aria-hidden="true">★★★★★</div></div>
+        <p>Nota média no Google, com 100 avaliações de clientes.</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Victor%20Hugo%20Kunz%2C%20839%20-%20Hamburgo%20Velho%2C%20Novo%20Hamburgo%20-%20RS%2C%2093510-150" target="_blank" rel="noopener">Ver no Google Maps →</a>
+      </div>
+      <figure class="quote">
+        <blockquote>“Nota 10.000, ótimo trabalho, indico para todos, KM CENTER é TOP”</blockquote>
+        <figcaption><span class="stars" aria-hidden="true">★★★★★</span>Cliente no Google</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>“Serviço top, ótimos profissionais, super recomendo”</blockquote>
+        <figcaption><span class="stars" aria-hidden="true">★★★★★</span>Cliente no Google</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CANAIS ============================ -->
+<section class="sec grid-bg" id="canais" data-coord="X 08 · CANAIS" aria-labelledby="cn-t">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <p class="eyebrow">08 <b>Canais oficiais</b></p>
+      <h2 id="cn-t">Tudo da KM Center, <em>num lugar só.</em></h2>
+      <p>WhatsApp, os dois Instagrams e o caminho até a loja. Salve este endereço: é a casa oficial da marca na internet.</p>
+    </div>
+    <div class="links reveal">
+      <a class="lk ticks" href="https://wa.me/5551991088220" data-wa="Oi! Vim pelo site da KM Center e quero um orçamento.">
+        <span class="lk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg></span>
+        <span class="lk-k">WhatsApp · orçamento e agenda</span>
+        <span class="lk-t">(51) 99108-8220</span>
+        <span class="lk-d">Chamar no WhatsApp <b>→</b></span>
+      </a>
+      <a class="lk ticks" href="https://www.instagram.com/kmcenter_/" target="_blank" rel="noopener">
+        <span class="lk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></span>
+        <span class="lk-k">Instagram da loja</span>
+        <span class="lk-t">@kmcenter_</span>
+        <span class="lk-d"><b>10 mil</b> seguidores · trabalhos e novidades</span>
+      </a>
+      <a class="lk ticks" href="https://www.instagram.com/mariodetail_/" target="_blank" rel="noopener">
+        <span class="lk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></span>
+        <span class="lk-k">Instagram do especialista</span>
+        <span class="lk-t">@mariodetail_</span>
+        <span class="lk-d"><b>39,8 mil</b> seguidores · bastidores do Mário</span>
+      </a>
+      <a class="lk ticks" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Victor%20Hugo%20Kunz%2C%20839%20-%20Hamburgo%20Velho%2C%20Novo%20Hamburgo%20-%20RS%2C%2093510-150" target="_blank" rel="noopener">
+        <span class="lk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
+        <span class="lk-k">Como chegar</span>
+        <span class="lk-t">Av. Victor Hugo Kunz, 839</span>
+        <span class="lk-d">Hamburgo Velho · abrir no mapa <b>→</b></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FAQ ============================ -->
+<section class="sec" id="duvidas" data-coord="X 09 · DÚVIDAS" aria-labelledby="fq-t">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <p class="eyebrow">09 <b>Dúvidas</b></p>
+      <h2 id="fq-t">Perguntas de quem <em>cuida do carro.</em></h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary><span><span class="q-n">Q.01</span>Quanto dura a vitrificação?</span></summary><div class="a">Depende do número de camadas, do uso e dos cuidados. Como referência nesta demonstração: <b>1 camada ≈ 12 meses, 2 camadas ≈ 24 meses, 3 camadas ≈ 36 meses</b>. Lavagem com shampoo neutro e manutenção periódica fazem a proteção render.</div></details>
+      <details><summary><span><span class="q-n">Q.02</span>Preciso polir antes de vitrificar?</span></summary><div class="a">Sim. A vitrificação sela o que estiver na pintura, inclusive riscos e hologramas. Por isso o polimento vem antes: primeiro corrige, depois protege.</div></details>
+      <details><summary><span><span class="q-n">Q.03</span>Vitrificação ou cristalização?</span></summary><div class="a"><b>Cristalização</b>: brilho e proteção de entrada, por alguns meses. <b>Vitrificação</b>: camada cerâmica, mais dura e duradoura. No diagnóstico a gente indica a melhor pelo uso do carro, sem empurrar serviço.</div></details>
+      <details><summary><span><span class="q-n">Q.04</span>Quanto tempo o carro fica na loja?</span></summary><div class="a">Lavagens levam algumas horas. Polimento e vitrificação levam de 1 a 3 dias, conforme o porte e as camadas. O prazo exato vem junto com o orçamento.</div></details>
+      <details><summary><span><span class="q-n">Q.05</span>Como funciona a higienização de sofá?</span></summary><div class="a">Aspiração, pré-tratamento das manchas, extração profunda e secagem controlada. Em média 2 a 3 horas de trabalho e de 4 a 8 horas pra secar. Onde é feito e o valor final, a gente combina pelo WhatsApp com fotos do estofado.</div></details>
+      <details><summary><span><span class="q-n">Q.06</span>Todas as manchas saem?</span></summary><div class="a">A maioria melhora muito. Alguns pigmentos (caneta, tinta, manchas muito antigas) podem não sair 100%. Se for o caso, a gente avisa antes de começar.</div></details>
+      <details><summary><span><span class="q-n">Q.07</span>Como eu agendo?</span></summary><div class="a">Pelo WhatsApp <b>(51) 99108-8220</b>. Mande o modelo do carro (ou fotos do sofá) e o serviço que procura: a gente responde com valor e horário.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CONTATO ============================ -->
+<section class="sec grid-bg" id="contato" data-coord="X 10 · LOCALIZAÇÃO" aria-labelledby="ct-t">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <p class="eyebrow">10 <b>Onde estamos</b></p>
+      <h2 id="ct-t">Hamburgo Velho, <em>Novo Hamburgo.</em></h2>
+    </div>
+    <div class="ct reveal">
+      <div class="ct-info">
+        <dl>
+          <div class="ct-row"><dt>Endereço</dt><dd>Av. Victor Hugo Kunz, 839<small>Hamburgo Velho · Novo Hamburgo/RS · 93510-150</small></dd></div>
+          <div class="ct-row"><dt>WhatsApp</dt><dd><a href="https://wa.me/5551991088220" data-wa="Oi! Vim pelo site da KM Center.">(51) 99108-8220</a><small>Orçamento, agenda e dúvidas</small></dd></div>
+          <div class="ct-row"><dt>Horário</dt><dd>Fechamos às 17h30<small>Confirme os dias de atendimento pelo WhatsApp</small></dd></div>
+          <div class="ct-row"><dt>Instagram</dt><dd><a href="https://www.instagram.com/kmcenter_/" target="_blank" rel="noopener">@kmcenter_</a> · <a href="https://www.instagram.com/mariodetail_/" target="_blank" rel="noopener">@mariodetail_</a></dd></div>
+        </dl>
+        <div class="ct-ctas">
+          <a class="btn btn-p" href="https://wa.me/5551991088220" data-wa="Oi! Vim pelo site da KM Center e quero agendar um horário.">Chamar no WhatsApp</a>
+          <a class="btn btn-g" href="tel:+5551991088220">Ligar</a>
+        </div>
+      </div>
+      <a class="map ticks" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Victor%20Hugo%20Kunz%2C%20839%20-%20Hamburgo%20Velho%2C%20Novo%20Hamburgo%20-%20RS%2C%2093510-150" target="_blank" rel="noopener" aria-label="Abrir o endereço da KM Center no Google Maps">
+        <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="600" height="420" fill="#0A0D12"/>
+          <g stroke="#1B222C" stroke-width="10" fill="none">
+            <path d="M-20 90 L640 60"/><path d="M-20 330 L640 300"/><path d="M110 -20 L140 440"/><path d="M450 -20 L480 440"/><path d="M-20 210 C150 200 220 160 300 120 C380 80 500 70 640 90"/>
+          </g>
+          <g stroke="#141A22" stroke-width="5" fill="none">
+            <path d="M-20 150 L640 130"/><path d="M-20 270 L640 245"/><path d="M220 -20 L250 440"/><path d="M360 -20 L380 440"/><path d="M540 -20 L560 440"/>
+          </g>
+          <path d="M-20 380 C160 340 300 250 360 210 C420 170 520 150 640 160" stroke="#26303C" stroke-width="18" fill="none"/>
+          <path d="M-20 380 C160 340 300 250 360 210 C420 170 520 150 640 160" stroke="#18C3E0" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="8 10" fill="none"/>
+          <text x="40" y="344" font-family="JetBrains Mono, monospace" font-size="12" fill="#8C98A6" transform="rotate(-14 40 344)">AV. VICTOR HUGO KUNZ</text>
+          <text x="420" y="48" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2" fill="#4A5664">HAMBURGO VELHO</text>
+          <circle class="pin-pulse" cx="330" cy="226" r="16" fill="none" stroke="#18C3E0" stroke-width="1.5"/>
+          <path d="M330 232 C318 214 310 204 310 192 A20 20 0 0 1 350 192 C350 204 342 214 330 232 Z" fill="#18C3E0"/>
+          <circle cx="330" cy="192" r="7" fill="#07090C"/>
+          <rect x="356" y="168" width="150" height="40" rx="8" fill="#07090C" stroke="#18C3E0" stroke-opacity=".6"/>
+          <text x="368" y="186" font-family="Sora, sans-serif" font-weight="800" font-size="13" letter-spacing="2" fill="#F4F7FA">KM CENTER</text>
+          <text x="368" y="201" font-family="JetBrains Mono, monospace" font-size="10" fill="#18C3E0">Nº 839</text>
+        </svg>
+        <span class="map-cap"><span>Mapa ilustrativo</span><b>Abrir no Google Maps →</b></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CTA FINAL ============================ -->
+<section class="sec cta-final grid-bg" aria-labelledby="cf-t">
+  <div class="wrap reveal">
+    <p class="eyebrow">Próximo passo</p>
+    <h2 id="cf-t">Traga o carro pro diagnóstico. <em>A gente mostra o que dá pra fazer.</em></h2>
+    <p>Chama no WhatsApp com o modelo do carro ou uma foto do sofá. A resposta vem com valor e horário.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-p" href="https://wa.me/5551991088220" data-wa="Oi! Vi o site da KM Center e quero agendar um diagnóstico.">Chamar no WhatsApp</a>
+      <a class="btn btn-g" href="#montador">Montar meu pacote</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="ftr-brand">
+      <svg class="ftr-logo" viewBox="0 0 200 200" role="img" aria-label="Logo KM Center"><use href="#kmc-logo"/></svg>
+      <p><b>KM Center · Estética Automotiva e Residencial</b>Av. Victor Hugo Kunz, 839 · Hamburgo Velho<br>Novo Hamburgo/RS · 93510-150</p>
+    </div>
+    <div>
+      <h4>Navegue</h4>
+      <ul><li><a href="#servicos">Serviços</a></li><li><a href="#vitrificacao">Vitrificação em corte</a></li><li><a href="#montador">Montador de pacote</a></li><li><a href="#portfolio">Antes e depois</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
+    </div>
+    <div>
+      <h4>Canais</h4>
+      <ul><li><a href="https://wa.me/5551991088220" data-wa="Oi! Vim pelo site da KM Center.">WhatsApp (51) 99108-8220</a></li><li><a href="https://www.instagram.com/kmcenter_/" target="_blank" rel="noopener">Instagram @kmcenter_</a></li><li><a href="https://www.instagram.com/mariodetail_/" target="_blank" rel="noopener">Instagram @mariodetail_</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Victor%20Hugo%20Kunz%2C%20839%20-%20Hamburgo%20Velho%2C%20Novo%20Hamburgo%20-%20RS%2C%2093510-150" target="_blank" rel="noopener">Como chegar</a></li></ul>
+    </div>
+  </div>
+  <div class="wrap ftr-bottom">
+    <p>© 2026 KM Center. Nota e avaliações conforme Google.</p>
+    <p class="avo">Protótipo de demonstração criado pela <strong>AVO Soluções Digitais</strong> · <a href="../whatsapp/index.html">ver demo do atendimento automático</a></p>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/5551991088220" data-wa="Oi! Vim pelo site da KM Center e quero um orçamento." aria-label="Chamar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg>
+  <span>Chamar</span>
+</a>
+
+<!-- sprite: logo KM Center (círculo preto, carro em traço ciano, KMCENTER largo) -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="kmc-logo" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="97" fill="#07090C" stroke="#18C3E0" stroke-opacity=".4" stroke-width="1.5"/>
+    <g transform="translate(14 55) scale(.214)" fill="none" stroke="#18C3E0" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M60 212 C50 200 48 182 56 168 C64 154 96 146 150 140 L236 100 C262 86 300 74 350 70 L470 70 C500 70 522 80 546 98 L590 130 C650 138 700 146 736 160 C752 168 760 184 758 200 L754 212 L672 214 A64 64 0 0 0 548 214 L252 214 A64 64 0 0 0 128 214 Z"/>
+      <path d="M242 120 L288 88 C310 78 334 76 358 76 L462 76 C484 76 502 84 520 98 L548 120 Z"/>
+    </g>
+    <text x="100" y="136" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-weight="800" font-size="25" fill="#F4F7FA" textLength="150" lengthAdjust="spacingAndGlyphs">KMCENTER</text>
+  </symbol>
+</svg>
+
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   DADOS REAIS DA LOJA (conferidos em 09/12/2026)
+   ===================================================================== */
+const LOJA = {
+  nome: 'KM Center',
+  whats: '5551991088220',
+  instaLoja: 'https://www.instagram.com/kmcenter_/',
+  instaMario: 'https://www.instagram.com/mariodetail_/'
+};
+
+/* =====================================================================
+   VALORES DE EXEMPLO: trocar aqui pelos preços e prazos reais da loja.
+   (O demo do atendimento automático usa exatamente estes mesmos números.)
+   ===================================================================== */
+const PRECOS = {
+  portes: {
+    hatch: { rot: 'Hatch / compacto', mult: 1 },
+    sedan: { rot: 'Sedã / SUV compacto', mult: 1.15 },
+    suv:   { rot: 'SUV grande / picape', mult: 1.3 }
+  },
+  combo: { auto: { min: 3, pct: 10 }, resid: { min: 2, pct: 10 } },
+  vitri: [
+    { n: 0, meses: 0,  rep: 1, bri: 1, lav: 1, txt: 'Só o verniz de fábrica: poroso, segura sujeira e perde brilho com sol e lavagens.' },
+    { n: 1, meses: 12, rep: 3, bri: 3, lav: 3, txt: 'Proteção de entrada: boa pra carro de uso diário que é lavado com frequência.' },
+    { n: 2, meses: 24, rep: 4, bri: 4, lav: 4, txt: 'Equilíbrio entre investimento e duração: brilho profundo e dois anos de proteção como referência.' },
+    { n: 3, meses: 36, rep: 4, bri: 4, lav: 4, txt: 'Proteção máxima pra carro novo, de coleção ou que dorme na rua.' }
+  ]
+};
+
+const SERV = {
+  auto: [
+    { id: 'lavagem', cod: 'LD', nome: 'Lavagem detalhada', tipo: 'check', preco: 120, horas: 3, porte: true,
+      desc: 'Lavagem técnica de cima a baixo: rodas, caixas de roda, frisos, emblemas, vidros e soleiras. É o ponto de partida de qualquer tratamento.',
+      curta: 'Rodas, frisos, vidros e soleiras',
+      specs: [['Tempo', '≈ 3 h'], ['Resultado', 'Limpo nos detalhes'], ['Indicado', 'Manutenção e antes de proteger']],
+      msg: 'Oi! Vi o site da KM Center e quero agendar uma lavagem detalhada.' },
+    { id: 'motor', cod: 'MT', nome: 'Lavagem de motor', tipo: 'check', preco: 90, horas: 1, porte: false,
+      desc: 'Limpeza do cofre com proteção das partes elétricas, produto próprio para plásticos e borrachas e acabamento seco, sem resíduo.',
+      curta: 'Cofre limpo, partes elétricas protegidas',
+      specs: [['Tempo', '≈ 1 h'], ['Resultado', 'Cofre limpo e protegido'], ['Indicado', 'Revisão, venda do carro']],
+      msg: 'Oi! Vi o site da KM Center e quero orçamento de lavagem de motor.' },
+    { id: 'chassi', cod: 'CH', nome: 'Lavagem de chassi', tipo: 'check', preco: 110, horas: 1.5, porte: true,
+      desc: 'Lavagem por baixo do carro: barro, areia e resíduo de estrada saem antes de virar corrosão.',
+      curta: 'Barro e areia fora antes de virar ferrugem',
+      specs: [['Tempo', '≈ 1h30'], ['Resultado', 'Assoalho e suspensão limpos'], ['Indicado', 'Estrada de chão, praia, viagem']],
+      msg: 'Oi! Vi o site da KM Center e quero orçamento de lavagem de chassi.' },
+    { id: 'polimento', cod: 'PL', nome: 'Polimento', tipo: 'opts', porte: true,
+      opcoes: [ { id: 'refino', rot: 'Refino · 1 etapa', preco: 450, horas: 8 }, { id: 'corretivo', rot: 'Corretivo · 2 etapas', preco: 750, horas: 16 } ],
+      desc: 'Correção da pintura em etapas: tira riscos finos, hologramas e o aspecto opaco, e devolve profundidade à cor.',
+      curta: 'Tira riscos finos, hologramas e opacidade',
+      specs: [['Tempo', '1 a 2 dias'], ['Etapas', 'Refino ou corretivo'], ['Indicado', 'Pintura riscada ou sem brilho']],
+      msg: 'Oi! Vi o site da KM Center e quero avaliar um polimento.' },
+    { id: 'vitrificacao', cod: 'VT', nome: 'Vitrificação', tipo: 'opts', porte: true, requer: 'polimento',
+      opcoes: [ { id: '1', rot: '1 camada', preco: 700, horas: 6 }, { id: '2', rot: '2 camadas', preco: 1000, horas: 8 }, { id: '3', rot: '3 camadas', preco: 1300, horas: 10 } ],
+      desc: 'Camada cerâmica que se liga ao verniz e protege contra sol, chuva ácida, seiva e lavagens. A água escorre e a sujeira gruda menos.',
+      curta: 'Proteção cerâmica · pede polimento antes',
+      specs: [['Durabilidade', '12, 24 ou 36 meses*'], ['Camadas', '1, 2 ou 3'], ['Pré-requisito', 'Polimento']],
+      msg: 'Oi! Vi o site da KM Center e quero orçamento de vitrificação.' },
+    { id: 'cristalizacao', cod: 'CR', nome: 'Cristalização', tipo: 'check', preco: 250, horas: 3, porte: true,
+      desc: 'Proteção de entrada: realça o brilho e deixa a pintura repelente por alguns meses. Pra quem quer o carro bonito já.',
+      curta: 'Brilho e proteção por alguns meses',
+      specs: [['Tempo', '≈ 3 h'], ['Durabilidade', '≈ 3 a 4 meses*'], ['Indicado', 'Brilho rápido, carro novo']],
+      msg: 'Oi! Vi o site da KM Center e quero orçamento de cristalização.' },
+    { id: 'farois', cod: 'FR', nome: 'Restauração de faróis', tipo: 'check', preco: 180, horas: 1.5, porte: false,
+      desc: 'Lixamento, polimento e proteção das lentes: sai o amarelado, volta a transparência e melhora a iluminação à noite.',
+      curta: 'Tira o amarelado, protege a lente (par)',
+      specs: [['Tempo', '≈ 1h30 (par)'], ['Durabilidade', '≈ 12 meses*'], ['Indicado', 'Lente amarelada ou opaca']],
+      msg: 'Oi! Vi o site da KM Center e quero restaurar os faróis.' },
+    { id: 'interna', cod: 'HI', nome: 'Higienização interna', tipo: 'check', preco: 350, horas: 6, porte: true,
+      desc: 'Bancos, carpetes, teto e portas limpos por extração, com o produto certo pra tecido ou couro. Sai a sujeira e sai o cheiro.',
+      curta: 'Bancos, carpetes e teto por extração',
+      specs: [['Tempo', '≈ 5 a 6 h'], ['Inclui', 'Bancos, carpete, teto, portas'], ['Indicado', 'Manchas, odor, pelo de pet']],
+      msg: 'Oi! Vi o site da KM Center e quero higienizar os bancos do carro.' },
+    { id: 'moto', cod: 'MO', nome: 'Detalhamento de moto', tipo: 'check', preco: 250, horas: 4, porte: false,
+      desc: 'Limpeza técnica, polimento de tanque e carenagens e proteção. Detalhe também tem duas rodas.',
+      curta: 'Tem moto também? Limpeza, polimento e proteção',
+      specs: [['Tempo', '≈ 4 h'], ['Inclui', 'Tanque, carenagens, rodas'], ['Indicado', 'Moto de uso ou de garagem']],
+      msg: 'Oi! Vi o site da KM Center e quero orçamento de detalhamento da minha moto.' }
+  ],
+  resid: [
+    { id: 'sofa', cod: 'SF', nome: 'Higienização de sofá', tipo: 'opts', horas: 2.5,
+      opcoes: [ { id: '2', rot: '2 lugares', preco: 180 }, { id: '3', rot: '3 lugares', preco: 230 }, { id: '4', rot: '4 lugares', preco: 280 }, { id: '5', rot: '5+ / canto', preco: 340 } ],
+      desc: 'Aspiração, pré-tratamento das manchas, extração profunda e secagem controlada. Limpa a espuma, não só a superfície.',
+      curta: 'Extração profunda, por número de lugares',
+      specs: [['Tempo', '≈ 2 a 3 h'], ['Secagem', '≈ 4 a 8 h*'], ['Inclui', 'Assento, encosto e braços']],
+      msg: 'Oi! Vi o site da KM Center e quero higienizar meu sofá.' },
+    { id: 'retratil', cod: 'RT', nome: 'Sofá retrátil ou reclinável', tipo: 'check', preco: 50, horas: .5, addon: true, oculto: true,
+      curta: 'Adicional pelo mecanismo e assento extra' },
+    { id: 'poltrona', cod: 'PT', nome: 'Poltronas', tipo: 'qty', preco: 90, horas: .7, max: 6,
+      desc: 'O mesmo protocolo do sofá, peça por peça: aspiração, pré-tratamento, extração e secagem.',
+      curta: 'Mesmo protocolo do sofá, por peça',
+      specs: [['Tempo', '≈ 40 min por peça'], ['Secagem', '≈ 4 a 6 h*'], ['Indicado', 'Poltrona de sala ou leitura']],
+      msg: 'Oi! Vi o site da KM Center e quero higienizar poltronas.' },
+    { id: 'cadeira', cod: 'CD', nome: 'Cadeiras e bancos estofados', tipo: 'qty', preco: 35, horas: .25, max: 12,
+      desc: 'Cadeiras de jantar, banquetas e bancos estofados: assento e encosto higienizados por extração.',
+      curta: 'Assento e encosto, por unidade',
+      specs: [['Tempo', '≈ 15 min por peça'], ['Secagem', '≈ 2 a 4 h*'], ['Indicado', 'Cadeira de jantar, banqueta']],
+      msg: 'Oi! Vi o site da KM Center e quero higienizar cadeiras e bancos estofados.' },
+    { id: 'manchas', cod: 'MN', nome: 'Manchas difíceis', tipo: 'check', preco: 40, horas: .5, addon: true,
+      desc: 'Pré-tratamento específico por tipo de mancha: café, vinho, gordura, xixi de pet. Se algum pigmento não sair 100%, a gente avisa antes.',
+      curta: 'Café, vinho, gordura, xixi de pet',
+      specs: [['Tempo', '+ 30 min'], ['Resultado', 'Melhora visível*'], ['Indicado', 'Manchas antigas ou de pet']],
+      msg: 'Oi! Vi o site da KM Center e quero tratar manchas no estofado.' }
+  ]
+};
+const ORDEM = {
+  auto: ['lavagem', 'polimento', 'vitrificacao', 'cristalizacao', 'farois', 'motor', 'chassi', 'interna', 'moto'],
+  resid: ['sofa', 'retratil', 'poltrona', 'cadeira', 'manchas']
+};
+
+/* ---------- utilidades ---------- */
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+const brl = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+const wa = t => 'https://wa.me/' + LOJA.whats + '?text=' + encodeURIComponent(t);
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const achar = (m, id) => SERV[m].find(s => s.id === id);
+const pad2 = n => String(n).padStart(2, '0');
+const fmtH = h => { if (h < 1) return Math.round(h * 60) + ' min'; const H = Math.floor(h), M = Math.round((h - H) * 60); return M ? H + 'h' + pad2(M) : H + ' h'; };
+
+/* ---------- links de WhatsApp com mensagem pronta ---------- */
+$$('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
+
+/* ---------- header, menu ---------- */
+const hdr = $('.hdr'), burger = $('.burger');
+const onScroll = () => hdr.classList.toggle('scrolled', window.scrollY > 8);
+window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+function fecharMenu() { hdr.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Abrir menu'); document.body.classList.remove('menu-open'); }
+burger.addEventListener('click', () => {
+  const abrir = !hdr.classList.contains('open');
+  hdr.classList.toggle('open', abrir);
+  burger.setAttribute('aria-expanded', String(abrir));
+  burger.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
+  document.body.classList.toggle('menu-open', abrir);
+});
+$$('#nav a').forEach(a => a.addEventListener('click', fecharMenu));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && hdr.classList.contains('open')) { fecharMenu(); burger.focus(); } });
+window.addEventListener('resize', () => { if (window.innerWidth >= 1100 && hdr.classList.contains('open')) fecharMenu(); });
+
+const navLinks = $$('#nav a[href^="#"]');
+if ('IntersectionObserver' in window) {
+  const mapa = new Map(navLinks.map(a => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver(ents => {
+    ents.forEach(en => {
+      if (!en.isIntersecting) return;
+      navLinks.forEach(a => a.removeAttribute('aria-current'));
+      const a = mapa.get(en.target.id); if (a) a.setAttribute('aria-current', 'true');
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  mapa.forEach((a, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+}
+
+/* ---------- desenho técnico do herói: viewBox recortado no celular ---------- */
+const mqSm = window.matchMedia('(max-width: 640px)');
+function ajustaViewBox() { $$('.bp').forEach(svg => svg.setAttribute('viewBox', mqSm.matches ? svg.dataset.vbSm : svg.dataset.vb)); }
+ajustaViewBox();
+if (mqSm.addEventListener) mqSm.addEventListener('change', ajustaViewBox); else if (mqSm.addListener) mqSm.addListener(ajustaViewBox);
+
+/* ---------- modo Automotivo | Residencial ---------- */
+let modo = 'auto';
+function setModo(m) {
+  if (m !== 'auto' && m !== 'resid') return;
+  const mudou = m !== modo;
+  modo = m;
+  document.body.dataset.mode = m;
+  $$('[data-mode-set]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.modeSet === m)));
+  if (!mudou) return;
+  renderServicos();
+  syncBuilder();
+  const art = $(m === 'auto' ? '.bp-auto' : '.bp-resid');
+  if (art && !reduce) { art.classList.remove('drawing'); art.getBoundingClientRect(); art.classList.add('drawing'); }
+  $('#mode-status').textContent = m === 'auto' ? 'Mostrando serviços automotivos' : 'Mostrando serviços residenciais';
+}
+$$('[data-mode-set]').forEach(b => b.addEventListener('click', () => setModo(b.dataset.modeSet)));
+
+/* ---------- fichas de serviço ---------- */
+function precoMin(s) {
+  if (s.tipo === 'opts') return Math.min.apply(null, s.opcoes.map(o => o.preco));
+  return s.preco;
+}
+function renderServicos() {
+  const lista = SERV[modo].filter(s => !s.oculto), n = lista.length;
+  let html = lista.map((s, i) => {
+    const rotPreco = s.tipo === 'qty' ? 'por peça' : (s.addon ? 'adicional' : 'a partir de');
+    return '<article class="ficha ticks card-in" style="--i:' + i + '">' +
+      '<div class="ficha-top"><span class="ficha-cod">KMC-' + s.cod + '</span><span>' + pad2(i + 1) + '/' + pad2(n) + '</span></div>' +
+      '<h3>' + s.nome + '</h3><p>' + s.desc + '</p>' +
+      '<dl class="specs">' + s.specs.map(sp => '<div><dt>' + sp[0] + '</dt><dd>' + sp[1] + '</dd></div>').join('') + '</dl>' +
+      '<div class="ficha-foot"><span class="preco"><small>' + rotPreco + '</small>' + brl(precoMin(s)) + '<sup>*</sup></span>' +
+      '<a class="link-arrow" href="' + wa(s.msg) + '" target="_blank" rel="noopener">Pedir orçamento</a></div></article>';
+  }).join('');
+  if (modo === 'resid') {
+    html += '<article class="ficha ficha-ponte card-in" style="--i:' + n + '"><div class="ficha-top"><span class="ficha-cod">KMC-HI</span><span>ponte</span></div>' +
+      '<h3>Bancos do carro também?</h3><p>A higienização interna automotiva usa o mesmo método de extração. Dá pra fazer os dois na mesma semana.</p>' +
+      '<button type="button" class="btn btn-g" data-goto-auto>Ver bancada automotiva</button></article>';
+  }
+  $('#serv-grid').innerHTML = html;
+}
+$('#serv-grid').addEventListener('click', e => {
+  if (e.target.closest('[data-goto-auto]')) { setModo('auto'); const b = $('#servicos [data-mode-set="auto"]'); if (b) b.focus(); }
+});
+
+/* ---------- corte técnico da vitrificação ---------- */
+function setCamadas(n) {
+  const d = PRECOS.vitri[n];
+  $$('.cs-layer').forEach((el, i) => el.classList.toggle('on', i < n));
+  $('#cs-pores').style.opacity = n ? '0' : '1';
+  $('#cs-drops').style.transform = 'translateY(' + (-14 * n) + 'px)';
+  const c = [-0.35, 0.2, 0.36, 0.48][n];
+  $$('#cs-drops circle').forEach(ci => {
+    const r = +ci.getAttribute('r'), cy = (200 - r * c).toFixed(1);
+    ci.setAttribute('cy', cy); ci.style.cy = cy + 'px';
+  });
+  $('#cs-meses').textContent = d.meses ? d.meses : '0';
+  $('#cs-meses-u').textContent = d.meses ? 'meses de proteção*' : 'sem proteção extra';
+  [['#m-rep', d.rep], ['#m-bri', d.bri], ['#m-lav', d.lav]].forEach(p => { const el = $(p[0]); el.dataset.v = p[1]; el.setAttribute('aria-label', p[1] + ' de 4'); });
+  $('#cs-txt').textContent = d.txt;
+  const vit = achar('auto', 'vitrificacao'), pol = achar('auto', 'polimento');
+  $('#cs-preco').textContent = n ? brl(vit.opcoes[n - 1].preco + pol.opcoes[0].preco) : '—';
+  $$('[data-cam]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.cam === n)));
+  $('#cs-wa').href = wa(n ? 'Oi! Vi o corte técnico no site da KM Center e quero vitrificação com ' + n + (n > 1 ? ' camadas' : ' camada') + '. Podem avaliar meu carro?' : 'Oi! Vi o site da KM Center e quero entender qual proteção serve pro meu carro.');
+}
+$$('[data-cam]').forEach(b => b.addEventListener('click', () => setCamadas(+b.dataset.cam)));
+
+/* ---------- montador de pacote ---------- */
+const B = {
+  auto: { porte: 'hatch', sel: { lavagem: true, polimento: 'refino', vitrificacao: '2' } },
+  resid: { sel: { sofa: '3', manchas: true } }
+};
+function precoUnit(m, id, opt) {
+  const s = achar(m, id);
+  let p = s.tipo === 'opts' ? s.opcoes.find(o => o.id === opt).preco : s.preco;
+  if (m === 'auto' && s.porte) p *= PRECOS.portes[B.auto.porte].mult;
+  return Math.round(p / 5) * 5;
+}
+function rotuloPreco(chave, m) {
+  const partes = chave.split(':'), s = achar(m, partes[0]), p = precoUnit(m, partes[0], partes[1]);
+  if (s.tipo === 'qty') return brl(p) + '/un.';
+  return s.addon ? '+ ' + brl(p) : brl(p);
+}
+function rowHTML(s) {
+  const head = '<span class="brow-head"><span class="brow-cod">KMC-' + s.cod + '</span><span class="brow-nome" id="bn-' + s.id + '">' + s.nome + '</span></span><span class="brow-desc">' + s.curta + '</span>';
+  if (s.tipo === 'opts') {
+    const btns = ['<button type="button" data-opt="' + s.id + '" data-val="">Não<small>—</small></button>']
+      .concat(s.opcoes.map(o => '<button type="button" data-opt="' + s.id + '" data-val="' + o.id + '">' + o.rot + '<small data-price="' + s.id + ':' + o.id + '"></small></button>')).join('');
+    return '<div class="brow" data-kind="opts" data-id="' + s.id + '"><div class="brow-main">' + head + '</div><div class="seg" role="group" aria-labelledby="bn-' + s.id + '">' + btns + '</div></div>';
+  }
+  if (s.tipo === 'qty') {
+    return '<div class="brow brow-qty" data-kind="qty" data-id="' + s.id + '"><div class="brow-main">' + head + '</div><div class="qty-wrap"><span class="brow-price" data-price="' + s.id + '"></span>' +
+      '<div class="qty" role="group" aria-labelledby="bn-' + s.id + '"><button type="button" data-qty="' + s.id + '" data-d="-1" aria-label="Menos uma unidade">−</button><output data-q="' + s.id + '" aria-live="polite">0</output><button type="button" data-qty="' + s.id + '" data-d="1" aria-label="Mais uma unidade">+</button></div></div></div>';
+  }
+  return '<label class="brow brow-chk' + (s.addon ? ' is-addon' : '') + '" data-kind="chk" data-id="' + s.id + '"><input class="sr-only" type="checkbox" data-chk="' + s.id + '"><span class="chk" aria-hidden="true"></span><span class="brow-main">' + head + '</span><span class="brow-price" data-price="' + s.id + '"></span></label>';
+}
+$('#b-portes').innerHTML = Object.keys(PRECOS.portes).map(k => '<button type="button" data-porte="' + k + '">' + PRECOS.portes[k].rot + '<small>' + (PRECOS.portes[k].mult === 1 ? 'base' : '+' + Math.round((PRECOS.portes[k].mult - 1) * 100) + '%') + '</small></button>').join('');
+$('#bl-auto').innerHTML = ORDEM.auto.map(id => rowHTML(achar('auto', id))).join('');
+$('#bl-resid').innerHTML = ORDEM.resid.map(id => rowHTML(achar('resid', id))).join('');
+
+function regras(m) {
+  const s = B[m].sel, notas = [];
+  if (m === 'auto') {
+    if (s.vitrificacao) {
+      if (!s.polimento) s.polimento = 'refino';
+      notas.push('Vitrificação sela o que estiver na pintura: por isso o polimento vem junto.');
+      if (s.cristalizacao) s.cristalizacao = false;
+    }
+  } else if (!s.sofa && s.retratil) {
+    s.retratil = false;
+  }
+  return notas;
+}
+function calc(m) {
+  const st = B[m], lines = [];
+  let horas = 0;
+  ORDEM[m].forEach(id => {
+    const s = achar(m, id), v = st.sel[id];
+    if (!v) return;
+    let preco, rot, h;
+    if (s.tipo === 'opts') { const o = s.opcoes.find(x => x.id === v); if (!o) return; preco = precoUnit(m, id, v); rot = s.nome + ' · ' + o.rot; h = o.horas || s.horas || 0; }
+    else if (s.tipo === 'qty') { preco = precoUnit(m, id) * v; rot = v + '× ' + s.nome; h = s.horas * v; }
+    else { preco = precoUnit(m, id); rot = s.nome; h = s.horas; }
+    lines.push({ id: id, rot: rot, preco: preco, addon: !!s.addon });
+    horas += h;
+  });
+  const sub = lines.reduce((a, l) => a + l.preco, 0);
+  const nServ = lines.filter(l => !l.addon).length;
+  const regra = PRECOS.combo[m];
+  const desc = nServ >= regra.min ? Math.round(sub * regra.pct / 100) : 0;
+  return { lines: lines, sub: sub, desc: desc, total: sub - desc, horas: horas };
+}
+const totalEl = $('#b-total');
+let totalAtual = 0, tweenId = 0;
+function animaTotal(para) {
+  const de = totalAtual; totalAtual = para;
+  if (reduce || de === para) { totalEl.textContent = brl(para); return; }
+  const id = ++tweenId, t0 = performance.now(), dur = 450;
+  const passo = t => {
+    if (id !== tweenId) return;
+    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    totalEl.textContent = brl(de + (para - de) * e);
+    if (k < 1) requestAnimationFrame(passo);
+  };
+  requestAnimationFrame(passo);
+}
+function syncBuilder() {
+  const m = modo, st = B[m], notas = regras(m), lista = $('#bl-' + m);
+  if (m === 'auto') {
+    $$('[data-porte]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.porte === st.porte)));
+    const nenhum = $('[data-opt="polimento"][data-val=""]', lista);
+    nenhum.disabled = !!st.sel.vitrificacao;
+    const cr = $('[data-chk="cristalizacao"]', lista);
+    cr.disabled = !!st.sel.vitrificacao;
+    cr.closest('.brow').classList.toggle('is-off', cr.disabled);
+    if (cr.disabled) notas.push('Cristalização fica de fora: a vitrificação já protege a pintura.');
+  } else {
+    const rt = $('[data-chk="retratil"]', lista);
+    rt.disabled = !st.sel.sofa;
+    rt.closest('.brow').classList.toggle('is-off', rt.disabled);
+  }
+  $$('[data-opt]', lista).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.val === (st.sel[b.dataset.opt] || ''))));
+  $$('.brow[data-kind="opts"]', lista).forEach(r => r.classList.toggle('is-on', !!st.sel[r.dataset.id]));
+  $$('[data-chk]', lista).forEach(c => { c.checked = !!st.sel[c.dataset.chk]; c.closest('.brow').classList.toggle('is-on', c.checked); });
+  $$('output[data-q]', lista).forEach(o => { const v = st.sel[o.dataset.q] || 0; o.textContent = v; o.closest('.brow').classList.toggle('is-on', v > 0); });
+  $$('[data-price]', lista).forEach(el => { el.textContent = rotuloPreco(el.dataset.price, m); });
+
+  const r = calc(m);
+  $('#b-porte-out').textContent = m === 'auto' ? 'Porte: ' + PRECOS.portes[st.porte].rot : 'Bancada residencial';
+  $('#b-lines').innerHTML = r.lines.length ? r.lines.map(l => '<li><span>' + l.rot + '</span><b>' + brl(l.preco) + '</b></li>').join('') : '<li class="vazio">Escolha ao menos um serviço.</li>';
+  $('#b-sub').textContent = brl(r.sub);
+  $('#b-desc-rot').textContent = 'Combo ' + PRECOS.combo[m].min + '+ serviços (−' + PRECOS.combo[m].pct + '%)';
+  $('#b-desc').textContent = r.desc ? '− ' + brl(r.desc) : 'não se aplica';
+  animaTotal(r.total);
+  let tempo = '';
+  if (r.horas) tempo = m === 'auto'
+    ? (r.horas <= 8 ? '≈ ' + fmtH(r.horas) + ' de bancada · sai no mesmo dia' : '≈ ' + Math.ceil(r.horas / 8) + ' dias de bancada · o carro fica na loja')
+    : '≈ ' + fmtH(r.horas) + ' de trabalho + secagem de 4 a 8 h';
+  $('#b-time').textContent = tempo;
+  const nota = $('#b-note'); nota.textContent = notas.join(' '); nota.hidden = !notas.length;
+  const btn = $('#b-wa');
+  if (r.lines.length) {
+    const cab = m === 'auto' ? 'Porte: ' + PRECOS.portes[st.porte].rot + '\n' : 'Residencial\n';
+    const txt = 'Oi! Montei um pacote no site da KM Center:\n' + cab + r.lines.map(l => '• ' + l.rot + ': ' + brl(l.preco)).join('\n') +
+      (r.desc ? '\nDesconto combo: −' + brl(r.desc) : '') + '\nTotal estimado no site: ' + brl(r.total) + '\nPodem confirmar o valor e um horário?';
+    btn.href = wa(txt); btn.classList.remove('is-disabled'); btn.removeAttribute('aria-disabled');
+  } else {
+    btn.href = wa('Oi! Vim pelo site da KM Center e quero um orçamento.'); btn.classList.add('is-disabled'); btn.setAttribute('aria-disabled', 'true');
+  }
+}
+const builder = $('#builder');
+builder.addEventListener('click', e => {
+  const opt = e.target.closest('[data-opt]');
+  if (opt) { if (opt.disabled) return; const st = B[modo].sel; if (opt.dataset.val) st[opt.dataset.opt] = opt.dataset.val; else delete st[opt.dataset.opt]; syncBuilder(); return; }
+  const q = e.target.closest('[data-qty]');
+  if (q) { const id = q.dataset.qty, s = achar(modo, id), st = B[modo].sel; st[id] = Math.max(0, Math.min(s.max, (st[id] || 0) + Number(q.dataset.d))); syncBuilder(); return; }
+  const p = e.target.closest('[data-porte]');
+  if (p) { B.auto.porte = p.dataset.porte; syncBuilder(); }
+});
+builder.addEventListener('change', e => {
+  const c = e.target.closest('[data-chk]');
+  if (c) { B[modo].sel[c.dataset.chk] = c.checked; syncBuilder(); }
+});
+$('#b-reset').addEventListener('click', () => { B[modo].sel = {}; syncBuilder(); });
+
+/* ---------- comparador antes/depois ---------- */
+const ba = $('#ba'), baRange = $('#ba-range');
+const legendas = {
+  pintura: 'Pintura: hologramas e riscos finos × polimento + vitrificação',
+  farol: 'Faróis: lente amarelada e opaca × restauração com proteção',
+  sofa: 'Sofá: manchas e encardido × higienização por extração'
+};
+function setPos(p) {
+  p = Math.max(0, Math.min(100, p));
+  ba.style.setProperty('--pos', p + '%');
+  baRange.value = Math.round(p);
+  baRange.setAttribute('aria-valuetext', 'Divisória em ' + Math.round(p) + '%: ' + Math.round(p) + '% antes, ' + (100 - Math.round(p)) + '% depois');
+}
+let arrastando = false;
+const posDoEvento = e => { const r = ba.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
+ba.addEventListener('pointerdown', e => { if (e.button !== 0) return; arrastando = true; try { ba.setPointerCapture(e.pointerId); } catch (err) {} setPos(posDoEvento(e)); });
+ba.addEventListener('pointermove', e => { if (arrastando) setPos(posDoEvento(e)); });
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => ba.addEventListener(t, () => { arrastando = false; }));
+baRange.addEventListener('input', () => setPos(+baRange.value));
+baRange.addEventListener('focus', () => ba.classList.add('focus'));
+baRange.addEventListener('blur', () => ba.classList.remove('focus'));
+$$('[data-subj]').forEach(b => b.addEventListener('click', () => {
+  ba.dataset.subject = b.dataset.subj;
+  $$('[data-subj]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  $('#ba-cap-s').textContent = legendas[b.dataset.subj];
+}));
+setPos(50);
+if (!reduce && 'IntersectionObserver' in window) {
+  const ioBa = new IntersectionObserver(ents => {
+    if (!ents[0].isIntersecting) return;
+    ioBa.disconnect();
+    const t0 = performance.now(), dur = 1800;
+    const passo = t => {
+      if (arrastando) return;
+      const k = Math.min(1, (t - t0) / dur);
+      setPos(50 + Math.sin(k * Math.PI * 2) * 22 * (1 - k));
+      if (k < 1) requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  }, { threshold: .5 });
+  ioBa.observe(ba);
+}
+
+/* ---------- texturas geradas (riscos, hologramas, gotas, trincas) ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs) { const n = document.createElementNS(NS, tag); Object.keys(attrs).forEach(k => n.setAttribute(k, attrs[k])); return n; }
+function rng(seed) { let s = seed % 2147483647; if (s <= 0) s += 2147483646; return () => { s = s * 16807 % 2147483647; return (s - 1) / 2147483646; }; }
+(function texturas() {
+  const f = v => v.toFixed(1);
+  const sw = $('#pa-swirls');
+  if (sw) {
+    const R = rng(7);
+    for (let i = 0; i < 150; i++) {
+      const cx = 390 + (R() - .5) * 120, cy = 165 + (R() - .5) * 80, r = 18 + R() * 260, a0 = R() * Math.PI * 2, a1 = a0 + .25 + R() * .9;
+      sw.appendChild(el('path', { d: 'M' + f(cx + r * Math.cos(a0)) + ' ' + f(cy + r * Math.sin(a0)) + ' A' + f(r) + ' ' + f(r) + ' 0 0 1 ' + f(cx + r * Math.cos(a1)) + ' ' + f(cy + r * Math.sin(a1)), 'stroke-opacity': (.05 + R() * .16).toFixed(2), 'stroke-width': (.5 + R() * .9).toFixed(2) }));
+    }
+    for (let i = 0; i < 24; i++) {
+      const x = R() * 800, y = R() * 450, a = R() * Math.PI, l = 60 + R() * 200;
+      sw.appendChild(el('path', { d: 'M' + f(x) + ' ' + f(y) + ' l' + f(Math.cos(a) * l) + ' ' + f(Math.sin(a) * l), 'stroke-opacity': (.08 + R() * .18).toFixed(2), 'stroke-width': (.4 + R() * .6).toFixed(2) }));
+    }
+  }
+  const sp = $('#pa-spots');
+  if (sp) {
+    const R = rng(11);
+    for (let i = 0; i < 26; i++) sp.appendChild(el('circle', { cx: f(R() * 800), cy: f(R() * 450), r: f(4 + R() * 12), fill: 'none', stroke: '#E9E2D0', 'stroke-opacity': (.08 + R() * .12).toFixed(2), 'stroke-width': '1.2' }));
+    for (let i = 0; i < 170; i++) sp.appendChild(el('circle', { cx: f(R() * 800), cy: f(R() * 450), r: f(.6 + R() * 1.2), fill: '#C9BFA8', 'fill-opacity': (.15 + R() * .35).toFixed(2) }));
+  }
+  const bd = $('#pd-beads');
+  if (bd) {
+    const R = rng(21);
+    for (let i = 0; i < 30; i++) {
+      const x = 30 + R() * 740, y = 30 + R() * 390, r = 3 + R() * 9;
+      bd.appendChild(el('circle', { cx: f(x), cy: f(y + r * .25), r: f(r * 1.05), fill: '#000', 'fill-opacity': '.45' }));
+      bd.appendChild(el('circle', { cx: f(x), cy: f(y), r: f(r), fill: '#071521', stroke: '#8BEAF7', 'stroke-opacity': '.5', 'stroke-width': '1' }));
+      bd.appendChild(el('ellipse', { cx: f(x - r * .35), cy: f(y - r * .38), rx: f(r * .32), ry: f(r * .2), fill: '#fff', 'fill-opacity': '.85' }));
+    }
+  }
+  const ck = $('#fa-cracks');
+  if (ck) {
+    const R = rng(5);
+    for (let i = 0; i < 120; i++) {
+      const x = 120 + R() * 590, y = 110 + R() * 195, a = R() * Math.PI, l = 6 + R() * 22, b = a + (R() - .5) * 1.4, l2 = 4 + R() * 14;
+      ck.appendChild(el('path', { d: 'M' + f(x) + ' ' + f(y) + ' l' + f(Math.cos(a) * l) + ' ' + f(Math.sin(a) * l) + ' l' + f(Math.cos(b) * l2) + ' ' + f(Math.sin(b) * l2), 'stroke-opacity': (.22 + R() * .3).toFixed(2), 'stroke-width': (.5 + R() * .6).toFixed(2) }));
+    }
+  }
+})();
+
+/* ---------- portfólio: destaques do Instagram (slots de foto) ---------- */
+const DESTAQUES = [
+  ['Vitrificação', '<path d="M6 30h36M6 24h36" stroke-dasharray="2 3"/><circle cx="16" cy="18" r="5"/><circle cx="31" cy="16" r="7"/>'],
+  ['Polimento', '<circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="7"/><path d="M24 10v-4M24 42v-4M10 24H6M42 24h-4"/>'],
+  ['Cristalização', '<path d="M24 6l6 12 12 6-12 6-6 12-6-12-12-6 12-6z"/>'],
+  ['Faróis', '<path d="M8 30c2-10 12-16 26-16 4 0 6 4 4 8-3 6-12 10-24 10-4 0-7-1-6-2z"/><path d="M40 18l4-2M41 24h4M40 30l4 2"/>'],
+  ['Motor', '<rect x="10" y="16" width="26" height="18" rx="2"/><path d="M16 16v-5h12v5M36 22h5v8h-5M10 22H6v8h4"/>'],
+  ['Motos', '<circle cx="12" cy="32" r="6"/><circle cx="36" cy="32" r="6"/><path d="M12 32l8-12h8l8 12M26 20l-2-6h-4"/>'],
+  ['Bancos', '<path d="M16 8h10c2 0 3 1 3 3l-2 16H15l-2-16c0-2 1-3 3-3z"/><path d="M13 27h18l3 9H12z"/>'],
+  ['Sofá', '<path d="M10 22v-6a3 3 0 0 1 3-3h22a3 3 0 0 1 3 3v6"/><path d="M6 25a3 3 0 0 1 6 0v3h24v-3a3 3 0 0 1 6 0v8H6z"/><path d="M10 33v4M38 33v4"/>'],
+  ['Feedback', '<path d="M8 10h32v20H22l-8 7v-7H8z"/><path d="M16 20h16M16 25h10"/>']
+];
+$('#pf-grid').innerHTML = DESTAQUES.map((d, i) =>
+  '<a class="pf ticks" href="' + LOJA.instaMario + '" target="_blank" rel="noopener" aria-label="' + d[0] + ': ver destaque no Instagram @mariodetail_">' +
+  '<span class="pf-n">SLOT ' + pad2(i + 1) + '</span>' +
+  '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d[1] + '</svg>' +
+  '<span class="pf-t">' + d[0] + '<small>foto real aqui</small></span></a>').join('');
+
+/* ---------- entrada das seções ---------- */
+const revs = $$('.reveal');
+if (reduce || !('IntersectionObserver' in window)) revs.forEach(r => r.classList.add('in'));
+else {
+  const ro = new IntersectionObserver(ents => ents.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); ro.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .06 });
+  revs.forEach(r => ro.observe(r));
+}
+
+/* ---------- estado inicial ---------- */
+renderServicos();
+syncBuilder();
+setCamadas(2);
+$('#mode-status').textContent = 'Mostrando serviços automotivos';
+})();
+</script>
+</body>
+</html>
