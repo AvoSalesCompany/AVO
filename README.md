@@ -14,5 +14,5 @@ Site oficial da AVO Soluções Digitais.
 ## Atenção antes de publicar
 
 Os protótipos usam o nome e os dados públicos de empresas reais que ainda não contrataram a AVO.
-Eles não têm link no site institucional e estão fora dos buscadores. Antes de deixar `/prototipos/`
+O site institucional tem o link "Protótipos" no menu e no rodapé, e a pasta está fora dos buscadores. Antes de deixar `/prototipos/`
 acessível ao público, combine com cada loja, ou publique só o site institucional.
