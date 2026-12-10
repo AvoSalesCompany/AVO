@@ -87,6 +87,38 @@ main{padding:44px 0 72px}
 .badge[data-s="fazendo"]{background:#FFF1D6;color:#7A4A0B}
 .prog[data-s="feito"] .bar i{background:linear-gradient(90deg,#3FAE6A,#1F8F4E)}
 @media (max-width:560px){.summary{grid-template-columns:1fr}}
+/* Pop-up do LEIA-ME */
+.readme{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:4px 0;font:600 14.5px/1.3 var(--font,"Jost"),system-ui,sans-serif;color:var(--copper-deep);text-decoration:none;cursor:pointer}
+.readme::before{content:"";width:18px;height:18px;flex:none;border-radius:6px;background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239A5E28' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M12 8h.01M11 12h1v5h1'/%3E%3C/svg%3E") center/14px no-repeat;border:1px solid var(--line)}
+.readme:hover{text-decoration:underline;text-underline-offset:3px}
+dialog.modal{width:min(780px,calc(100% - 24px));max-height:min(88vh,900px);padding:0;border:0;border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 40px 90px -30px rgba(28,25,21,.65);overflow:hidden}
+dialog.modal[open]{display:flex;flex-direction:column;animation:modalIn .28s ease both}
+dialog.modal::backdrop{background:rgba(28,25,21,.62);backdrop-filter:blur(4px)}
+@keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.modal__head{position:relative;padding:26px 64px 22px 28px;background:var(--espresso);color:var(--cream)}
+.modal__head::after{content:"";position:absolute;inset:auto 0 0;height:5px;background:var(--c,linear-gradient(90deg,var(--bronze),var(--copper)))}
+.modal__eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#D08B4A}
+.modal__head h2{margin:8px 0 0;font-size:clamp(22px,3.6vw,30px);font-weight:500;line-height:1.15}
+.modal__close{position:absolute;top:18px;right:18px;width:40px;height:40px;border-radius:12px;border:1px solid rgba(224,218,186,.25);background:transparent;color:var(--sand);font-size:24px;line-height:1;cursor:pointer}
+.modal__close:hover{background:rgba(224,218,186,.12)}
+.modal__body{padding:22px 28px 30px;overflow:auto;font-size:16px;line-height:1.65;color:var(--ink-soft)}
+.md h2{margin:26px 0 10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--copper-deep);display:flex;align-items:center;gap:10px}
+.md h2::before{content:"";width:22px;height:2px;border-radius:2px;background:currentColor}
+.md h2:first-child{margin-top:4px}
+.md h3{margin:18px 0 6px;font-size:17px;color:var(--ink)}
+.md p{margin:0 0 12px}
+.md ul,.md ol{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:8px}
+.md li{position:relative;padding:12px 14px 12px 40px;background:var(--cream);border:1px solid var(--line);border-radius:14px}
+.md ul>li::before{content:"";position:absolute;left:16px;top:21px;width:8px;height:8px;border-radius:50%;background:var(--copper)}
+.md ol{counter-reset:passo}
+.md ol>li{counter-increment:passo}
+.md ol>li::before{content:counter(passo);position:absolute;left:10px;top:11px;width:22px;height:22px;border-radius:50%;background:var(--copper-deep);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.md strong{color:var(--ink)}
+.md code{font-family:ui-monospace,Consolas,monospace;font-size:.86em;background:#F1ECDD;border:1px solid var(--line);border-radius:7px;padding:1px 6px;color:var(--ink);word-break:break-word}
+.md a{color:var(--copper-deep)}
+.md .aviso{padding:18px;border-radius:14px;background:var(--cream);text-align:center}
+@media (max-width:520px){.modal__head{padding:22px 58px 18px 20px}.modal__body{padding:18px 18px 24px}.md li{padding-left:36px}}
+@media (prefers-reduced-motion:reduce){dialog.modal[open]{animation:none}}
 .out{margin-top:36px;padding:22px 24px;border-radius:var(--radius);border:1px dashed rgba(38,34,28,.25);color:var(--ink-soft)}
 .out strong{color:var(--ink)}
 footer{padding:28px 0 40px;color:var(--stone);font-size:14px;border-top:1px solid var(--line)}
@@ -152,7 +184,7 @@ footer{padding:28px 0 40px;color:var(--stone);font-size:14px;border-top:1px soli
         <a class="btn btn--wa" data-check href="01-lavagem-jr/whatsapp/"><span class="ico"><svg><use href="#i-chat"/></svg>Entrar na demo do WhatsApp</span><svg><use href="#i-arrow"/></svg></a>
         <a class="btn btn--sys" data-check href="01-lavagem-jr/sistema/"><span class="ico"><svg><use href="#i-panel"/></svg>Entrar no sistema da loja</span><svg><use href="#i-arrow"/></svg></a>
       </div>
-      <a class="readme" href="01-lavagem-jr/LEIA-ME.md">LEIA-ME</a>
+      <a class="readme" href="01-lavagem-jr/LEIA-ME.md">Ver o que foi feito (LEIA-ME)</a>
     </article>
 
     <article class="card" style="--c:linear-gradient(135deg,#F7B733,#F0661A)">
@@ -171,7 +203,7 @@ footer{padding:28px 0 40px;color:var(--stone);font-size:14px;border-top:1px soli
         <a class="btn btn--wa" data-check href="02-lave-no-forte/whatsapp/"><span class="ico"><svg><use href="#i-chat"/></svg>Entrar na demo do WhatsApp</span><svg><use href="#i-arrow"/></svg></a>
         <a class="btn btn--sys" data-check href="02-lave-no-forte/sistema/"><span class="ico"><svg><use href="#i-panel"/></svg>Entrar no sistema da loja</span><svg><use href="#i-arrow"/></svg></a>
       </div>
-      <a class="readme" href="02-lave-no-forte/LEIA-ME.md">LEIA-ME</a>
+      <a class="readme" href="02-lave-no-forte/LEIA-ME.md">Ver o que foi feito (LEIA-ME)</a>
     </article>
 
     <article class="card" style="--c:#1F8BFF">
@@ -190,7 +222,7 @@ footer{padding:28px 0 40px;color:var(--stone);font-size:14px;border-top:1px soli
         <a class="btn btn--wa" data-check href="03-lavagem-da-familia/whatsapp/"><span class="ico"><svg><use href="#i-chat"/></svg>Entrar na demo do WhatsApp</span><svg><use href="#i-arrow"/></svg></a>
         <a class="btn btn--sys" data-check href="03-lavagem-da-familia/sistema/"><span class="ico"><svg><use href="#i-panel"/></svg>Entrar no sistema da loja</span><svg><use href="#i-arrow"/></svg></a>
       </div>
-      <a class="readme" href="03-lavagem-da-familia/LEIA-ME.md">LEIA-ME</a>
+      <a class="readme" href="03-lavagem-da-familia/LEIA-ME.md">Ver o que foi feito (LEIA-ME)</a>
     </article>
 
     <article class="card" style="--c:#D3152A">
@@ -209,7 +241,7 @@ footer{padding:28px 0 40px;color:var(--stone);font-size:14px;border-top:1px soli
         <a class="btn btn--wa" data-check href="04-map-personal-car/whatsapp/"><span class="ico"><svg><use href="#i-chat"/></svg>Entrar na demo do WhatsApp</span><svg><use href="#i-arrow"/></svg></a>
         <a class="btn btn--sys" data-check href="04-map-personal-car/sistema/"><span class="ico"><svg><use href="#i-panel"/></svg>Entrar no sistema da loja</span><svg><use href="#i-arrow"/></svg></a>
       </div>
-      <a class="readme" href="04-map-personal-car/LEIA-ME.md">LEIA-ME</a>
+      <a class="readme" href="04-map-personal-car/LEIA-ME.md">Ver o que foi feito (LEIA-ME)</a>
     </article>
 
     <article class="card" style="--c:#E3262E">
@@ -228,7 +260,7 @@ footer{padding:28px 0 40px;color:var(--stone);font-size:14px;border-top:1px soli
         <a class="btn btn--wa" data-check href="05-auto-limpo/whatsapp/"><span class="ico"><svg><use href="#i-chat"/></svg>Entrar na demo do WhatsApp</span><svg><use href="#i-arrow"/></svg></a>
         <a class="btn btn--sys" data-check href="05-auto-limpo/sistema/"><span class="ico"><svg><use href="#i-panel"/></svg>Entrar no sistema da loja</span><svg><use href="#i-arrow"/></svg></a>
       </div>
-      <a class="readme" href="05-auto-limpo/LEIA-ME.md">LEIA-ME</a>
+      <a class="readme" href="05-auto-limpo/LEIA-ME.md">Ver o que foi feito (LEIA-ME)</a>
     </article>
 
     <article class="card" style="--c:#E10600">
@@ -247,7 +279,7 @@ footer{padding:28px 0 40px;color:var(--stone);font-size:14px;border-top:1px soli
         <a class="btn btn--wa" data-check href="06-jan-car/whatsapp/"><span class="ico"><svg><use href="#i-chat"/></svg>Entrar na demo do WhatsApp</span><svg><use href="#i-arrow"/></svg></a>
         <a class="btn btn--sys" data-check href="06-jan-car/sistema/"><span class="ico"><svg><use href="#i-panel"/></svg>Entrar no sistema da loja</span><svg><use href="#i-arrow"/></svg></a>
       </div>
-      <a class="readme" href="06-jan-car/LEIA-ME.md">LEIA-ME</a>
+      <a class="readme" href="06-jan-car/LEIA-ME.md">Ver o que foi feito (LEIA-ME)</a>
     </article>
 
     <article class="card" style="--c:#0E8FA6">
@@ -266,13 +298,22 @@ footer{padding:28px 0 40px;color:var(--stone);font-size:14px;border-top:1px soli
         <a class="btn btn--wa" data-check href="07-km-center/whatsapp/"><span class="ico"><svg><use href="#i-chat"/></svg>Entrar na demo do WhatsApp</span><svg><use href="#i-arrow"/></svg></a>
         <a class="btn btn--sys" data-check href="07-km-center/sistema/"><span class="ico"><svg><use href="#i-panel"/></svg>Entrar no sistema da loja</span><svg><use href="#i-arrow"/></svg></a>
       </div>
-      <a class="readme" href="07-km-center/LEIA-ME.md">LEIA-ME</a>
+      <a class="readme" href="07-km-center/LEIA-ME.md">Ver o que foi feito (LEIA-ME)</a>
     </article>
 
   </div>
 
   <div class="out"><strong>Fora desta rodada: Stopbox.</strong> Já tem site completo (stopboxpoa.com.br). O único problema é a ficha do Google, que aponta para um Instagram antigo fora do ar.</div>
 </main>
+
+<dialog class="modal" id="leiame" aria-labelledby="leiame-titulo">
+  <div class="modal__head">
+    <div class="modal__eyebrow">LEIA-ME · o que foi feito</div>
+    <h2 id="leiame-titulo">Loja</h2>
+    <button class="modal__close" type="button" aria-label="Fechar">&times;</button>
+  </div>
+  <div class="modal__body md" id="leiame-corpo"></div>
+</dialog>
 
 <footer>
   <div class="wrap">Uso interno da AVO Soluções Digitais. Os protótipos não são sites oficiais das lojas.</div>
@@ -302,6 +343,55 @@ footer{padding:28px 0 40px;color:var(--stone);font-size:14px;border-top:1px soli
     document.getElementById('n-fazendo').textContent = n.fazendo;
     document.getElementById('n-afazer').textContent = n.afazer;
   }
+  /* ---------- LEIA-ME em pop-up ---------- */
+  var dlg = document.getElementById('leiame'), corpo = document.getElementById('leiame-corpo');
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function inline(s){
+    return esc(s)
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/(^|[\s(])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>')
+      .replace(/\[([^\]]+)\]\(((?:https?:\/\/|\.{0,2}\/|#)[^)\s]*)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  }
+  function md(src){
+    var out = [], lista = null, par = [];
+    function fecharPar(){ if (par.length) { out.push('<p>' + inline(par.join(' ')) + '</p>'); par = []; } }
+    function fecharLista(){ if (lista) { out.push('</' + lista + '>'); lista = null; } }
+    src.replace(/\r/g,'').split('\n').forEach(function(l){
+      var m;
+      if (!l.trim()) { fecharPar(); fecharLista(); return; }
+      if ((m = l.match(/^(#{1,3})\s+(.*)$/))) { fecharPar(); fecharLista(); var n = m[1].length; out.push(n === 1 ? '<h1 hidden>' + inline(m[2]) + '</h1>' : '<h' + n + '>' + inline(m[2]) + '</h' + n + '>'); return; }
+      if ((m = l.match(/^\s*[-*]\s+(.*)$/))) { fecharPar(); if (lista !== 'ul') { fecharLista(); out.push('<ul>'); lista = 'ul'; } out.push('<li>' + inline(m[1]) + '</li>'); return; }
+      if ((m = l.match(/^\s*\d+[.)]\s+(.*)$/))) { fecharPar(); if (lista !== 'ol') { fecharLista(); out.push('<ol>'); lista = 'ol'; } out.push('<li>' + inline(m[1]) + '</li>'); return; }
+      if (lista && /^\s{2,}\S/.test(l)) { out[out.length-1] = out[out.length-1].replace(/<\/li>$/, ' ' + inline(l.trim()) + '</li>'); return; }
+      fecharLista(); par.push(l.trim());
+    });
+    fecharPar(); fecharLista();
+    return out.join('\n');
+  }
+  function abrirLeiaMe(a){
+    var card = a.closest('.card');
+    document.getElementById('leiame-titulo').textContent = card ? card.querySelector('h2').textContent : 'LEIA-ME';
+    dlg.style.setProperty('--c', card ? getComputedStyle(card).getPropertyValue('--c') : '');
+    corpo.innerHTML = '<p class="aviso">Carregando…</p>';
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+    corpo.scrollTop = 0;
+    fetch(a.getAttribute('href'), {cache:'no-store'}).then(function(r){
+      if (!r.ok) throw new Error(r.status);
+      return r.text();
+    }).then(function(t){ corpo.innerHTML = md(t); })
+      .catch(function(e){
+        corpo.innerHTML = String(e.message) === '404'
+          ? '<p class="aviso"><strong>Ainda em produção.</strong><br>O LEIA-ME desta loja aparece aqui assim que ela ficar pronta.</p>'
+          : '<p class="aviso">Não deu para carregar o LEIA-ME aqui. Abra esta página pelo site (servidor) para ver.</p>';
+      });
+  }
+  document.querySelectorAll('a.readme').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); abrirLeiaMe(a); });
+  });
+  dlg.querySelector('.modal__close').addEventListener('click', function(){ dlg.close ? dlg.close() : dlg.removeAttribute('open'); });
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
+
   cards.forEach(function(c){ pintar(c, +c.querySelector('.prog').dataset.snapshot || 0); });
   resumo();
   if (!/^https?:$/.test(location.protocol)) return;
