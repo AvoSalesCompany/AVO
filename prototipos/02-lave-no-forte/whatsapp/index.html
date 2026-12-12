@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forte · Atendimento automático do Lave No Forte (demonstração)</title>
+<meta name="description" content="Demonstração do atendimento automático do Lave No Forte: o Forte agenda lavagem com horário livre, passa preço, endereço e pagamento e chama a equipe quando o cliente pede. Protótipo da AVO Soluções Digitais.">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23F0661A'/%3E%3Cstop offset='1' stop-color='%23F7B733'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='31' fill='%230A0A0A'/%3E%3Cpath d='M13 45C17 27 33 17 54 11C44 19 39 26 37 33C43 28 49 27 56 28C46 35 39 43 28 49C21 52 15 51 13 45Z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,800&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   LAVE NO FORTE — demo do atendimento automático "Forte" (protótipo AVO Soluções Digitais)
+   Conceito: "BOX DE TELEMETRIA". A conversa é o carro na pista; ao lado, o muro
+   dos boxes (pit wall) mostra ao vivo o que o robô entendeu, os dados coletados
+   e a agenda dos boxes acendendo em fogo quando o Forte fecha um horário.
+   Bandeira quadriculada, LEDs de status e a chama dourado→laranja da logo.
+   Tipografia: Anton (títulos condensados) + Barlow (texto), as mesmas da landing.
+   Paleta: preto #0A0A0A · carvão #121212 · grafite #1C1C1C · aço #2A2A2A
+           dourado #F7B733 · laranja #F0661A · brasa #FF8A3D · LED #4ADE80
+           texto #F3EFE8 · suave #B8B2A7 · apagado #8F897F
+   ===================================================================== */
+:root{
+  --preto:#0A0A0A; --carvao:#121212; --grafite:#1C1C1C; --aco:#2A2A2A;
+  --ouro:#F7B733; --laranja:#F0661A; --brasa:#FF8A3D; --led:#4ADE80;
+  --branco:#FFFFFF; --texto:#F3EFE8; --suave:#B8B2A7; --apagado:#8F897F;
+  --linha:rgba(255,255,255,.09); --linha-forte:rgba(247,183,51,.35);
+  --fogo:linear-gradient(100deg,#F7B733 0%,#F5962A 48%,#F0661A 100%);
+  --brilho:0 0 0 1px rgba(247,183,51,.35),0 14px 44px -12px rgba(240,102,26,.6);
+  --titulo:'Anton',Impact,'Arial Narrow Bold',sans-serif;
+  --texto-f:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --max:1360px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--preto);color:var(--texto);font:500 1rem/1.5 var(--texto-f);overflow-x:hidden;
+  background-image:radial-gradient(1000px 520px at 78% -8%,rgba(240,102,26,.16),transparent 60%),radial-gradient(800px 480px at -10% 40%,rgba(247,183,51,.06),transparent 60%)}
+svg{display:block}
+a{color:var(--ouro);text-underline-offset:3px}
+a:hover{color:var(--brasa)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px;border-radius:6px}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.pular{position:fixed;left:12px;top:-80px;z-index:200;background:var(--ouro);color:#000;padding:10px 16px;font-weight:800;border-radius:8px;text-decoration:none;transition:top .2s}
+.pular:focus{top:12px;color:#000}
+.envelope{width:100%;max-width:var(--max);margin:0 auto;padding:0 16px}
+.fogo-txt{background:var(--fogo);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* faixa de demonstração + topo */
+.faixa-demo{background:#000;color:var(--suave);font-size:.78rem;text-align:center;padding:7px 14px;border-bottom:1px solid transparent;border-image:var(--fogo) 1}
+.faixa-demo strong{color:#0A0A0A;background:var(--fogo);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.66rem;padding:3px 8px;border-radius:4px;margin-right:8px}
+.faixa-demo a{color:var(--texto)}
+.topo .envelope{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:14px;padding-bottom:14px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--branco)}
+.marca svg{width:40px;height:40px;filter:drop-shadow(0 0 10px rgba(240,102,26,.45))}
+.marca b{font:400 1.3rem/1 var(--titulo);letter-spacing:.04em;text-transform:uppercase}
+.marca small{display:block;font:700 .58rem/1 var(--texto-f);letter-spacing:.24em;color:var(--ouro);text-transform:uppercase;margin-top:4px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.nav a{font-size:.82rem;font-weight:700;color:var(--texto);text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid var(--linha)}
+.nav a:hover{border-color:var(--ouro);color:var(--branco)}
+
+/* abertura */
+.abertura{position:relative;padding-top:18px;padding-bottom:8px}
+.abertura::before{content:"";position:absolute;right:16px;top:10px;width:180px;height:84px;opacity:.07;pointer-events:none;
+  background:repeating-conic-gradient(#fff 0 25%,transparent 0 50%) 0 0/14px 14px;-webkit-mask:linear-gradient(90deg,transparent,#000);mask:linear-gradient(90deg,transparent,#000)}
+.olho{display:inline-flex;align-items:center;gap:10px;font:800 .74rem/1 var(--texto-f);letter-spacing:.24em;text-transform:uppercase;color:var(--ouro);margin:0 0 12px}
+.olho::before{content:"";width:24px;height:3px;background:var(--fogo);transform:skewX(-30deg)}
+h1,h2{font-family:var(--titulo);font-weight:400;text-transform:uppercase;margin:0;line-height:.95;color:var(--branco)}
+h1{font-size:clamp(2.3rem,8.6vw,4.6rem);font-style:italic;max-width:16ch}
+h2{font-size:1.6rem;font-style:italic;letter-spacing:.01em}
+.lead{color:var(--suave);font-size:1.04rem;max-width:68ch;margin:14px 0 0}
+.aviso{display:flex;gap:12px;align-items:flex-start;max-width:860px;margin:18px 0 0;padding:12px 14px;border-radius:12px;background:#111;border:1px solid var(--linha);border-left:3px solid var(--ouro);font-size:.9rem;color:var(--suave)}
+.aviso svg{width:20px;height:20px;flex:none;color:var(--ouro);margin-top:1px}
+.aviso b{color:var(--texto)}
+
+/* abas (celular) */
+.abas{position:sticky;top:0;z-index:30;display:flex;gap:6px;padding:10px 16px;margin-top:16px;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.abas button{flex:1;position:relative;min-height:42px;border-radius:10px;border:1px solid var(--linha);background:#121212;font-weight:700;font-size:.88rem;cursor:pointer;color:var(--suave)}
+.abas button[aria-selected="true"]{color:#0A0A0A;background:var(--fogo);border-color:transparent}
+.abas .ponto{position:absolute;top:7px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--led);box-shadow:0 0 8px var(--led)}
+
+/* palco */
+.palco{display:grid;gap:22px;padding-top:18px;padding-bottom:44px;align-items:start}
+.palco>*{display:none;min-width:0}
+.palco[data-aba="conversa"] .fone-wrap,.palco[data-aba="bastidores"] .bastidores,.palco[data-aba="cenarios"] .cenarios{display:block}
+@media (min-width:900px){
+  .abas{display:none}
+  .palco>*{display:block}
+  .palco{grid-template-columns:minmax(340px,400px) 1fr;padding-top:26px}
+  .cenarios{grid-column:1/-1}
+  .lista-cen{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+}
+@media (min-width:1240px){
+  .palco{grid-template-columns:250px 392px 1fr}
+  .cenarios{grid-column:auto;position:sticky;top:16px}
+  .lista-cen{grid-template-columns:1fr}
+}
+
+/* cenários */
+.cenarios h2{margin-bottom:6px}
+.mini{color:var(--apagado);font-size:.86rem;margin:0 0 14px}
+.lista-cen{display:grid;gap:8px}
+.cen{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;width:100%;text-align:left;padding:11px 13px;border-radius:12px;background:#111;border:1px solid var(--linha);cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s}
+.cen:hover{border-color:var(--linha-forte);transform:translateX(2px)}
+.cen .n{grid-row:span 2;font:400 1.5rem/1 var(--titulo);color:transparent;-webkit-text-stroke:1px var(--ouro);min-width:30px}
+.cen b{font-weight:700;font-size:.92rem;line-height:1.25;color:var(--branco)}
+.cen small{color:var(--apagado);font-size:.78rem;line-height:1.3}
+.cen.ativo{border-color:var(--ouro);box-shadow:var(--brilho)}
+.cen.ativo .n{color:var(--ouro);-webkit-text-stroke:0}
+.controles{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn-sec{min-height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--linha-forte);background:rgba(247,183,51,.06);font-weight:700;font-size:.86rem;cursor:pointer;color:var(--texto)}
+.btn-sec:hover{border-color:var(--ouro);color:var(--branco)}
+.btn-sec[aria-pressed="true"]{background:var(--fogo);color:#0A0A0A;border-color:transparent}
+
+/* celular */
+.fone{position:relative;width:100%;max-width:392px;height:720px;height:min(780px,calc(100svh - 110px));min-height:560px;margin:0 auto;border-radius:48px;padding:11px;
+  background:linear-gradient(160deg,#2b2b2b,#0b0b0b 40%,#1b1b1b);box-shadow:0 0 0 1px rgba(247,183,51,.28),0 40px 90px -30px rgba(240,102,26,.55),inset 0 0 0 2px #000}
+.ilha{position:absolute;top:19px;left:50%;transform:translateX(-50%);width:92px;height:25px;background:#000;border-radius:20px;z-index:5}
+.tela{position:relative;height:100%;border-radius:38px;overflow:hidden;display:flex;flex-direction:column;background:#0D0D0D}
+.barra-status{display:flex;justify-content:space-between;align-items:center;padding:12px 26px 4px;font-size:.78rem;font-weight:700;color:var(--texto);height:40px;flex:none}
+.barra-status .ic{display:flex;gap:5px;align-items:center}
+.barra-status .ic i{display:block;width:16px;height:9px;border:1.5px solid var(--texto);border-radius:3px;position:relative}
+.barra-status .ic i::after{content:"";position:absolute;inset:1px 4px 1px 1px;background:var(--texto);border-radius:1px}
+.cab-chat{display:flex;align-items:center;gap:10px;padding:8px 12px 10px;background:#121212;border-bottom:1px solid var(--linha);flex:none}
+.avatar{width:40px;height:40px;border-radius:50%;flex:none;position:relative}
+.avatar svg{width:40px;height:40px}
+.avatar::after{content:"";position:absolute;right:0;bottom:1px;width:10px;height:10px;border-radius:50%;background:var(--led);border:2px solid #121212}
+.quem{flex:1;min-width:0;line-height:1.2}
+.quem b{display:block;font-weight:800;font-size:.98rem;color:var(--branco)}
+.quem span{font-size:.76rem;color:var(--led)}
+.quem span.digit{color:var(--ouro)}
+.selo-bot{font-size:.62rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 7px;border-radius:6px;border:1px solid var(--linha-forte);color:var(--ouro);white-space:nowrap}
+.selo-bot.hum{border-color:rgba(74,222,128,.5);color:var(--led)}
+.chat{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px 12px;display:flex;flex-direction:column;gap:6px;
+  background-color:#0D0D0D;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M18 10c.6 2.4 3 3.6 3 6.6a3 3 0 0 1-6 0c0-1.2.6-2.1 1.2-2.7 0 1.2.6 1.8 1.2 1.8-.6-1.8 0-3.9.6-5.7Z' fill='%23F7B733' fill-opacity='.05'/%3E%3Cpath d='M48 40c.6 2.4 3 3.6 3 6.6a3 3 0 0 1-6 0c0-1.2.6-2.1 1.2-2.7 0 1.2.6 1.8 1.2 1.8-.6-1.8 0-3.9.6-5.7Z' fill='%23F0661A' fill-opacity='.05'/%3E%3C/svg%3E")}
+.dia-chat{align-self:center;font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--apagado);background:#161616;padding:4px 10px;border-radius:8px}
+.nota-sis{align-self:center;max-width:92%;text-align:center;font-size:.74rem;color:var(--suave);background:rgba(255,255,255,.05);border:1px solid var(--linha);padding:6px 10px;border-radius:9px}
+.nota-sis.quente{color:var(--ouro);border-color:var(--linha-forte)}
+.boas-vindas{align-self:center;text-align:center;max-width:270px;margin:18px 0 6px;padding:16px;border-radius:14px;background:rgba(18,18,18,.92);border:1px dashed var(--linha-forte);font-size:.86rem;color:var(--suave)}
+.boas-vindas svg{width:46px;height:46px;margin:0 auto 8px}
+.boas-vindas b{display:block;color:var(--branco);font:400 1.2rem/1.1 var(--titulo);text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
+.msg{position:relative;max-width:86%;padding:7px 10px 5px;border-radius:14px;font-size:.9rem;line-height:1.42;overflow-wrap:anywhere;animation:entra .25s ease-out}
+.msg p{margin:0 0 4px}
+.msg.bot{align-self:flex-start;background:#1D1D1D;border:1px solid rgba(255,255,255,.06);border-top-left-radius:4px;color:var(--texto)}
+.msg.hum{align-self:flex-start;background:#13201A;border:1px solid rgba(74,222,128,.25);border-top-left-radius:4px}
+.msg.cli{align-self:flex-end;background:linear-gradient(135deg,#F7B733,#F0661A);color:#160A02;border-top-right-radius:4px;font-weight:600}
+.msg.cli a{color:#160A02}
+.meta{display:flex;justify-content:flex-end;align-items:center;gap:3px;font-size:.66rem;margin-top:2px;opacity:.7;font-weight:600}
+.msg.cli .meta{opacity:.75}
+.ticks{width:16px;height:11px;color:rgba(22,10,2,.55)}
+.ticks .t2{opacity:0}
+.msg.entr .ticks .t2,.msg.lido .ticks .t2{opacity:1}
+.msg.lido .ticks{color:#000}
+.rotulo{display:block;font-size:.64rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro);margin-bottom:3px}
+.msg.hum .rotulo{color:var(--led)}
+.msg b{color:var(--branco)}
+.msg.cli b{color:#000}
+.cartao{margin:6px 0 4px;border-radius:10px;background:#131313;border:1px solid var(--linha-forte);padding:9px 10px;display:grid;gap:3px}
+.cartao .lin{display:flex;justify-content:space-between;gap:10px;font-size:.82rem}
+.cartao .lin span{color:var(--apagado)}
+.cartao .lin b{text-align:right;font-weight:700}
+.cartao .tot{border-top:1px dashed #3a3a3a;padding-top:6px;margin-top:3px}
+.cartao .tot b{color:var(--ouro);font-size:.95rem}
+.msg table{border-collapse:collapse;width:100%;font-size:.78rem;margin:6px 0 4px}
+.msg th,.msg td{padding:4px 4px;border-bottom:1px solid #2c2c2c;text-align:left}
+.msg th{color:var(--apagado);font-weight:700;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em}
+.msg td.v,.msg th.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.msg ul{margin:4px 0;padding-left:18px}
+.msg li{margin:2px 0}
+.tag-ex{display:inline-block;margin-top:4px;font-size:.62rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro);border:1px dashed rgba(247,183,51,.55);padding:2px 6px;border-radius:999px}
+.lnk{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:7px 12px;border-radius:8px;background:rgba(247,183,51,.12);border:1px solid rgba(247,183,51,.45);color:var(--ouro);font-weight:700;text-decoration:none;font-size:.84rem}
+.lnk svg{width:16px;height:16px}
+.lnk:hover{background:rgba(247,183,51,.2);color:var(--branco)}
+.digitando{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:#1D1D1D;border-radius:14px;border-top-left-radius:4px}
+.digitando i{width:7px;height:7px;border-radius:50%;background:var(--ouro);animation:pula 1s infinite}
+.digitando i:nth-child(2){animation-delay:.15s}.digitando i:nth-child(3){animation-delay:.3s}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:8px 10px;flex:none;background:#0F0F0F;border-top:1px solid var(--linha);scrollbar-width:none;min-height:0}
+.chips::-webkit-scrollbar{display:none}
+.chips:empty{display:none}
+.chip{flex:none;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid rgba(247,183,51,.5);background:rgba(247,183,51,.07);color:var(--ouro);font-weight:700;font-size:.82rem;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.chip:hover{background:rgba(247,183,51,.18);color:var(--branco)}
+.chip.prim{background:var(--fogo);color:#0A0A0A;border-color:transparent}
+.campo{display:flex;gap:8px;padding:8px 10px 14px;background:#0F0F0F;border-top:1px solid var(--linha);flex:none}
+.campo input{flex:1;min-width:0;height:44px;border-radius:22px;border:1px solid #2c2c2c;background:#181818;padding:0 16px;color:var(--texto)}
+.campo input::placeholder{color:#7d776e}
+.campo input:focus{outline:none;border-color:var(--ouro)}
+.campo button{width:44px;height:44px;border-radius:50%;border:0;background:var(--fogo);color:#0A0A0A;display:grid;place-items:center;cursor:pointer;flex:none}
+.campo button svg{width:20px;height:20px}
+.legenda-fone{text-align:center;color:var(--apagado);font-size:.8rem;margin:12px auto 0;max-width:360px}
+@media (max-width:560px){
+  .fone{border-radius:28px;padding:6px;height:calc(100vh - 96px);height:calc(100svh - 96px);min-height:500px}
+  .tela{border-radius:23px}
+  .ilha,.barra-status{display:none}
+}
+
+/* bastidores */
+.bastidores{position:relative;overflow:hidden;border-radius:18px;padding:18px;background:linear-gradient(180deg,#131313,#0c0c0c);border:1px solid var(--linha)}
+.bastidores::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--fogo)}
+.bast-cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 14px;margin-bottom:6px}
+.bast-cab .olho{margin-bottom:8px}
+.aovivo{display:inline-flex;align-items:center;gap:7px;font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brasa);border:1px solid rgba(240,102,26,.45);padding:5px 9px;border-radius:999px}
+.aovivo i{width:8px;height:8px;border-radius:50%;background:var(--laranja);animation:pisca 1.2s infinite}
+.bast-grade{display:grid;gap:0 24px}
+@media (min-width:1440px){.bast-grade{grid-template-columns:1fr 1fr}}
+.modulo{border-top:1px solid var(--linha);padding:14px 0}
+.modulo h3{font:800 .7rem/1 var(--texto-f);letter-spacing:.2em;text-transform:uppercase;color:var(--apagado);margin:0 0 10px}
+.modo{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.modo div{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;background:#151515;border:1px solid var(--linha);font-size:.84rem;font-weight:700;color:#6f6a62}
+.modo div i{width:9px;height:9px;border-radius:50%;background:#333;flex:none}
+.modo div.on{color:var(--texto);border-color:var(--linha-forte)}
+.modo div.on i{background:var(--ouro);box-shadow:0 0 8px var(--ouro)}
+.modo div.on.h{border-color:rgba(74,222,128,.45)}
+.modo div.on.h i{background:var(--led);box-shadow:0 0 8px var(--led)}
+.modo-info{font-size:.8rem;color:var(--suave);margin:8px 0 0}
+.modo-info button{margin-left:6px}
+.btn-mini{min-height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--linha-forte);background:rgba(247,183,51,.08);color:var(--ouro);font-weight:700;font-size:.8rem;cursor:pointer}
+.btn-mini:hover{background:rgba(247,183,51,.18);color:var(--branco)}
+.int-nome{font:400 1.75rem/1 var(--titulo);text-transform:uppercase;font-style:italic;color:var(--branco);letter-spacing:.01em}
+.int-nome.nada{color:#4a4741}
+.barra{height:6px;background:#222;border-radius:9px;overflow:hidden;margin:10px 0 6px}
+.barra i{display:block;height:100%;width:0;background:var(--fogo);transition:width .5s}
+.int-sub{display:flex;justify-content:space-between;gap:10px;font-size:.78rem;color:var(--apagado)}
+.termos{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.termo{font-size:.74rem;padding:3px 8px;border-radius:6px;background:#1a1a1a;border:1px solid var(--linha);color:var(--suave)}
+.termo.cor{border-color:rgba(247,183,51,.5);color:var(--ouro)}
+.termo.dado{border-color:rgba(74,222,128,.35);color:#9be8b6}
+.passo{margin:10px 0 0;font-size:.84rem;color:var(--texto)}
+.passo b{color:var(--ouro)}
+.slots{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.slots li{display:grid;grid-template-columns:10px 84px 1fr;gap:9px;align-items:center;font-size:.85rem;padding:7px 10px;border-radius:9px;background:#141414;border:1px solid transparent;transition:border-color .3s,background .3s}
+.slots .led{width:9px;height:9px;border-radius:50%;background:#333}
+.slots span{color:var(--apagado);font-size:.78rem}
+.slots b{font-weight:600;color:var(--texto);overflow-wrap:anywhere}
+.slots li.vazio b{color:#4f4b45;font-weight:500}
+.slots li.ok .led{background:var(--led);box-shadow:0 0 7px var(--led)}
+.slots li.atual{border-color:var(--linha-forte);background:#181510}
+.slots li.atual .led{background:var(--ouro);animation:pisca 1s infinite}
+.total{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:10px;padding:12px;border-radius:10px;background:linear-gradient(90deg,rgba(247,183,51,.1),rgba(240,102,26,.04));border:1px solid var(--linha-forte)}
+.total span{font-size:.78rem;color:var(--suave);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.total b{font:400 1.6rem/1 var(--titulo);color:var(--branco)}
+.total small{color:var(--apagado);font-size:.78rem}
+.total .tag-ex{margin:0 0 0 auto}
+.agenda-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.agenda-cab h3{margin:0}
+.nav-dia{display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700}
+.nav-dia button{width:30px;height:30px;border-radius:8px;border:1px solid var(--linha);background:#151515;cursor:pointer;color:var(--texto)}
+.nav-dia button:hover{border-color:var(--ouro)}
+.nav-dia span{min-width:104px;text-align:center}
+.agenda{display:grid;grid-template-columns:42px repeat(3,1fr);gap:3px;font-size:.68rem}
+.agenda .bx{text-align:center;color:var(--suave);font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.62rem;padding-bottom:2px}
+.agenda .h{color:var(--apagado);text-align:right;padding-right:4px;line-height:15px;font-variant-numeric:tabular-nums}
+.agenda .h.sug{color:var(--ouro);font-weight:800}
+.agenda .c{height:15px;border-radius:3px;background:#161616;border:1px solid #232323}
+.agenda .c.sug{border-color:rgba(247,183,51,.5)}
+.agenda .c.ocup{background:repeating-linear-gradient(135deg,#2b2b2b 0 4px,#222 4px 8px);border-color:#303030}
+.agenda .c.forte{background:var(--fogo);border-color:transparent;box-shadow:0 0 10px rgba(240,102,26,.55)}
+.agenda .c.novo{animation:acende .9s ease-out}
+.agenda .c.segura{border:1px dashed var(--ouro);background:rgba(247,183,51,.16)}
+.agenda .c.passado{opacity:.35}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:.74rem;color:var(--apagado)}
+.legenda i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:#161616;border:1px solid #2a2a2a}
+.legenda i.o{background:repeating-linear-gradient(135deg,#2b2b2b 0 3px,#222 3px 6px)}
+.legenda i.f{background:var(--fogo);border-color:transparent}
+.legenda i.s{border:1px dashed var(--ouro);background:rgba(247,183,51,.16)}
+.agenda-res{font-size:.78rem;color:var(--suave);margin:8px 0 0}
+.lemb{padding:12px;border-radius:10px;background:#141414;border:1px dashed rgba(247,183,51,.4);font-size:.84rem;color:var(--suave)}
+.lemb b{color:var(--texto)}
+.lemb q{display:block;margin:8px 0 10px;padding-left:10px;border-left:2px solid var(--ouro);color:var(--texto);font-style:italic;quotes:none}
+.registro{list-style:none;margin:0;padding:0;max-height:210px;overflow:auto;font-size:.8rem;display:grid;gap:5px}
+.registro li{display:grid;grid-template-columns:40px 1fr;gap:8px;color:var(--suave)}
+.registro time{color:var(--apagado);font-variant-numeric:tabular-nums}
+.registro li.quente{color:var(--ouro)}
+.registro li.hum{color:var(--led)}
+.aviso-arm{font-size:.78rem;color:var(--brasa);margin:6px 0 0}
+.banco{font-size:.74rem;color:var(--apagado);margin:4px 0 0}
+
+/* rodapé */
+.rodape{border-top:1px solid var(--linha);padding:28px 0 36px;color:var(--apagado);font-size:.86rem;text-align:center}
+.rodape p{margin:6px 0}
+.rodape b{color:var(--texto)}
+.rodape nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:10px 0}
+.rodape nav a{color:var(--suave)}
+
+.revela{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.revela.visivel{opacity:1;transform:none}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pula{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+@keyframes pisca{50%{opacity:.3}}
+@keyframes acende{from{filter:brightness(2.2);transform:scale(1.15)}to{filter:none;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .revela{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<!-- Sprite SVG: gradiente da chama, emblema (releitura da logo) e ícones -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gFogo" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F0661A"/><stop offset=".55" stop-color="#F5962A"/><stop offset="1" stop-color="#F7B733"/></linearGradient>
+    <symbol id="emblema" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="47" fill="#0A0A0A" stroke="url(#gFogo)" stroke-width="2.5"/>
+      <path d="M19 70C25 42 51 26 85 17C69 29 61 39 58 50C67 43 77 41 87 42C73 54 61 65 45 75C35 80 23 80 19 70Z" fill="url(#gFogo)"/>
+      <path d="M32 66C38 54 48 46 63 40C53 50 47 57 42 65C39 69 35 70 32 66Z" fill="#0A0A0A"/>
+    </symbol>
+    <symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.2v.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="ic-enviar" viewBox="0 0 24 24"><path fill="currentColor" d="M3.4 20.6 21 12 3.4 3.4l.1 6.7L15 12 3.5 13.9z"/></symbol>
+    <symbol id="ic-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></symbol>
+    <symbol id="ic-ticks" viewBox="0 0 16 11"><path class="t1" d="M1 6l3 3 6.5-7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path class="t2" d="M6.5 9l1 .8L14.5 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="pular" href="#conversa">Pular para a conversa</a>
+<div class="faixa-demo"><strong>Demonstração</strong>Protótipo do atendimento automático do Lave No Forte. Não é o canal oficial da loja. <a href="../landing-page/index.html">Ver a página da loja</a></div>
+
+<header class="topo">
+  <div class="envelope">
+    <a class="marca" href="../landing-page/index.html" aria-label="Lave No Forte, ir para a página da loja">
+      <svg aria-hidden="true"><use href="#emblema"/></svg>
+      <span><b>Lave No Forte</b><small>Atendimento automático</small></span>
+    </a>
+    <nav class="nav" aria-label="Páginas da demonstração">
+      <a href="../landing-page/index.html">Página da loja</a>
+      <a href="../sistema/index.html">Sistema da loja</a>
+    </nav>
+  </div>
+</header>
+
+<main id="principal">
+  <section class="abertura envelope revela" aria-labelledby="t-abertura">
+    <p class="olho">Atendimento automático · 24 horas</p>
+    <h1 id="t-abertura">Conheça o <span class="fogo-txt">Forte</span>. Ele atende, a equipe lava.</h1>
+    <p class="lead">O Forte é o atendente automático do Lave No Forte: responde na hora, agenda com placa e horário livre de verdade, oferece um adicional sem forçar a barra, passa preço, endereço e pagamento, e chama alguém da equipe quando o cliente pede. Faça o papel do cliente ou rode um cenário pronto e acompanhe os bastidores.</p>
+    <p class="aviso"><svg aria-hidden="true"><use href="#ic-info"/></svg><span><b>Demonstração.</b> Na versão final, este atendimento roda no número de WhatsApp da loja pela API oficial do WhatsApp Business, com IA respondendo e a agenda integrada.</span></p>
+  </section>
+
+  <div class="abas" role="tablist" aria-label="O que ver">
+    <button type="button" role="tab" id="aba-conversa" aria-selected="true" aria-controls="conversa" data-aba="conversa">Conversa</button>
+    <button type="button" role="tab" id="aba-bastidores" aria-selected="false" aria-controls="bastidores" data-aba="bastidores">Bastidores <i class="ponto" id="pontoBast" hidden></i></button>
+    <button type="button" role="tab" id="aba-cenarios" aria-selected="false" aria-controls="cenarios" data-aba="cenarios">Cenários</button>
+  </div>
+
+  <div class="palco envelope" id="palco" data-aba="conversa">
+    <aside class="cenarios" id="cenarios" aria-labelledby="t-cen">
+      <p class="olho">Cenários prontos</p>
+      <h2 id="t-cen">Aperta e assiste</h2>
+      <p class="mini">A conversa roda sozinha, como se fosse um cliente de verdade escrevendo.</p>
+      <div class="lista-cen" id="listaCen"></div>
+      <div class="controles">
+        <button type="button" class="btn-sec" id="btnReiniciar">Reiniciar conversa</button>
+        <button type="button" class="btn-sec" id="btnVel" aria-pressed="false">Velocidade 2x</button>
+      </div>
+    </aside>
+
+    <section class="fone-wrap" id="conversa" aria-label="Conversa simulada com o Forte">
+      <div class="fone">
+        <div class="ilha" aria-hidden="true"></div>
+        <div class="tela">
+          <div class="barra-status" aria-hidden="true"><span id="relogio">--:--</span><span class="ic"><i></i></span></div>
+          <header class="cab-chat">
+            <span class="avatar"><svg aria-hidden="true"><use href="#emblema"/></svg></span>
+            <div class="quem"><b>Lave No Forte</b><span id="statusChat" aria-live="polite">online</span></div>
+            <span class="selo-bot" id="seloBot">Forte · robô</span>
+          </header>
+          <div class="chat" id="chat" role="log" aria-live="polite" aria-label="Mensagens da conversa"></div>
+          <div class="chips" id="chips" role="group" aria-label="Respostas rápidas"></div>
+          <form class="campo" id="form" autocomplete="off">
+            <label for="msg" class="sr">Escreva uma mensagem como se fosse o cliente</label>
+            <input id="msg" type="text" maxlength="300" placeholder="Escreva como cliente...">
+            <button type="submit" aria-label="Enviar mensagem"><svg aria-hidden="true"><use href="#ic-enviar"/></svg></button>
+          </form>
+        </div>
+      </div>
+      <p class="legenda-fone">Escreva livre: o Forte entende erro de digitação, gíria e pergunta no meio do agendamento.</p>
+    </section>
+
+    <aside class="bastidores" id="bastidores" aria-labelledby="t-bast">
+      <div class="bast-cab">
+        <div><p class="olho">Bastidores</p><h2 id="t-bast">O que o Forte está pensando</h2></div>
+        <span class="aovivo"><i></i>Ao vivo</span>
+      </div>
+      <div class="bast-grade">
+        <div>
+          <div class="modulo">
+            <h3>Quem responde</h3>
+            <div class="modo" id="modo"><div id="modoRobo" class="on"><i></i>Forte (robô)</div><div id="modoHum" class="h"><i></i>Equipe (humano)</div></div>
+            <p class="modo-info" id="modoInfo">O Forte responde sozinho. Se o cliente pedir uma pessoa, a conversa vai para a equipe.</p>
+          </div>
+          <div class="modulo">
+            <h3>Intenção detectada</h3>
+            <div id="intencao"><div class="int-nome nada">Aguardando cliente</div><div class="barra"><i></i></div><div class="int-sub"><span>Confiança</span><span>—</span></div></div>
+          </div>
+          <div class="modulo">
+            <h3>Dados coletados</h3>
+            <ol class="slots" id="slots"></ol>
+            <div class="total"><span>Total</span><b id="total">—</b><small id="duracaoTot"></small><em class="tag-ex">valores de exemplo</em></div>
+          </div>
+        </div>
+        <div>
+          <div class="modulo">
+            <div class="agenda-cab">
+              <h3>Agenda dos boxes</h3>
+              <div class="nav-dia"><button type="button" id="diaAnt" aria-label="Dia anterior">&#8249;</button><span id="diaAgenda" aria-live="polite">—</span><button type="button" id="diaProx" aria-label="Próximo dia">&#8250;</button></div>
+            </div>
+            <div class="agenda" id="agenda" aria-label="Ocupação dos boxes por horário"></div>
+            <div class="legenda"><span><i></i>Livre</span><span><i class="o"></i>Ocupado</span><span><i class="s"></i>Segurando</span><span><i class="f"></i>Fechado pelo Forte</span></div>
+            <p class="agenda-res" id="agendaRes"></p>
+            <p class="banco" id="banco"></p>
+          </div>
+          <div class="modulo">
+            <h3>Lembrete da véspera</h3>
+            <div id="lembrete"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modulo">
+        <h3>Registro</h3>
+        <ol class="registro" id="registro"></ol>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="rodape">
+  <div class="envelope">
+    <p>Protótipo de demonstração criado pela <b>AVO Soluções Digitais</b></p>
+    <nav aria-label="Links do rodapé">
+      <a href="../landing-page/index.html">Página da loja</a>
+      <a href="../sistema/index.html">Sistema da loja</a>
+      <a href="https://www.instagram.com/lavenoforte_/" target="_blank" rel="noopener">Instagram @lavenoforte_</a>
+    </nav>
+    <p>Lave No Forte · R. Pq. dos Nativos, 101 - Vila Ipiranga, Porto Alegre · Todos os dias, 8h às 18h</p>
+    <p>Preços, durações, boxes e formas de pagamento são valores de exemplo até a loja confirmar.</p>
+  </div>
+</footer>
+
+<script src="../comum/config.js"></script>
+<script src="../comum/dados.js"></script>
+<script>
+/* =====================================================================
+   O "cérebro" do Forte roda aqui no navegador, sem API: normaliza o texto,
+   detecta intenção por palavras-chave e sinônimos, tolera erro de digitação
+   (distância de Levenshtein curta) e conduz o agendamento com memória.
+   Preços, serviços e horários vêm de ../comum/config.js; a agenda e o
+   salvamento vêm de ../comum/dados.js (origem "whatsapp").
+   ===================================================================== */
+(function () {
+  'use strict';
+  var C = window.CONFIG_LOJA, D = window.Dados;
+  var chatEl = document.getElementById('chat');
+  if (!C || !D) {
+    chatEl.innerHTML = '<p class="nota-sis">Não foi possível carregar comum/config.js e comum/dados.js. Abra esta página dentro da pasta da loja.</p>';
+    return;
+  }
+  var U = D.util;
+
+  /* ---------------- utilidades ---------------- */
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function brl(v) { return 'R$ ' + Number(v || 0).toLocaleString('pt-BR', { maximumFractionDigits: 2 }); }
+  function cap(p) { return p.length < 3 && /^(da|de|do|dos|das|e)$/i.test(p) ? p.toLowerCase() : p.charAt(0).toUpperCase() + p.slice(1).toLowerCase(); }
+  var DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+  var DIAS_C = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+  var ABRE = U.hm2min(C.horario.abre), FECHA = U.hm2min(C.horario.fecha);
+  var MAPA = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.nome + ', ' + C.endereco);
+  var TEL_DEMO = '51900001234'; // número fictício do "cliente" da demonstração
+  function hoje() { return U.hojeISO(); }
+  function agoraHM() { return U.min2hm(U.agoraMin()); }
+  function ddmm(iso) { return iso.slice(8, 10) + '/' + iso.slice(5, 7); }
+  function rotuloDia(iso) {
+    var h = hoje(), dw = U.diaSemana(iso);
+    if (iso === h) return 'hoje (' + DIAS_C[dw] + ', ' + ddmm(iso) + ')';
+    if (iso === U.somaDias(h, 1)) return 'amanhã (' + DIAS_C[dw] + ', ' + ddmm(iso) + ')';
+    return DIAS[dw] + ', ' + ddmm(iso);
+  }
+  function chipDia(iso) {
+    var h = hoje();
+    if (iso === h) return 'Hoje';
+    if (iso === U.somaDias(h, 1)) return 'Amanhã';
+    var d = DIAS_C[U.diaSemana(iso)];
+    return d.charAt(0).toUpperCase() + d.slice(1) + ' ' + ddmm(iso);
+  }
+  function hTxt(hm) { var h = +hm.slice(0, 2), m = hm.slice(3); return m === '00' ? h + 'h' : h + 'h' + m; }
+  function durTxt(min) { var h = Math.floor(min / 60), m = min % 60; return h ? h + 'h' + (m ? (m < 10 ? '0' : '') + m : '') : m + ' min'; }
+  function abertoAgora() { var m = U.agoraMin(); return C.horario.dias.indexOf(U.diaSemana(hoje())) > -1 && m >= ABRE && m < FECHA; }
+  function saud() { var m = U.agoraMin(); return m < 720 ? 'Bom dia' : m < 1080 ? 'Boa tarde' : 'Boa noite'; }
+  function nomeServ(id) { var s = U.servico(id); return s ? s.nome : ''; }
+  function nomeExtra(id) { var e = U.extra(id); return e ? e.nome : ''; }
+
+  /* ---------------- linguagem: normalização e tolerância a erro ---------------- */
+  function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\/: ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function contexto(raw) {
+    var n = norm(raw), limpo = n.replace(/[\/:]/g, ' ').replace(/\s+/g, ' ');
+    return { raw: String(raw || ''), n: n, s: ' ' + limpo + ' ', tk: limpo.split(' ').filter(Boolean), correcoes: [] };
+  }
+  function lev(a, b) {
+    if (a === b) return 0;
+    var m = a.length, n = b.length, p = [], i, j;
+    if (Math.abs(m - n) > 2) return 9;
+    for (j = 0; j <= n; j++) p[j] = j;
+    for (i = 1; i <= m; i++) {
+      var ant = p[0]; p[0] = i;
+      for (j = 1; j <= n; j++) { var tmp = p[j]; p[j] = Math.min(p[j] + 1, p[j - 1] + 1, ant + (a[i - 1] === b[j - 1] ? 0 : 1)); ant = tmp; }
+    }
+    return p[n];
+  }
+  /* 2 = igual, 1 = parecido (erro de digitação), 0 = não. Palavra com "=" só aceita igual. */
+  function acha(ctx, kw) {
+    var exato = kw.charAt(0) === '=';
+    if (exato) kw = kw.slice(1);
+    if (kw.indexOf(' ') > -1) return ctx.s.indexOf(' ' + kw + ' ') > -1 ? 2 : 0;
+    var i;
+    for (i = 0; i < ctx.tk.length; i++) if (ctx.tk[i] === kw) return 2;
+    if (exato || kw.length < 5) return 0;
+    for (i = 0; i < ctx.tk.length; i++) {
+      var t = ctx.tk[i];
+      if (t.length < 4 || /\d/.test(t)) continue;
+      if (lev(t, kw) <= (kw.length >= 8 ? 2 : 1)) {
+        if (ctx.correcoes.indexOf(t + ' → ' + kw) < 0) ctx.correcoes.push(t + ' → ' + kw);
+        return 1;
+      }
+    }
+    return 0;
+  }
+  function algum(ctx, lista) { for (var i = 0; i < lista.length; i++) if (acha(ctx, lista[i])) return lista[i].replace('=', ''); return null; }
+
+  var INTENCOES = [
+    { id: 'humano', nome: 'Falar com atendente', peso: 1.5, kw: ['atendente', 'humano', 'humana', 'uma pessoa', 'pessoa de verdade', 'falar com pessoa', 'alguem', 'gerente', '=dono', 'responsavel', 'falar com voces', 'a equipe', 'falar com a equipe', 'nao quero robo', 'chama alguem'] },
+    { id: 'reclamacao', nome: 'Reclamação', peso: 1.4, kw: ['demorando', 'demorou', 'demorado', 'absurdo', 'pessimo', 'pessima', 'horrivel', 'reclamar', 'reclamacao', 'descaso', 'irritado', 'irritada', 'riscaram', 'estragaram', 'mal lavado', 'ficou sujo', 'palhacada', 'vergonha', 'nao gostei'] },
+    { id: 'moto', nome: 'Fora do serviço (moto, caminhão)', peso: 2, kw: ['moto', '=motos', 'motocicleta', '=caminhao', 'onibus', '=barco', 'bicicleta', 'jet ski'] },
+    { id: 'cancelar', nome: 'Cancelar / remarcar', peso: 1.3, kw: ['cancelar', 'cancela', 'desmarcar', 'desmarca', 'desisto', 'desistir', 'remarcar', 'remarca', 'reagendar'] },
+    { id: 'duracao', nome: 'Duração do serviço', peso: 1.6, kw: ['quanto tempo', 'demora quanto', 'quanto demora', 'leva quanto', 'tempo leva', 'fica pronto', 'fica pronta', 'que horas fica', 'prazo', 'demora muito', 'demora'] },
+    { id: 'agora', nome: 'Lavar agora (encaixe)', peso: 1, kw: ['agora', 'sem horario', 'sem marcar', 'sem agendar', 'sem hora', 'encaixe', 'encaixar', 'to chegando', 'estou chegando', 'to indo', 'chegar ai', 'passar ai', 'tem fila', '=fila', 'neste momento', 'ja ja'] },
+    { id: 'funcionamento', nome: 'Horário de funcionamento', peso: 0.9, kw: ['abre', 'abrem', 'aberto', 'aberta', 'fecha', 'fecham', 'fechado', 'funciona', 'funcionam', 'funcionamento', 'expediente', 'domingo', 'feriado', 'que horas', 'qual horario', 'horario de voces', 'horario da loja', 'ate que horas', 'atendem'] },
+    { id: 'endereco', nome: 'Endereço / como chegar', peso: 1, kw: ['endereco', 'onde fica', 'onde voces', 'onde e', 'fica onde', 'localizacao', '=local', 'mapa', 'como chego', 'como chegar', '=rua', 'localiza'] },
+    { id: 'pagamento', nome: 'Formas de pagamento', peso: 1.1, kw: ['pagamento', '=pagar', '=pago', '=pix', 'cartao', 'credito', 'debito', 'dinheiro', 'parcela', 'parcelar', 'parcelado', 'maquininha', '=aceita', '=aceitam'] },
+    { id: 'plano', nome: 'Plano mensal (Clube Forte)', peso: 1, kw: ['plano', 'mensal', 'mensalidade', 'assinatura', 'clube', 'todo mes', '=semanal', '=quinzenal', 'fidelidade'] },
+    { id: 'adicionais', nome: 'Adicionais', peso: 1, kw: ['adicional', 'adicionais', '=extra', '=extras', 'o que mais'] },
+    { id: 'porteInfo', nome: 'Porte do carro', peso: 1, kw: ['=porte', 'qual categoria', 'qual tamanho', 'meu carro e qual'] },
+    { id: 'preco', nome: 'Preço / orçamento', peso: 1, kw: ['preco', 'precos', '=valor', 'valores', '=quanto', '=qnto', '=qto', '=qnt', 'custa', 'custo', 'tabela', 'orcamento', 'cobra', 'cobram', 'sai por', 'caro', 'barato', 'promocao'] },
+    { id: 'servicos', nome: 'Serviços da loja', peso: 1, kw: ['servicos', 'o que voces fazem', 'que fazem', 'tipos de lavagem', 'opcoes', 'cardapio', '=lavagens'] },
+    { id: 'agendar', nome: 'Agendar lavagem', peso: 1.1, kw: ['agendar', 'agenda', 'agendamento', 'marcar', '=marca', 'reservar', 'reserva', 'horario livre', 'tem horario', 'tem vaga', '=vaga', 'quero lavar', 'lavar', 'lavagem', 'levar o carro', 'deixar o carro', 'quero fazer', 'horarios'] },
+    { id: 'saudacao', nome: 'Saudação', peso: 0.8, kw: ['=oi', '=oii', '=oie', '=ola', '=opa', 'bom dia', 'boa tarde', 'boa noite', 'e ai', '=eai', '=salve', 'tudo bem', '=tche', '=buenas'] },
+    { id: 'obrigado', nome: 'Agradecimento', peso: 0.9, kw: ['obrigado', 'obrigada', '=valeu', '=vlw', 'brigado', 'agradeco', 'show de bola', '=tmj', 'tamo junto'] }
+  ];
+  function detectar(ctx) {
+    var melhor = null;
+    INTENCOES.forEach(function (it) {
+      var sc = 0, termos = [];
+      it.kw.forEach(function (k) { var r = acha(ctx, k); if (r) { sc += r * it.peso; termos.push(k.replace('=', '')); } });
+      if (sc > 0 && (!melhor || sc > melhor.sc)) melhor = { id: it.id, nome: it.nome, sc: sc, termos: termos };
+    });
+    if (melhor) melhor.conf = Math.min(0.98, 0.5 + melhor.sc * 0.1);
+    return melhor;
+  }
+  var NOME_INT = {}; INTENCOES.forEach(function (i) { NOME_INT[i.id] = i.nome; });
+
+  var SIM = ['sim', '=s', 'pode', 'bora', 'quero', 'claro', 'fechado', 'fechou', 'beleza', '=blz', 'isso', 'confirmo', 'confirma', 'confirmar', '=ok', 'manda', 'bota', 'coloca', 'inclui', 'incluir', '=top', '=show', 'positivo', 'uhum', 'aham', 'perfeito', '=certo', 'combinado', 'partiu', 'vamos', 'firmeza', '=tri', 'segura', 'garante', 'serve', 'confirmado'];
+  var NAO = ['=nao', '=n', 'dispenso', 'negativo', 'so a lavagem', 'nao precisa', 'nao quero', 'agora nao', 'deixa pra la', 'fica a expressa', 'fica so', 'dispensa'];
+  function simNao(ctx) { if (algum(ctx, NAO)) return 'nao'; if (algum(ctx, SIM)) return 'sim'; return null; }
+
+  /* ---------------- extração de dados (slots) ---------------- */
+  var SERV_KW = {
+    expressa: ['expressa', 'expresso', 'rapida', 'rapidinha', 'simples', 'por fora', 'basica', 'so por fora'],
+    premium: ['premium', 'completa', 'completo', 'por dentro', 'dentro e fora', 'tradicional'],
+    detalhada: ['detalhada', 'detalhado', 'detalhamento', 'vitrine', 'caprichada']
+  };
+  var EXTRA_KW = {
+    cera: ['=cera', 'encerar', 'cristalizacao'],
+    aroma: ['=aroma', 'aromatizacao', 'aromatizar', 'cheirinho', 'perfume', 'cheiroso'],
+    motor: ['=motor', '=cofre'],
+    farois: ['=farol', 'farois', 'farolete', 'amarelado'],
+    higienizacao: ['higienizacao', 'higienizar', 'higieniza', 'higienizado', '=bancos', 'estofado', 'estofados', 'carpete', '=acaro', '=odor'],
+    polimento: ['polimento', '=polir', 'polida', '=riscos', '=risco', 'espelhamento']
+  };
+  /* [busca, nome exibido, porte, aceita erro de digitação] */
+  var MODELOS = [
+    ['onix plus', 'Onix Plus', 'M'], ['hb20s', 'HB20S', 'M'], ['hb20', 'HB20', 'P'], ['hb 20', 'HB20', 'P'], ['onix', 'Onix', 'P'], ['gol', 'Gol', 'P'], ['polo', 'Polo', 'P'],
+    ['argo', 'Argo', 'P'], ['kwid', 'Kwid', 'P'], ['mobi', 'Mobi', 'P'], ['up', 'up!', 'P'], ['fox', 'Fox', 'P'], ['ka', 'Ka', 'P'], ['sandero', 'Sandero', 'P', 1],
+    ['march', 'March', 'P'], ['celta', 'Celta', 'P'], ['uno', 'Uno', 'P'], ['palio', 'Palio', 'P'], ['fiesta', 'Fiesta', 'P'], ['etios', 'Etios', 'P'], ['c3', 'C3', 'P'],
+    ['208', '208', 'P'], ['yaris', 'Yaris', 'P'], ['corolla cross', 'Corolla Cross', 'M'], ['corolla', 'Corolla', 'M', 1], ['virtus', 'Virtus', 'M', 1], ['creta', 'Creta', 'M'],
+    ['t cross', 'T-Cross', 'M'], ['tcross', 'T-Cross', 'M'], ['civic', 'Civic', 'M'], ['cronos', 'Cronos', 'M', 1], ['voyage', 'Voyage', 'M', 1], ['city', 'City', 'M'],
+    ['sentra', 'Sentra', 'M'], ['jetta', 'Jetta', 'M'], ['versa', 'Versa', 'M'], ['prisma', 'Prisma', 'M'], ['kicks', 'Kicks', 'M'], ['nivus', 'Nivus', 'M'],
+    ['pulse', 'Pulse', 'M'], ['fastback', 'Fastback', 'M', 1], ['tracker', 'Tracker', 'M', 1], ['renegade', 'Renegade', 'M', 1], ['hr v', 'HR-V', 'M'], ['hrv', 'HR-V', 'M'],
+    ['2008', '2008', 'M'], ['duster', 'Duster', 'M'], ['ecosport', 'EcoSport', 'M', 1], ['compass', 'Compass', 'G', 1], ['commander', 'Commander', 'G', 1], ['sw4', 'SW4', 'G'],
+    ['hilux', 'Hilux', 'G'], ['s10', 'S10', 'G'], ['toro', 'Toro', 'G'], ['ranger', 'Ranger', 'G'], ['amarok', 'Amarok', 'G', 1], ['frontier', 'Frontier', 'G', 1],
+    ['trailblazer', 'Trailblazer', 'G', 1], ['tiguan', 'Tiguan', 'G'], ['rav4', 'RAV4', 'G'], ['outlander', 'Outlander', 'G', 1], ['l200', 'L200', 'G'], ['strada', 'Strada', 'G'],
+    ['saveiro', 'Saveiro', 'G', 1], ['montana', 'Montana', 'G', 1], ['taos', 'Taos', 'G'], ['maverick', 'Maverick', 'G', 1], ['rampage', 'Rampage', 'G', 1], ['tucson', 'Tucson', 'G'], ['sportage', 'Sportage', 'G', 1]
+  ];
+  function acharModelo(ctx) {
+    for (var i = 0; i < MODELOS.length; i++) if (acha(ctx, '=' + MODELOS[i][0])) return MODELOS[i];
+    for (i = 0; i < MODELOS.length; i++) if (MODELOS[i][3] && acha(ctx, MODELOS[i][0])) return MODELOS[i];
+    return null;
+  }
+  function acharPorte(ctx) {
+    if (algum(ctx, ['suv compacto', 'suv pequeno', '=seda', '=sedan', '=medio', '=media'])) return 'M';
+    if (algum(ctx, ['suv grande', '=suv', 'picape', 'pickup', 'caminhonete', 'camionete', 'utilitario', '=grande'])) return 'G';
+    if (algum(ctx, ['hatch', 'compacto', 'pequeno', 'popular'])) return 'P';
+    return null;
+  }
+  function acharPlaca(raw) {
+    var m = String(raw).toUpperCase().match(/\b([A-Z]{3})[\s-]?(\d[A-Z0-9]\d{2})\b/);
+    return m ? U.formatarPlaca(m[1] + m[2]) : null;
+  }
+  function acharTelefone(raw) {
+    var m = String(raw).match(/(?:\+?55\s?)?\(?(\d{2})\)?\s?(9?\d{4})[-\s]?(\d{4})\b/);
+    return m ? m[1] + m[2] + m[3] : null;
+  }
+  function acharData(ctx) {
+    var n = ctx.n, h = hoje(), m;
+    if (/depois de amanha/.test(n)) return U.somaDias(h, 2);
+    if (/\bamanha\b/.test(n)) return U.somaDias(h, 1);
+    if (/\bhoje\b|\bagora\b(?! nao)/.test(n)) return h;
+    m = n.match(/\b(\d{1,2})\/(\d{1,2})\b/);
+    if (m && +m[1] >= 1 && +m[1] <= 31 && +m[2] >= 1 && +m[2] <= 12) {
+      var y = +h.slice(0, 4), iso = y + '-' + U.pad(+m[2]) + '-' + U.pad(+m[1]);
+      if (iso < h) iso = (y + 1) + '-' + iso.slice(5);
+      return iso;
+    }
+    m = n.match(/\bdia (\d{1,2})\b/);
+    if (m && +m[1] >= 1 && +m[1] <= 31) {
+      var iso2 = h.slice(0, 8) + U.pad(+m[1]);
+      if (iso2 < h) { var prox = U.somaDias(h.slice(0, 8) + '01', 32); iso2 = prox.slice(0, 8) + U.pad(+m[1]); }
+      return iso2;
+    }
+    var nomes = [['domingo', 0], ['segunda', 1], ['terca', 2], ['quarta', 3], ['quinta', 4], ['sexta', 5], ['sabado', 6], ['=sab', 6], ['=dom', 0]];
+    for (var i = 0; i < nomes.length; i++) {
+      if (acha(ctx, nomes[i][0])) {
+        var diff = (nomes[i][1] - U.diaSemana(h) + 7) % 7;
+        if (diff === 0 && U.agoraMin() >= FECHA - 30) diff = 7;
+        return U.somaDias(h, diff);
+      }
+    }
+    return null;
+  }
+  function acharHora(ctx, solto) {
+    var n = ctx.n, m, h = null, mi = 0;
+    if (/meio dia/.test(n)) { h = 12; }
+    else if ((m = n.match(/\b(\d{1,2})\s?(?:h|:|horas?\b)\s?(\d{2})?/))) { h = +m[1]; mi = +(m[2] || 0); }
+    else if ((m = n.match(/\b(?:as|a partir das|depois das|umas)\s(\d{1,2})\b/))) { h = +m[1]; }
+    else if (solto && (m = n.match(/^\s*(\d{1,2})\s*$/))) { h = +m[1]; }
+    if (h == null || h > 23 || mi > 59) return null;
+    if (h < 7 && /tarde/.test(n)) h += 12;
+    return U.min2hm(h * 60 + Math.floor(mi / 30) * 30);
+  }
+  function acharNome(raw, livre) {
+    var t = String(raw).trim();
+    var m = t.match(/(?:meu nome (?:é|e)|me chamo|aqui (?:é|e) (?:o|a)|sou (?:o|a))\s+([A-Za-zÀ-ÿ' ]{2,40})/i);
+    var cand = m ? m[1] : (livre ? t : null);
+    if (!cand || /\d/.test(cand)) return null;
+    var ps = cand.replace(/[^A-Za-zÀ-ÿ' ]/g, ' ').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+    if (!ps.length || ps.length > 4 || ps[0].length < 2) return null;
+    return ps.slice(0, 3).map(cap).join(' ');
+  }
+  function limparModelo(raw) {
+    var t = String(raw).replace(/\b[A-Za-z]{3}[\s-]?\d[A-Za-z0-9]\d{2}\b/g, ' ')
+      .replace(/^(é|e|eh)\s+/i, '').replace(/\b(meu carro|o carro|carro|é um|é uma|eh um|um|uma|o|a|meu|minha|placa)\b/gi, ' ')
+      .replace(/[^A-Za-zÀ-ÿ0-9 \-]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (t.length < 2 || t.split(' ').length > 4 || !/[A-Za-zÀ-ÿ]/.test(t)) return null;
+    return t.split(' ').map(function (p) { return p.length <= 3 && /\d/.test(p) ? p.toUpperCase() : p.charAt(0).toUpperCase() + p.slice(1); }).join(' ').slice(0, 30);
+  }
+
+  /* ---------------- estado da conversa e fila de mensagens ---------------- */
+  var est, geracao = 0, fila = Promise.resolve(), vel = 1;
+  var criados = [], recemCriado = null; // ids agendados pelo Forte nesta sessão (acendem na agenda)
+  function novoEstado() {
+    return { fluxo: null, passo: null, saudou: false, humano: false, naoEntendi: 0, ultimaInt: null, combo: false, ultChips: [],
+      upsellFeito: false, oferta: null, ofertas: [], sugestaoDia: null, horaSugerida: null, agoraDia: null, agoraHora: null, ultimoAg: null,
+      s: { servico: null, extras: [], modelo: null, porte: null, data: null, hora: null, box: null, horaPedida: null, placa: undefined, nome: null, telefone: null, pref: null } };
+  }
+  est = novoEstado();
+  function exts() { return U.extrasValidos(est.s.servico || 'premium', est.s.extras); }
+  function espera(ms) { return new Promise(function (r) { setTimeout(r, ms / vel); }); }
+  function enfileirar(fn) {
+    var g = geracao;
+    fila = fila.then(function () { if (g === geracao) return fn(); }).catch(function (e) { if (window.console) console.error(e); });
+    return fila;
+  }
+  function diz(html, o) {
+    o = o || {};
+    enfileirar(function () {
+      var txt = String(html).replace(/<[^>]+>/g, '');
+      var t = o.rapido ? 420 : Math.min(2100, 520 + txt.length * 11);
+      return digitando(t).then(function () { addMsg(o.tipo || 'bot', html, o.rotulo); });
+    });
+  }
+  function oferece(lista) { enfileirar(function () { renderChips(lista); }); }
+  function nota(txt, quente) { enfileirar(function () { addNota(txt, quente); }); }
+  function ocioso() { var f = fila; return f.then(function () { return espera(80); }).then(function () { return f === fila ? null : ocioso(); }); }
+  var MENU = [{ t: 'Agendar lavagem', prim: 1 }, 'Ver preços', 'Endereço e horário', 'Falar com a equipe'];
+  function linkMapa() { return '<a class="lnk" href="' + MAPA + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ic-pin"/></svg>Abrir no mapa</a>'; }
+  var TAG = '<span class="tag-ex">valores de exemplo</span>';
+
+  /* ---------------- memória: preenche os dados que aparecerem em qualquer mensagem ---------------- */
+  function extrair(ctx) {
+    var s = est.s, novos = {}, k;
+    for (k in SERV_KW) if (algum(ctx, SERV_KW[k])) { if (s.servico !== k) { s.servico = k; novos.servico = k; } else novos.servicoIgual = k; break; }
+    var tirar = /\b(tira|tirar|sem|remove|remover|nao quero)\b/.test(ctx.n);
+    var polFarol = /polimento (de |dos |do )?farol|polir (o |os )?farol/.test(ctx.n);
+    for (k in EXTRA_KW) {
+      if (k === 'polimento' && polFarol) continue;
+      if (algum(ctx, EXTRA_KW[k])) {
+        var i = s.extras.indexOf(k);
+        if (tirar && i > -1) { s.extras.splice(i, 1); novos.extras = true; }
+        else if (!tirar && i < 0) { s.extras.push(k); novos.extras = true; }
+      }
+    }
+    if (novos.extras && !s.servico && (s.extras.indexOf('polimento') > -1 || s.extras.indexOf('higienizacao') > -1)) { s.servico = 'premium'; novos.servico = 'premium'; est.combo = true; }
+    var mod = acharModelo(ctx);
+    if (mod) { if (s.modelo !== mod[1]) novos.modelo = mod[1]; s.modelo = mod[1]; if (s.porte !== mod[2]) novos.porte = mod[2]; s.porte = mod[2]; }
+    else { var p = acharPorte(ctx); if (p && p !== s.porte) { s.porte = p; novos.porte = p; } }
+    var pl = acharPlaca(ctx.raw); if (pl && pl !== s.placa) { s.placa = pl; novos.placa = pl; }
+    var tel = acharTelefone(ctx.raw); if (tel) { s.telefone = tel; novos.telefone = tel; }
+    var nm = acharNome(ctx.raw, false); if (nm) { s.nome = nm; novos.nome = nm; }
+    var d = acharData(ctx); if (d && d !== s.data) { s.data = d; novos.data = d; }
+    if (est.fluxo === 'agendar' || novos.data) {
+      var hr = acharHora(ctx, est.passo === 'hora');
+      if (hr) { var hm = U.hm2min(hr); if (hm < ABRE && hm + 720 < FECHA) hr = U.min2hm(hm + 720); s.horaPedida = hr; novos.hora = hr; }
+    }
+    if (/\b(de manha|cedo|cedinho)\b/.test(ctx.n)) s.pref = 'manha';
+    else if (/\b(a tarde|de tarde|pela tarde|fim da tarde)\b/.test(ctx.n)) s.pref = 'tarde';
+    if ((novos.servico || novos.extras || novos.data || novos.hora) && s.hora) { s.hora = null; s.box = null; }
+    return novos;
+  }
+
+  /* ---------------- agendamento com slot filling ---------------- */
+  function proximo() {
+    var s = est.s;
+    if (!s.servico) return 'servico';
+    if (!s.modelo) return 'modelo';
+    if (!s.porte) return 'porte';
+    if (!est.upsellFeito) return 'extras';
+    if (!s.data) return 'data';
+    if (!s.hora) return 'hora';
+    if (s.placa === undefined) return 'placa';
+    if (!s.nome) return 'nome';
+    if (!s.telefone) return 'telefone';
+    return 'confirma';
+  }
+  function avancar() { est.passo = proximo(); if (est.passo !== 'hora') est.ofertas = []; perguntar(est.passo); }
+  var DICA = { servico: 'Me diz qual lavagem: Expressa, Premium ou Detalhada Forte.', modelo: 'Me diz o modelo do carro, tipo Onix ou Corolla.',
+    porte: 'Escolhe o porte: hatch, sedã/SUV compacto ou SUV grande/picape.', extras: 'Quer incluir o adicional? Responde sim ou não.',
+    data: 'Me diz o dia: hoje, amanhã, sábado ou uma data tipo 20/12.', hora: 'Escolhe um dos horários livres ou manda a hora, tipo 10h ou 14:30.',
+    placa: 'Manda a placa no formato ABC1D23 ou ABC-1234. Se não lembrar, tudo bem: passa na hora.', nome: 'Me diz teu nome, só o primeiro já serve.',
+    telefone: 'Manda o número com DDD ou responde "pode ser este".', confirma: 'Posso confirmar? Responde "confirmar" ou diz o que quer trocar.' };
+
+  function perguntar(p) {
+    var s = est.s;
+    if (p === 'servico') {
+      var ls = C.servicos.map(function (x) { return '<li><b>' + esc(x.nome) + '</b>: ' + esc(x.resumo) + ', a partir de ' + brl(x.preco.P) + '</li>'; }).join('');
+      diz('Qual lavagem vai ser?<ul>' + ls + '</ul>' + TAG);
+      oferece([{ t: 'Premium (recomendada)', v: 'Premium', prim: 1 }, 'Expressa', 'Detalhada Forte', 'Me ajuda a escolher']);
+    } else if (p === 'modelo') {
+      diz(s.porte ? 'Anotado o porte. E qual é o modelo do carro?' : 'Qual é o carro? Manda o modelo, tipo Onix, Corolla ou Hilux.');
+      oferece(['Onix', 'Corolla', 'Compass']);
+    } else if (p === 'porte') {
+      diz('Esse eu ainda não tenho no meu caderninho. O <b>' + esc(s.modelo) + '</b> é de qual porte?');
+      oferece(Object.keys(C.portes).map(function (k) { return C.portes[k].nome; }));
+    } else if (p === 'extras') {
+      perguntarUpsell();
+    } else if (p === 'data') {
+      var dur = U.duracao(s.servico, exts()), dias = [], h = hoje();
+      if (abertoAgora() && U.agoraMin() + dur <= FECHA - 30) dias.push(h);
+      for (var i = 1; dias.length < 5 && i < 12; i++) { var d = U.somaDias(h, i); if (C.horario.dias.indexOf(U.diaSemana(d)) > -1) dias.push(d); }
+      diz((dur >= 240 ? 'Esse serviço leva umas <b>' + durTxt(dur) + '</b>, então o ideal é deixar o carro de manhã e buscar no fim da tarde. ' : '') + 'Pra que dia?');
+      oferece(dias.map(function (x, j) { return j ? chipDia(x) : { t: chipDia(x), prim: 1 }; }).concat(['Outro dia']));
+    } else if (p === 'hora') {
+      perguntarHora();
+    } else if (p === 'placa') {
+      diz('Qual a placa do <b>' + esc(s.modelo) + '</b>? Assim a equipe já reconhece o carro na chegada.');
+      oferece(['Passo a placa na hora']);
+    } else if (p === 'nome') {
+      diz('E teu nome, pra equipe te chamar?');
+      oferece([]);
+    } else if (p === 'telefone') {
+      diz('Aviso por aqui quando o carro ficar pronto. Pode ser neste número mesmo?');
+      oferece([{ t: 'Pode ser este', prim: 1 }, 'Outro número']);
+    } else if (p === 'confirma') {
+      diz('Confere se tá tudo certo:' + cartaoResumo() + TAG + '<br>Posso confirmar?');
+      oferece([{ t: 'Confirmar', prim: 1 }, 'Trocar horário', 'Trocar serviço', 'Cancelar']);
+    }
+  }
+  function lin(a, b) { return '<div class="lin"><span>' + a + '</span><b>' + b + '</b></div>'; }
+  function cartaoResumo() {
+    var s = est.s, ex = exts(), dur = U.duracao(s.servico, ex), tot = U.valor(s.servico, s.porte, ex);
+    return '<div class="cartao">' + lin('Serviço', esc(nomeServ(s.servico))) +
+      lin('Adicionais', ex.length ? esc(ex.map(nomeExtra).join(', ')) : 'nenhum') +
+      lin('Carro', esc(s.modelo) + ' · ' + esc(C.portes[s.porte].curto)) +
+      lin('Placa', s.placa ? esc(s.placa) : 'informar na chegada') +
+      lin('Dia', esc(rotuloDia(s.data))) +
+      lin('Horário', hTxt(s.hora) + ', pronto lá pelas ' + hTxt(U.min2hm(U.hm2min(s.hora) + dur))) +
+      lin('Nome', esc(s.nome)) + lin('Telefone', esc(U.formatarTelefone(s.telefone))) +
+      '<div class="lin tot"><span>Total</span><b>' + brl(tot) + '</b></div></div>';
+  }
+  function ofertaUpsell() {
+    var s = est.s, ex = exts();
+    if (s.servico === 'expressa') return { tipo: 'upgrade', para: 'premium' };
+    if (s.servico === 'premium' && ex.indexOf('cera') < 0 && ex.indexOf('polimento') < 0) return { tipo: 'extra', id: 'cera' };
+    if (ex.indexOf('aroma') < 0) return { tipo: 'extra', id: 'aroma' };
+    return null;
+  }
+  function perguntarUpsell() {
+    var s = est.s, o = ofertaUpsell(), base = U.valor(s.servico, s.porte, exts());
+    est.oferta = o;
+    if (!o) { est.upsellFeito = true; avancar(); return; }
+    var carro = s.modelo ? ' do <b>' + esc(s.modelo) + '</b>' : '';
+    registrar('Oferecendo adicional (upsell): ' + (o.tipo === 'upgrade' ? 'subir para Premium' : nomeExtra(o.id)));
+    if (o.tipo === 'upgrade') {
+      var dif = U.valor('premium', s.porte, exts()) - base;
+      diz('A Expressa' + carro + ' fica <b>' + brl(base) + '</b>. Dica de quem entende: por mais <b>' + brl(dif) + '</b> ela vira Premium, com aspiração, painel e vidros por dentro. Quer subir pra Premium?');
+      oferece([{ t: 'Sobe pra Premium', prim: 1 }, 'Fica a Expressa']);
+    } else {
+      var e = U.extra(o.id), pe = U.precoExtra(o.id, s.porte);
+      var intro = est.combo ? 'Pra fechar o combo com chave de ouro: ' : 'A ' + esc(nomeServ(s.servico)) + carro + ' fica <b>' + brl(base) + '</b>. ';
+      diz(intro + 'quer incluir <b>' + esc(e.nome.toLowerCase()) + '</b> por mais ' + brl(pe) + '? ' + esc(e.desc) + ' Sem pressão, é só se fizer sentido.');
+      oferece([{ t: o.id === 'cera' ? 'Bota a cera' : 'Pode incluir', prim: 1 }, o.id === 'cera' ? 'Só a lavagem' : 'Não precisa']);
+    }
+  }
+  function maisPerto(livres, hora, n) {
+    var alvo = U.hm2min(hora);
+    return livres.map(function (l) { return l.hora; }).sort(function (a, b) { return Math.abs(U.hm2min(a) - alvo) - Math.abs(U.hm2min(b) - alvo); }).slice(0, n).sort();
+  }
+  function espalhar(livres, n, pref) {
+    var hs = livres.map(function (l) { return l.hora; });
+    if (pref) { var f = hs.filter(function (h) { return pref === 'manha' ? h < '12:00' : h >= '12:00'; }); if (f.length) hs = f; }
+    if (hs.length <= n) return hs;
+    var out = [];
+    for (var i = 0; i < n; i++) { var h = hs[Math.round(i * (hs.length - 1) / (n - 1))]; if (out.indexOf(h) < 0) out.push(h); }
+    return out;
+  }
+  function perguntarHora() {
+    var s = est.s, dur = U.duracao(s.servico, exts()), data = s.data, g = geracao;
+    est.sugestaoDia = null; est.horaSugerida = null;
+    enfileirar(function () {
+      return D.horariosLivres(data, dur).then(function (livres) {
+        if (g !== geracao || est.s !== s || s.data !== data) return;
+        registrar('Consultou a agenda: ' + livres.length + ' início(s) livre(s) em ' + ddmm(data) + ' para ' + durTxt(dur));
+        if (!livres.length) { est.ofertas = []; return semVaga(data, dur, g); }
+        est.ofertas = livres.map(function (l) { return l.hora; });
+        var ped = s.horaPedida; s.horaPedida = null;
+        if (ped) {
+          var ok = livres.filter(function (l) { return l.hora === ped; })[0];
+          if (ok) {
+            s.hora = ok.hora; s.box = ok.box; est.ofertas = [];
+            registrar('Horário ' + ok.hora + ' livre: segurando Box ' + ok.box + ' até a confirmação');
+            diz('Fechado: <b>' + hTxt(ok.hora) + '</b> tá livre, já seguro esse box pra ti.', { rapido: 1 });
+            avancar(); painel(); return;
+          }
+          var perto = maisPerto(livres, ped, 4), fora = U.hm2min(ped) < ABRE || U.hm2min(ped) + dur > FECHA;
+          est.horaSugerida = perto[0];
+          diz((fora ? hTxt(ped) + ' fica fora do nosso horário pra esse serviço (8h às 18h).' : 'Bah, ' + hTxt(ped) + ' já tá tomado.') + ' Os mais perto livres pra ' + esc(rotuloDia(data)) + ':');
+          oferece(perto.map(function (x, j) { return j ? x : { t: x, prim: 1 }; }).concat(['Outro dia']));
+          painel(); return;
+        }
+        var lista = espalhar(livres, 6, s.pref);
+        est.horaSugerida = lista[0];
+        diz('Olhei a agenda agora: pra <b>' + esc(rotuloDia(data)) + '</b> tenho estes horários livres (' + esc(nomeServ(s.servico)) + ', uns ' + durTxt(dur) + ').' + (lista.length < livres.length ? ' Quer outro? É só mandar a hora.' : '') + (s.pref === 'manha' ? '' : ' De manhã cedo costuma ter menos fila.'));
+        oferece(lista.map(function (x, j) { return j ? x : { t: x, prim: 1 }; }).concat(['Outro dia']));
+        painel();
+      });
+    });
+  }
+  function semVaga(data, dur, g) {
+    var fechando = data === hoje() && U.agoraMin() + dur > FECHA - 30;
+    function busca(i) {
+      if (g !== geracao) return null;
+      if (i > 10) { diz('Os próximos dias estão cheios pra esse serviço. Pra não te deixar na mão, vou chamar a equipe pra achar um encaixe.'); passarHumano('sem vaga na agenda'); return null; }
+      var d = U.somaDias(data, i);
+      return D.horariosLivres(d, dur).then(function (l) {
+        if (g !== geracao) return null;
+        if (!l.length) return busca(i + 1);
+        est.sugestaoDia = d;
+        registrar('Sem vaga em ' + ddmm(data) + ': sugerindo ' + ddmm(d));
+        diz((fechando ? 'Hoje não dá mais tempo pra esse serviço antes das 18h.' : 'Bah, ' + esc(rotuloDia(data)) + ' lotou pra esse serviço.') + ' O próximo dia com vaga é <b>' + esc(rotuloDia(d)) + '</b>. Serve?');
+        oferece([{ t: 'Serve, ' + chipDia(d), prim: 1 }, 'Outro dia']);
+        painel();
+        return null;
+      });
+    }
+    return busca(1);
+  }
+
+  function tratarPasso(p, ctx, det, novos) {
+    var s = est.s, sn = simNao(ctx), forte = !!(det && det.sc >= 2 && ['saudacao', 'agendar', 'obrigado', 'agora'].indexOf(det.id) < 0);
+    switch (p) {
+      case 'servico':
+        if (novos.servico || novos.servicoIgual) return 'ok';
+        if (/ajuda|escolher|diferenca|melhor|recomenda|indica|nao sei/.test(ctx.n)) { explicarServicos(); return 'respondido'; }
+        return false;
+      case 'modelo':
+        if (novos.modelo || novos.porte) return 'ok';
+        if (forte || /^(nao sei|sei la|nao lembro)/.test(ctx.n)) return false;
+        var m = limparModelo(ctx.raw); if (m) { s.modelo = m; return 'ok'; }
+        return false;
+      case 'porte':
+        return novos.porte ? 'ok' : false;
+      case 'extras':
+        if (novos.extras || novos.servico) { est.upsellFeito = true; diz('Boa escolha! Anotado.', { rapido: 1 }); return 'ok'; }
+        if (sn === 'nao' || novos.servicoIgual) { est.upsellFeito = true; diz('Tranquilo, sem problema. Seguimos.', { rapido: 1 }); return 'ok'; }
+        if (sn === 'sim' && est.oferta) {
+          if (est.oferta.tipo === 'upgrade') s.servico = 'premium'; else if (s.extras.indexOf(est.oferta.id) < 0) s.extras.push(est.oferta.id);
+          est.upsellFeito = true; diz('Boa escolha! Vai sair brilhando.', { rapido: 1 }); return 'ok';
+        }
+        return false;
+      case 'data':
+        if (novos.data) return 'ok';
+        if (/outro|outra/.test(ctx.n)) { diz('Manda o dia que fica bom: pode ser "sábado", "dia 20" ou "20/12".'); oferece([]); return 'respondido'; }
+        return false;
+      case 'hora':
+        if (novos.hora || novos.data) return 'ok';
+        if (est.sugestaoDia && sn === 'sim') { s.data = est.sugestaoDia; return 'ok'; }
+        if (/outro dia|outra data/.test(ctx.n)) { s.data = null; s.hora = null; est.ofertas = []; return 'ok'; }
+        if (est.horaSugerida && sn === 'sim') { s.horaPedida = est.horaSugerida; return 'ok'; }
+        if (/mais tarde|mais cedo|outro horario|outros horarios|tem mais/.test(ctx.n)) { s.pref = /cedo/.test(ctx.n) ? 'manha' : /tarde/.test(ctx.n) ? 'tarde' : null; return 'ok'; }
+        return false;
+      case 'placa':
+        if (novos.placa) return 'ok';
+        if (/na hora|nao sei|depois|nao lembro|sem placa|na chegada/.test(ctx.n)) { s.placa = ''; return 'ok'; }
+        if (/\b[a-z]{3}\s?\d/.test(ctx.n)) { diz('Hmm, essa placa não fechou. Manda no formato ABC1D23 (Mercosul) ou ABC-1234.'); return 'respondido'; }
+        return false;
+      case 'nome':
+        if (novos.nome) return 'ok';
+        if (forte) return false;
+        var nm = acharNome(ctx.raw, true); if (nm) { s.nome = nm; return 'ok'; }
+        return false;
+      case 'telefone':
+        if (novos.telefone) return 'ok';
+        if (/outro/.test(ctx.n)) { diz('Manda o número com DDD, tipo (51) 99999-9999.'); oferece([]); return 'respondido'; }
+        if (sn === 'sim' || /\b(este|esse|mesmo)\b/.test(ctx.n)) { s.telefone = TEL_DEMO; return 'ok'; }
+        return false;
+      case 'confirma':
+        if (/trocar (o )?horario|outro horario|mudar (o )?horario|trocar (a )?hora|mudar (a )?hora/.test(ctx.n)) { s.hora = null; s.box = null; return 'ok'; }
+        if (/trocar (o )?dia|outro dia|mudar (o )?dia|outra data/.test(ctx.n)) { s.data = null; s.hora = null; s.box = null; return 'ok'; }
+        if (/trocar (o )?servico|outro servico|mudar (o )?servico|trocar (a )?lavagem/.test(ctx.n)) { s.servico = null; s.extras = []; est.upsellFeito = false; est.combo = false; s.hora = null; s.box = null; return 'ok'; }
+        if (sn === 'sim') { salvar(); return 'respondido'; }
+        if (Object.keys(novos).length) return 'ok';
+        return false;
+    }
+    return false;
+  }
+  function explicarServicos() {
+    var ls = C.servicos.map(function (x) { return '<li><b>' + esc(x.nome) + '</b> (' + durTxt(x.duracaoMin) + '): ' + esc(x.desc) + '</li>'; }).join('');
+    diz('Resumindo sem enrolação:<ul>' + ls + '</ul>Pra maioria dos carros eu indico a <b>Premium</b>, a recomendada da casa: limpa por dentro e por fora sem tomar teu dia.');
+    oferece([{ t: 'Premium', prim: 1 }, 'Expressa', 'Detalhada Forte']);
+  }
+  function iniciarAgendamento() {
+    var s = est.s;
+    est.fluxo = 'agendar';
+    registrar('Fluxo de agendamento iniciado');
+    if (est.combo) {
+      var ex = exts(), dur = U.duracao(s.servico, ex);
+      diz((est.saudou ? '' : saud() + '! ') + 'Combo de respeito: <b>' + esc(ex.map(nomeExtra).join(' + ')) + '</b>' + (s.modelo ? ' no <b>' + esc(s.modelo) + '</b>' : '') +
+        '. A Lavagem Premium entra junto, porque ' + (ex.length > 1 ? 'os dois pedem' : 'esse serviço pede') + ' o carro limpo antes. Tudo junto leva umas <b>' + durTxt(dur) + '</b>: deixa de manhã e busca no fim da tarde.');
+    } else {
+      diz((est.saudou ? '' : saud() + '! ') + 'Bora agendar' + (s.servico ? ' a <b>' + esc(nomeServ(s.servico)) + '</b>' : '') + (s.modelo ? ' do <b>' + esc(s.modelo) + '</b>' : '') +
+        (s.data ? ' pra <b>' + esc(rotuloDia(s.data)) + '</b>' : '') + '! Em um minutinho tá feito.', { rapido: 1 });
+    }
+    est.saudou = true;
+    avancar();
+  }
+  function cancelarFluxo() {
+    est.fluxo = null; est.passo = null; est.ofertas = []; est.s.hora = null; est.s.box = null; est.s.horaPedida = null;
+    registrar('Agendamento em andamento cancelado pelo cliente');
+    diz('Sem problema, cancelei por aqui e nada foi marcado. Se quiser retomar, é só chamar.');
+    oferece(MENU);
+  }
+  function salvar() {
+    var s = est.s, ex = exts(), g = geracao;
+    registrar('Cliente confirmou. Salvando na agenda da loja...');
+    enfileirar(function () {
+      return D.criarAgendamento({
+        origem: 'whatsapp',
+        cliente: { nome: s.nome, telefone: s.telefone },
+        carro: { placa: s.placa || '', modelo: s.modelo, porte: s.porte },
+        servico: { tipo: s.servico, extras: ex },
+        data: s.data, hora: s.hora,
+        obs: 'Agendado pelo Forte (atendimento automático).' + (s.placa ? '' : ' Placa a informar na chegada.')
+      }).then(function (a) {
+        if (g !== geracao) return;
+        criados.push(a.id); recemCriado = a.id; est.ultimoAg = a; est.fluxo = null; est.passo = null; est.ofertas = [];
+        registrar('Agendamento salvo · origem WhatsApp · ' + ddmm(a.data) + ' às ' + a.hora + ' · Box ' + a.box, 'quente');
+        registrar('Lembrete da véspera programado para ' + a.cliente.nome);
+        diz('Fechado, <b>' + esc(a.cliente.nome.split(' ')[0]) + '</b>! Tá agendado:<div class="cartao">' + lin('Protocolo', '#' + esc(a.id.slice(-5).toUpperCase())) +
+          lin('Dia', esc(rotuloDia(a.data))) + lin('Horário', hTxt(a.hora) + ' · Box ' + a.box) +
+          lin('Serviço', esc(nomeServ(a.servico.tipo) + (a.servico.extras.length ? ' + ' + a.servico.extras.map(nomeExtra).join(' + ').toLowerCase() : ''))) +
+          '<div class="lin tot"><span>Total</span><b>' + brl(a.servico.valorTotal) + '</b></div></div>Chega uns 5 minutinhos antes: a tolerância é de ' + C.encaixe.toleranciaMin +
+          ' min, depois disso o box pode ir pro encaixe. Na véspera eu te lembro por aqui. <b>A top 1 de Porto Alegre te espera!</b>');
+        oferece(['Como chegar', 'Formas de pagamento', 'Valeu!']);
+        agendaDia = a.data;
+        est.s = { servico: null, extras: [], modelo: s.modelo, porte: s.porte, data: null, hora: null, box: null, horaPedida: null, placa: s.placa, nome: s.nome, telefone: s.telefone, pref: null };
+        est.upsellFeito = false; est.combo = false;
+        painel();
+      }, function (e) {
+        if (g !== geracao) return;
+        if (e && e.codigo === 'ocupado') {
+          s.hora = null; s.box = null;
+          registrar('Horário ocupado no último segundo: oferecendo outro');
+          diz('Eita, esse horário acabou de ser ocupado por outro cliente. Bora pegar outro:');
+          avancar(); painel(); return;
+        }
+        registrar('Erro ao salvar: ' + (e && e.message || 'desconhecido'));
+        diz('Não consegui salvar agora (' + esc(e && e.message || 'erro') + '). Pra não te deixar na mão, vou chamar a equipe.');
+        passarHumano('erro ao salvar');
+      });
+    });
+  }
+  function simularLembrete() {
+    var a = est.ultimoAg; if (!a) return;
+    if (est.humano) voltarRobo();
+    var dw = U.diaSemana(a.data), quando = a.data === hoje() ? 'hoje' : 'amanhã, ' + DIAS[dw] + ' (' + ddmm(a.data) + '),';
+    var serv = nomeServ(a.servico.tipo) + (a.servico.extras.length ? ' + ' + a.servico.extras.map(nomeExtra).join(' + ').toLowerCase() : '');
+    est.passo = 'lembrete'; est.fluxo = null;
+    registrar('Lembrete da véspera enviado (simulação)', 'quente');
+    nota('Lembrete automático da véspera (simulado)', true);
+    diz('Fala, <b>' + esc(a.cliente.nome.split(' ')[0]) + '</b>! Passando pra lembrar: ' + quando + ' às <b>' + hTxt(a.hora) + '</b> tem <b>' + esc(serv) + '</b>' +
+      (a.carro.modelo ? ' no teu ' + esc(a.carro.modelo) : '') + ' aqui no Lave No Forte. Tá confirmado?', { rotulo: 'Lembrete automático' });
+    oferece([{ t: 'Confirmado, tô indo', prim: 1 }, 'Preciso remarcar']);
+    painel();
+  }
+  function passarHumano(motivo) {
+    if (est.humano) return;
+    est.humano = true;
+    registrar('Transferido para a equipe · motivo: ' + motivo, 'hum');
+    if (motivo === 'reclamação') diz('Poxa, sinto muito por isso. Não é o padrão da casa. Já chamei alguém da equipe pra resolver contigo agora.');
+    else if (motivo === 'pedido do cliente') diz('Claro! Chamei alguém da equipe, já já te respondem aqui mesmo. Deixei anotado o que a gente conversou, pra tu não precisar repetir.');
+    nota('Conversa transferida para a equipe · o Forte pausou', true);
+    enfileirar(function () { renderChips([]); painel(); return espera(2200); });
+    diz('Oi! Aqui é da equipe do pátio do Lave No Forte. Já li a conversa. Como posso te ajudar?', { tipo: 'hum', rotulo: 'Equipe Lave No Forte · simulação' });
+    oferece(['Voltar pro Forte (robô)']);
+    painel();
+  }
+  function voltarRobo() {
+    if (!est.humano) return;
+    est.humano = false;
+    registrar('Conversa devolvida ao Forte');
+    nota('O Forte voltou a responder', false);
+    diz('Voltei! ' + (est.fluxo ? 'Seguimos de onde paramos.' : 'No que mais posso ajudar?'), { rapido: 1 });
+    if (est.fluxo) avancar(); else oferece(MENU);
+    painel();
+  }
+  function lavarAgora() {
+    var s = est.s, h = hoje(), g = geracao, dur = U.duracao(s.servico || 'expressa', exts());
+    est.saudou = true;
+    if (!abertoAgora()) {
+      var dia = U.agoraMin() < ABRE ? h : U.somaDias(h, 1);
+      est.agoraDia = dia; est.agoraHora = C.horario.abre; est.passo = 'agora';
+      registrar('Loja fechada agora: oferecendo o primeiro horário de ' + ddmm(dia));
+      diz('Agora a loja tá fechada: funciona todo dia, das 8h às 18h. Mas eu atendo 24h: já deixo teu box garantido pro primeiro horário de <b>' + esc(rotuloDia(dia)) + '</b>, às 8h. Bora?');
+      oferece([{ t: 'Garante pra mim', prim: 1 }, 'Prefiro outro dia']);
+      return;
+    }
+    enfileirar(function () {
+      return D.horariosLivres(h, dur).then(function (l) {
+        if (g !== geracao) return;
+        registrar('Consultou a agenda de hoje para encaixe: ' + l.length + ' início(s) livre(s)');
+        est.passo = 'agora';
+        if (l.length) {
+          est.agoraDia = h; est.agoraHora = l[0].hora;
+          diz('Dá sim! Quem chega sem hora entra no encaixe, conforme a fila. Mas olhei agora: o próximo box livre hoje é às <b>' + hTxt(l[0].hora) + '</b>. Se eu segurar pra ti, tu chega e entra direto, sem fila. Seguro?');
+          oferece([{ t: 'Segura pra mim', prim: 1 }, 'Vou chegar sem marcar']);
+        } else {
+          est.agoraDia = U.somaDias(h, 1); est.agoraHora = C.horario.abre;
+          diz('Hoje os boxes estão tomados pelos horários marcados. Dá pra tentar o encaixe chegando (depende da fila), ou eu garanto teu box amanhã cedo, às 8h. Como prefere?');
+          oferece([{ t: 'Garante amanhã cedo', prim: 1 }, 'Vou tentar o encaixe']);
+        }
+        painel();
+      });
+    });
+  }
+
+  /* ---------------- respostas de informação ---------------- */
+  var CAB = { P: 'Hatch', M: 'Sedã', G: 'SUV/picape' };
+  function tabela(lista) {
+    var ps = Object.keys(C.portes);
+    return '<table><thead><tr><th>Serviço</th>' + ps.map(function (p) { return '<th class="v">' + (CAB[p] || p) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      lista.map(function (sv) { return '<tr><td>' + esc(sv.nome.replace('Lavagem ', '')) + '</td>' + ps.map(function (p) { return '<td class="v">' + brl(sv.preco[p]) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+  }
+  var INFO = {
+    saudacao: function () {
+      if (est.saudou) { diz('Opa, tô aqui! No que posso ajudar?', { rapido: 1 }); oferece(MENU); return; }
+      est.saudou = true;
+      diz(saud() + '! Aqui é o <b>Forte</b>, o atendente automático do Lave No Forte. Agendo teu horário em um minuto, passo preço e endereço, e chamo a equipe se precisar. Manda ver:');
+      oferece(MENU);
+    },
+    preco: function (ctx) {
+      var s = est.s, ex = exts(), tudo = /todos|tabela/.test(ctx.n);
+      if (s.servico && s.porte && !tudo) {
+        var sv = U.servico(s.servico), tot = U.valor(s.servico, s.porte, ex), dur = U.duracao(s.servico, ex);
+        diz('A <b>' + esc(sv.nome) + '</b>' + (s.modelo ? ' pro <b>' + esc(s.modelo) + '</b>' : ' pra ' + esc(C.portes[s.porte].curto)) + ' sai <b>' + brl(sv.preco[s.porte]) + '</b>' +
+          (ex.length ? ', e com ' + esc(ex.map(nomeExtra).join(' + ').toLowerCase()) + ' fica <b>' + brl(tot) + '</b>' : '') + ', uns ' + durTxt(dur) + '. Inclui ' + esc(sv.resumo) + '.<br>' + TAG);
+        oferece([{ t: 'Agendar essa', prim: 1 }, 'Ver adicionais', 'Ver todos os preços']);
+        return;
+      }
+      if (s.servico && !tudo) {
+        diz('A <b>' + esc(nomeServ(s.servico)) + '</b> depende do porte:' + tabela([U.servico(s.servico)]) + 'Qual é o teu carro?<br>' + TAG);
+        oferece(['Onix', 'Corolla', 'Compass', 'Qual o porte do meu carro?']);
+        return;
+      }
+      diz('Tabela da casa por porte do carro:' + tabela(C.servicos) + 'Cera, polimento, higienização e outros adicionais à parte.<br>' + TAG);
+      oferece([{ t: 'Agendar lavagem', prim: 1 }, 'Ver adicionais', 'Qual o porte do meu carro?']);
+    },
+    adicionais: function () {
+      var p = est.s.porte;
+      var ls = C.extras.map(function (e) {
+        var pr = typeof e.preco === 'object' ? (p ? brl(e.preco[p]) : brl(e.preco.P) + ' a ' + brl(e.preco.G)) : brl(e.preco);
+        return '<li><b>' + esc(e.nome) + '</b>, ' + pr + ': ' + esc(e.desc) + '</li>';
+      }).join('');
+      diz('Adicionais pra turbinar a lavagem' + (p ? ' (' + esc(C.portes[p].curto) + ')' : '') + ':<ul>' + ls + '</ul>' + TAG);
+      oferece([{ t: 'Agendar lavagem', prim: 1 }, 'Ver preços']);
+    },
+    servicos: function () {
+      var ls = C.servicos.map(function (x) { return '<li><b>' + esc(x.nome) + '</b>: ' + esc(x.resumo) + '</li>'; }).join('');
+      diz('Aqui é lavagem premium, polimento e higienização. As lavagens:<ul>' + ls + '</ul>E tem adicional: ' + esc(C.extras.map(function (e) { return e.nome.toLowerCase(); }).join(', ')) + '.');
+      oferece([{ t: 'Agendar lavagem', prim: 1 }, 'Ver preços', 'Ver adicionais']);
+    },
+    duracao: function () {
+      var s = est.s;
+      if (s.servico) diz('A ' + esc(nomeServ(s.servico)) + (exts().length ? ' com os adicionais' : '') + ' leva uns <b>' + durTxt(U.duracao(s.servico, exts())) + '</b>. Com horário marcado, o carro entra na hora e tu já sabe quando buscar.');
+      else diz('Depende do serviço: Expressa uns ' + durTxt(U.servico('expressa').duracaoMin) + ', Premium ' + durTxt(U.servico('premium').duracaoMin) + ' e Detalhada Forte ' + durTxt(U.servico('detalhada').duracaoMin) + '. Polimento e higienização levam umas ' + durTxt(U.extra('polimento').duracaoMin) + ' cada.');
+      oferece([{ t: 'Agendar lavagem', prim: 1 }, 'Ver preços']);
+    },
+    funcionamento: function (ctx) {
+      var dom = /domingo/.test(ctx.n) || !!acha(ctx, 'domingo'), sab = /sabado/.test(ctx.n), fer = /feriado/.test(ctx.n);
+      var t = dom ? 'Abre sim! Domingo também, das <b>8h às 18h</b>. Aqui é todo dia, sem folga.' : sab ? 'Sábado tem sim, das <b>8h às 18h</b>. Aliás, todo dia da semana, domingo incluído.' : 'A gente abre <b>todo dia, de segunda a domingo, das 8h às 18h</b>.';
+      t += abertoAgora() ? ' Agora mesmo tá aberto, a todo vapor.' : ' Agora tá fechado, mas eu atendo 24h e já posso deixar teu horário garantido.';
+      if (fer) t += ' Em feriado, a equipe confirma o horário por aqui.';
+      diz(t);
+      registrar('Obs.: o Google mostra fechamento às ' + C.horario.fechaNoGoogle.replace(':', 'h') + ' e o Instagram diz 18h. Confirmar com a loja.');
+      oferece([{ t: dom ? 'Agendar pro domingo' : 'Agendar lavagem', prim: 1 }, 'Como chegar']);
+    },
+    endereco: function () {
+      diz('Fica na <b>' + esc(C.endereco) + '</b>. Aberto todo dia, das 8h às 18h.<br>' + linkMapa());
+      oferece([{ t: 'Agendar lavagem', prim: 1 }, 'Formas de pagamento']);
+    },
+    pagamento: function () {
+      var fs = C.pagamentos.map(function (p) { return p.nome; });
+      diz('Aceitamos <b>' + esc(fs.slice(0, -1).join(', ') + ' e ' + fs[fs.length - 1]) + '</b>. Paga na retirada, depois de conferir o carro brilhando.<br><span class="tag-ex">exemplo · a confirmar</span>');
+      oferece([{ t: 'Agendar lavagem', prim: 1 }, 'Ver preços']);
+    },
+    plano: function () {
+      var P = C.plano, sv = U.servico(P.servico), p = est.s.porte, ps = Object.keys(C.portes);
+      function v(op, pt) { return Math.round(sv.preco[pt] * op.lavagens * (1 - op.desconto)); }
+      var corpo = p
+        ? '<ul>' + P.opcoes.map(function (op) { return '<li><b>' + esc(op.nome) + '</b>: ' + op.lavagens + ' lavagens por mês, <b>' + brl(v(op, p)) + '/mês</b> (' + Math.round(op.desconto * 100) + '% de desconto)</li>'; }).join('') + '</ul>'
+        : '<table><thead><tr><th>Plano</th>' + ps.map(function (x) { return '<th class="v">' + CAB[x] + '</th>'; }).join('') + '</tr></thead><tbody>' +
+          P.opcoes.map(function (op) { return '<tr><td>' + esc(op.nome) + ' (' + op.lavagens + 'x)</td>' + ps.map(function (x) { return '<td class="v">' + brl(v(op, x)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+      diz('Tem o <b>' + esc(P.nome) + '</b>, plano mensal com a ' + esc(sv.nome) + (p ? ' pro <b>' + esc(est.s.modelo || C.portes[p].curto) + '</b>' : '') + ':' + corpo + (p ? '' : 'Me diz o carro que eu calculo certinho. ') + TAG);
+      oferece([{ t: 'Falar com a equipe sobre o clube', prim: 1 }, 'Agendar lavagem']);
+    },
+    porteInfo: function () {
+      var ls = Object.keys(C.portes).map(function (k) { return '<li><b>' + esc(C.portes[k].nome) + '</b>: ' + esc(C.portes[k].ex) + '</li>'; }).join('');
+      diz('É pelo tamanho do carro:<ul>' + ls + '</ul>Me diz o modelo que eu já enquadro pra ti.');
+      oferece(['Onix', 'Corolla', 'Compass']);
+    },
+    moto: function () {
+      diz('Essa eu não consigo te garantir: o forte da casa é carro (hatch, sedã, SUV e picape). Pra outro tipo de veículo, melhor confirmar com a equipe. Chamo alguém?');
+      oferece([{ t: 'Chama a equipe', prim: 1 }, 'Agendar pro carro']);
+    },
+    obrigado: function () {
+      diz('Tamo junto! Qualquer coisa, é só chamar. <b>A top 1 de Porto Alegre, Lave No Forte!</b>', { rapido: 1 });
+      oferece(['Agendar lavagem']);
+    },
+    cancelar: function () {
+      if (est.ultimoAg) { diz('Pra cancelar ou trocar o horário sem perder a vaga, chamo a equipe agora.'); passarHumano('cancelar ou remarcar'); }
+      else { diz('Não achei agendamento nesta conversa. Se marcou por outro canal, a equipe confere pra ti.'); oferece([{ t: 'Falar com a equipe', prim: 1 }, 'Agendar lavagem']); }
+    }
+  };
+  function naoEntendi() {
+    est.naoEntendi++;
+    registrar('Não entendeu a mensagem (' + est.naoEntendi + 'ª vez): respondeu com opções');
+    if (est.naoEntendi >= 2) {
+      diz('Essa também me pegou. Pra não te deixar na mão, posso chamar alguém da equipe agora, ou tu escolhe uma opção:');
+      oferece([{ t: 'Falar com a equipe', prim: 1 }, 'Agendar lavagem', 'Ver preços', 'Endereço e horário']);
+    } else {
+      diz('Opa, essa eu não peguei de primeira. Sou o robô da casa e ainda tô aprendendo. Posso te ajudar com:');
+      oferece(MENU);
+    }
+  }
+  function detContexto(id) { return { id: id, nome: NOME_INT[id], sc: 1, conf: 0.62, termos: ['pelo contexto da conversa'] }; }
+
+  /* ---------------- cérebro: decide o que fazer com cada mensagem ---------------- */
+  function processar(texto) {
+    var ctx = contexto(texto), det = detectar(ctx), sn;
+    if (est.humano) {
+      if (/\b(voltar|robo)\b/.test(ctx.n)) { mostrarIntencao({ id: 'voltar', nome: 'Voltar ao robô', conf: 0.95, termos: ['voltar'] }, {}, ctx); voltarRobo(); return; }
+      mostrarIntencao(det, {}, ctx, 'Mensagem encaminhada para a equipe. O Forte não responde neste modo.');
+      registrar('Mensagem encaminhada para a equipe', 'hum');
+      painel(); return;
+    }
+    if (est.passo === 'lembrete') {
+      est.passo = null; sn = simNao(ctx);
+      if ((det && det.id === 'cancelar') || /remarcar|nao vou|nao consigo|outro dia/.test(ctx.n) || sn === 'nao') {
+        mostrarIntencao(detContexto('cancelar'), {}, ctx);
+        diz('Tranquilo! Pra trocar sem perder a vaga, chamo a equipe agora.'); passarHumano('remarcar pelo lembrete'); return;
+      }
+      if (sn === 'sim') {
+        mostrarIntencao({ id: 'conf', nome: 'Confirmou presença', conf: 0.93, termos: ['confirmado'] }, {}, ctx);
+        registrar('Cliente confirmou presença pelo lembrete', 'quente');
+        diz('Show! Box separado e equipe avisada. ' + (est.ultimoAg && est.ultimoAg.data === hoje() ? 'Até já!' : 'Até amanhã!'));
+        oferece(['Como chegar', 'Formas de pagamento']); painel(); return;
+      }
+    }
+    if (est.passo === 'agora') {
+      est.passo = null; sn = simNao(ctx);
+      if (/sem marcar|encaixe|tentar|vou chegar|so chegar/.test(ctx.n) || sn === 'nao') {
+        mostrarIntencao(detContexto('agora'), {}, ctx);
+        registrar('Cliente vai tentar o encaixe sem horário');
+        diz('Fechou! Chega que a equipe te encaixa na fila. Só lembra: quem tem horário marcado tem prioridade, então pode rolar uma esperinha.<br>' + linkMapa());
+        oferece(['Agendar mesmo assim', 'Formas de pagamento']); painel(); return;
+      }
+      if (/outro dia/.test(ctx.n)) { mostrarIntencao(detContexto('agendar'), {}, ctx); est.s.data = null; iniciarAgendamento(); painel(); return; }
+      if (sn === 'sim' || /segura|garant/.test(ctx.n)) {
+        mostrarIntencao(detContexto('agendar'), {}, ctx);
+        est.fluxo = 'agendar'; est.s.data = est.agoraDia; est.s.horaPedida = est.agoraHora;
+        registrar('Fluxo de agendamento iniciado (segurando ' + est.agoraHora + ')');
+        diz('Segurando! Só preciso de uns detalhes rapidinho.', { rapido: 1 });
+        avancar(); painel(); return;
+      }
+    }
+    var novos = extrair(ctx), temDado = Object.keys(novos).filter(function (k) { return k !== 'servicoIgual'; }).length > 0;
+    if (!det && temDado && !est.fluxo) {
+      if (est.ultimaInt === 'plano' && (novos.modelo || novos.porte)) det = detContexto('plano');
+      else if (novos.data || novos.hora) det = detContexto('agendar');
+      else if (novos.servico || novos.extras) det = detContexto(est.ultimaInt === 'preco' ? 'preco' : 'agendar');
+      else if (novos.modelo || novos.porte) det = detContexto('preco');
+    }
+    mostrarIntencao(det, novos, ctx);
+    if (det) est.ultimaInt = det.id;
+    if (det && (det.id === 'humano' || det.id === 'reclamacao')) { passarHumano(det.id === 'humano' ? 'pedido do cliente' : 'reclamação'); return; }
+    if (det && det.id === 'cancelar' && est.fluxo) { cancelarFluxo(); painel(); return; }
+    if (est.fluxo === 'agendar') {
+      var r = tratarPasso(est.passo, ctx, det, novos);
+      if (r === 'respondido') { painel(); return; }
+      if (r === 'ok') { est.naoEntendi = 0; avancar(); painel(); return; }
+      if (det && INFO[det.id] && ['saudacao', 'obrigado', 'cancelar'].indexOf(det.id) < 0) {
+        INFO[det.id](ctx, novos); diz('Agora, voltando ao teu agendamento:', { rapido: 1 }); avancar(); painel(); return;
+      }
+      if ((det && ['agendar', 'saudacao', 'obrigado', 'agora'].indexOf(det.id) > -1) || temDado) { avancar(); painel(); return; }
+      est.naoEntendi++;
+      registrar('Não entendeu dentro do agendamento: repetiu a dica do passo');
+      diz('Opa, não peguei essa. ' + DICA[est.passo], { rapido: 1 });
+      oferece(est.ultChips.concat(est.naoEntendi >= 2 ? ['Falar com a equipe'] : []));
+      painel(); return;
+    }
+    if (!det) { naoEntendi(); painel(); return; }
+    est.naoEntendi = 0;
+    if (!est.saudou && ['saudacao', 'agendar', 'agora'].indexOf(det.id) < 0 && algum(ctx, ['bom dia', 'boa tarde', 'boa noite', '=oi', '=ola', '=opa', '=salve'])) {
+      est.saudou = true; diz(saud() + '! Aqui é o Forte, do Lave No Forte.', { rapido: 1 });
+    }
+    if (det.id === 'agendar') iniciarAgendamento();
+    else if (det.id === 'agora') lavarAgora();
+    else if (INFO[det.id]) INFO[det.id](ctx, novos);
+    else naoEntendi();
+    painel();
+  }
+
+  /* ---------------- interface do chat ---------------- */
+  var chipsEl = $('chips'), input = $('msg'), statusEl = $('statusChat'), palco = $('palco');
+  var TICKS = '<svg class="ticks" viewBox="0 0 16 11" aria-hidden="true"><path class="t1" d="M1 6l3 3 6.5-7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path class="t2" d="M6.5 9l1 .8L14.5 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var autoClique = false;
+  function rolar() { chatEl.scrollTop = chatEl.scrollHeight; }
+  function addMsg(tipo, html, rotulo) {
+    var el = document.createElement('div');
+    el.className = 'msg ' + tipo + (tipo === 'cli' ? ' env' : '');
+    el.innerHTML = (rotulo ? '<span class="rotulo">' + esc(rotulo) + '</span>' : '') + '<div>' + html + '</div><div class="meta"><time>' + agoraHM() + '</time>' +
+      (tipo === 'cli' ? '<span class="sr">Enviada</span>' + TICKS : '') + '</div>';
+    chatEl.appendChild(el); rolar();
+    return el;
+  }
+  function addNota(txt, quente) {
+    var p = document.createElement('p'); p.className = 'nota-sis' + (quente ? ' quente' : ''); p.textContent = txt;
+    chatEl.appendChild(p); rolar();
+  }
+  function marcarLidas() {
+    Array.prototype.forEach.call(chatEl.querySelectorAll('.msg.cli:not(.lido)'), function (m) {
+      m.classList.remove('env'); m.classList.add('entr', 'lido');
+      var s = m.querySelector('.sr'); if (s) s.textContent = 'Lida';
+    });
+  }
+  function digitando(ms) {
+    marcarLidas();
+    var el = document.createElement('div');
+    el.className = 'digitando'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = '<i></i><i></i><i></i>';
+    chatEl.appendChild(el); rolar();
+    statusEl.textContent = 'digitando...'; statusEl.className = 'digit';
+    return espera(ms).then(function () { if (el.parentNode) el.parentNode.removeChild(el); statusEl.textContent = 'online'; statusEl.className = ''; });
+  }
+  function renderChips(lista) {
+    est.ultChips = (lista || []).slice();
+    chipsEl.innerHTML = '';
+    est.ultChips.forEach(function (c) {
+      var o = typeof c === 'string' ? { t: c } : c, b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip' + (o.prim ? ' prim' : ''); b.textContent = o.t;
+      b.addEventListener('click', function () { if (!autoClique) pararCenario(); enviar(o.v || o.t); });
+      chipsEl.appendChild(b);
+    });
+  }
+  function limparChips() { chipsEl.innerHTML = ''; }
+  function chipsAtuais() { return chipsEl.querySelectorAll('.chip'); }
+  function enviar(texto) {
+    texto = String(texto || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+    if (!texto) return;
+    var el = addMsg('cli', esc(texto));
+    setTimeout(function () { if (!el.classList.contains('lido')) { el.classList.remove('env'); el.classList.add('entr'); } }, 350);
+    limparChips(); input.value = '';
+    try { processar(texto); } catch (e) {
+      if (window.console) console.error(e);
+      diz('Opa, me enrolei aqui. Pode repetir de outro jeito?'); oferece(MENU);
+    }
+    sinalizarBast();
+  }
+  $('form').addEventListener('submit', function (e) { e.preventDefault(); pararCenario(); enviar(input.value); input.focus(); });
+
+  /* ---------------- bastidores ---------------- */
+  var agendaDia = hoje(), ultimaDataSeguida = null, ocup = [], intUI = null;
+  var PASSO_TXT = { servico: 'perguntando o serviço', modelo: 'perguntando o modelo do carro', porte: 'perguntando o porte', extras: 'oferecendo um adicional (upsell)',
+    data: 'perguntando o dia', hora: 'consultando horários livres', placa: 'pedindo a placa', nome: 'pedindo o nome', telefone: 'confirmando o telefone',
+    confirma: 'aguardando a confirmação do resumo', lembrete: 'aguardando resposta do lembrete', agora: 'oferecendo segurar um box agora' };
+  var ROT_SLOT = { servico: 'Serviço', extras: 'Adicional', modelo: 'Carro', porte: 'Porte', placa: 'Placa', telefone: 'Telefone', nome: 'Nome', data: 'Dia', hora: 'Hora pedida' };
+  function valorSlot(k, v) {
+    if (k === 'servico') return nomeServ(v);
+    if (k === 'extras') return exts().map(nomeExtra).join(', ') || 'removido';
+    if (k === 'porte') return C.portes[v] ? C.portes[v].curto : v;
+    if (k === 'data') return rotuloDia(v);
+    if (k === 'telefone') return U.formatarTelefone(v);
+    if (k === 'hora') return hTxt(v);
+    return v;
+  }
+  function mostrarIntencao(det, novos, ctx, obs) { intUI = { det: det, novos: novos || {}, cor: ctx ? ctx.correcoes : [], obs: obs || '' }; }
+  function painel() { renderModo(); renderIntencao(); renderSlots(); renderAgenda(); renderLembrete(); }
+  function renderModo() {
+    $('modoRobo').classList.toggle('on', !est.humano);
+    $('modoHum').classList.toggle('on', est.humano);
+    var sel = $('seloBot'); sel.textContent = est.humano ? 'Equipe · humano' : 'Forte · robô'; sel.classList.toggle('hum', est.humano);
+    $('modoInfo').innerHTML = est.humano
+      ? 'A equipe assumiu a conversa e recebeu o resumo do que o cliente já disse. O Forte pausou. <button type="button" class="btn-mini" id="btnDevolver">Devolver ao robô</button>'
+      : 'O Forte responde sozinho. Se o cliente pedir uma pessoa ou reclamar, a conversa vai para a equipe.';
+    var b = $('btnDevolver');
+    if (b) b.addEventListener('click', function () { pararCenario(); voltarRobo(); });
+  }
+  function renderIntencao() {
+    var box = $('intencao');
+    if (!intUI) { box.innerHTML = '<div class="int-nome nada">Aguardando cliente</div><div class="barra"><i></i></div><div class="int-sub"><span>Confiança</span><span>—</span></div>'; return; }
+    var d = intUI.det, conf = d ? Math.round(d.conf * 100) : 25, termos = [];
+    (d ? d.termos : []).forEach(function (t) { termos.push('<span class="termo">' + esc(t) + '</span>'); });
+    intUI.cor.forEach(function (c) { termos.push('<span class="termo cor">corrigiu ' + esc(c) + '</span>'); });
+    Object.keys(intUI.novos).forEach(function (k) { if (ROT_SLOT[k]) termos.push('<span class="termo dado">' + ROT_SLOT[k] + ': ' + esc(valorSlot(k, intUI.novos[k])) + '</span>'); });
+    var passo = intUI.obs ? esc(intUI.obs) : est.humano ? 'Conversa com a <b>equipe</b>.' : est.passo ? 'Agora: <b>' + PASSO_TXT[est.passo] + '</b>' : 'Sem fluxo aberto: responde e oferece opções.';
+    box.innerHTML = '<div class="int-nome' + (d ? '' : ' nada') + '">' + esc(d ? d.nome : 'Não entendeu') + '</div><div class="barra"><i style="width:' + conf + '%"></i></div>' +
+      '<div class="int-sub"><span>Confiança</span><span>' + conf + '%</span></div>' + (termos.length ? '<div class="termos">' + termos.join('') + '</div>' : '') + '<p class="passo">' + passo + '</p>';
+  }
+  function renderSlots() {
+    var s = est.s, ex = exts(), fl = est.fluxo === 'agendar';
+    var linhas = [
+      ['servico', 'Serviço', s.servico ? nomeServ(s.servico) : null],
+      ['extras', 'Adicionais', ex.length ? ex.map(nomeExtra).join(', ') : (est.upsellFeito ? 'nenhum' : null)],
+      ['modelo', 'Carro', s.modelo],
+      ['porte', 'Porte', s.porte ? C.portes[s.porte].nome : null],
+      ['data', 'Dia', s.data ? rotuloDia(s.data) : null],
+      ['hora', 'Horário', s.hora ? hTxt(s.hora) + ' até ' + hTxt(U.min2hm(U.hm2min(s.hora) + U.duracao(s.servico, ex))) + ' · Box ' + s.box : (s.horaPedida ? 'pediu ' + hTxt(s.horaPedida) : null)],
+      ['placa', 'Placa', s.placa ? s.placa : (s.placa === '' ? 'na chegada' : null)],
+      ['nome', 'Nome', s.nome],
+      ['telefone', 'Telefone', s.telefone ? U.formatarTelefone(s.telefone) : null]
+    ];
+    $('slots').innerHTML = linhas.map(function (l) {
+      var cls = fl && est.passo === l[0] ? 'atual' : l[2] ? 'ok' : 'vazio';
+      return '<li class="' + cls + '"><i class="led" aria-hidden="true"></i><span>' + l[1] + '</span><b>' + esc(l[2] || (cls === 'atual' ? 'perguntando...' : '—')) + '</b></li>';
+    }).join('');
+    if (s.servico && s.porte) { $('total').textContent = brl(U.valor(s.servico, s.porte, ex)); $('duracaoTot').textContent = '· ' + durTxt(U.duracao(s.servico, ex)); }
+    else { $('total').textContent = '—'; $('duracaoTot').textContent = ''; }
+  }
+  function renderAgenda() {
+    var s = est.s;
+    if (s.data && s.data !== ultimaDataSeguida) { agendaDia = s.data; ultimaDataSeguida = s.data; }
+    var dia = agendaDia, h = hoje(), passo = C.horario.intervaloMin, agora = U.agoraMin(), mapa = {}, segura = {}, sug = {};
+    $('diaAgenda').textContent = chipDia(dia) + (dia === h || dia === U.somaDias(h, 1) ? ' ' + ddmm(dia) : '');
+    ocup.forEach(function (o) { if (o.data === dia) mapa[o.hora + '|' + o.box] = o.agendamentoId; });
+    if (s.hora && s.box && s.data === dia) U.blocos(s.hora, U.duracao(s.servico, exts())).forEach(function (x) { segura[x + '|' + s.box] = 1; });
+    if (s.data === dia) est.ofertas.forEach(function (o) { sug[o] = 1; });
+    var html = '<span></span>' + C.boxes.map(function (b) { return '<span class="bx">' + esc(b) + '</span>'; }).join(''), livres = 0, total = 0, acendeu = false;
+    for (var t = ABRE; t < FECHA; t += passo) {
+      var hm = U.min2hm(t), pas = dia < h || (dia === h && t + passo <= agora);
+      html += '<span class="h' + (sug[hm] ? ' sug' : '') + '">' + hm + '</span>';
+      for (var b = 1; b <= C.boxes.length; b++) {
+        var id = mapa[hm + '|' + b], cls = 'c';
+        if (id) { cls += criados.indexOf(id) > -1 ? ' forte' : ' ocup'; if (id === recemCriado) { cls += ' novo'; acendeu = true; } }
+        else if (segura[hm + '|' + b]) cls += ' segura';
+        else { if (sug[hm]) cls += ' sug'; if (!pas) livres++; }
+        if (pas) cls += ' passado';
+        total++;
+        html += '<span class="' + cls + '" title="' + esc(C.boxes[b - 1]) + ' · ' + hm + (id ? ' · ocupado' : segura[hm + '|' + b] ? ' · segurando' : ' · livre') + '"></span>';
+      }
+    }
+    if (acendeu) recemCriado = null;
+    $('agenda').innerHTML = html;
+    $('agendaRes').textContent = livres + ' de ' + total + ' meias horas livres neste dia' + (criados.length ? ' · ' + criados.length + ' agendamento(s) fechado(s) pelo Forte nesta demonstração' : '') + '.';
+  }
+  function renderLembrete() {
+    var a = est.ultimoAg, el = $('lembrete');
+    if (!a) { el.innerHTML = '<div class="lemb">Quando o Forte fechar um agendamento, o lembrete automático da véspera aparece programado aqui.</div>'; return; }
+    var vesp = U.somaDias(a.data, -1);
+    var quando = vesp >= hoje() ? DIAS_C[U.diaSemana(vesp)] + ', ' + ddmm(vesp) + ' às 18h' : 'hoje, 1h antes (' + hTxt(U.min2hm(Math.max(0, U.hm2min(a.hora) - 60))) + ')';
+    el.innerHTML = '<div class="lemb">Programado para <b>' + esc(quando) + '</b>, para ' + esc(a.cliente.nome) + ' · ' + esc(U.formatarTelefone(a.cliente.telefone)) +
+      '<q>Fala, ' + esc(a.cliente.nome.split(' ')[0]) + '! Passando pra lembrar do teu horário às ' + hTxt(a.hora) + '. Tá confirmado?</q>' +
+      '<button type="button" class="btn-mini" id="btnLembrete">Simular lembrete agora</button></div>';
+    $('btnLembrete').addEventListener('click', function () { pararCenario(); trocarAba('conversa'); simularLembrete(); });
+  }
+  function registrar(txt, cls) {
+    var r = $('registro'), li = document.createElement('li');
+    if (cls) li.className = cls;
+    li.innerHTML = '<time>' + agoraHM() + '</time><span>' + esc(txt) + '</span>';
+    r.insertBefore(li, r.firstChild);
+    while (r.children.length > 40) r.removeChild(r.lastChild);
+  }
+  $('diaAnt').addEventListener('click', function () { agendaDia = U.somaDias(agendaDia, -1); renderAgenda(); });
+  $('diaProx').addEventListener('click', function () { agendaDia = U.somaDias(agendaDia, 1); renderAgenda(); });
+
+  /* ---------------- abas no celular ---------------- */
+  var abas = document.querySelectorAll('.abas button');
+  function trocarAba(a) {
+    palco.setAttribute('data-aba', a);
+    Array.prototype.forEach.call(abas, function (b) { b.setAttribute('aria-selected', b.getAttribute('data-aba') === a ? 'true' : 'false'); });
+    if (a === 'bastidores') $('pontoBast').hidden = true;
+  }
+  Array.prototype.forEach.call(abas, function (b) { b.addEventListener('click', function () { trocarAba(b.getAttribute('data-aba')); }); });
+  function sinalizarBast() {
+    if (palco.getAttribute('data-aba') !== 'bastidores' && window.matchMedia && window.matchMedia('(max-width: 899px)').matches) $('pontoBast').hidden = false;
+  }
+
+  /* ---------------- cenários prontos ---------------- */
+  /* "passo>texto": antes de mandar, avança tocando na 1ª resposta rápida até o robô chegar nesse passo */
+  var CENARIOS = [
+    { t: 'Cliente quer agendar sábado', d: 'Premium com cera, do pedido ao resumo confirmado', p: ['Bom dia! Quero agendar uma lavagem completa pro sábado', 'É um Onix', '@0', 'hora>@0', 'placa>IZA4B21', 'nome>Rafael Machado', 'telefone>@0', 'confirma>@0'] },
+    { t: 'Cliente quer lavar agora, sem horário', d: 'O Forte olha a agenda e segura o próximo box livre', p: ['Tô aqui perto. Dá pra lavar agora, sem horário?', '@0', 'Expressa, é um Gol', 'placa>IZB2C34', 'nome>Diego', 'telefone>@0', 'confirma>@0'] },
+    { t: 'Cliente pergunta se abre domingo', d: 'Horário, endereço com mapa e pagamento', p: ['Bah, vocês abrem domingo?', 'E fica onde?', 'Aceita pix?', 'Valeu!'] },
+    { t: 'Cliente quer polimento + higienização', d: 'Combo de dia inteiro: só sobra horário de manhã', p: ['Oi! Quero fazer polimento e higienização no meu Compass', '@0', 'data>@0', 'hora>@0', 'placa>JAU7E19', 'nome>Patrícia', 'telefone>@0', 'confirma>@0'] },
+    { t: 'Cliente digita tudo errado', d: 'Erro de digitação e memória entre perguntas', p: ['qnto ta a lavajem conpleta pro corola?', 'e a detalhada?', 'blz, quero marca pra amanha de manha', '@0', 'hora>@0', 'placa>@0', 'nome>Me chamo Juliana', 'telefone>51 90000-4321', 'confirma>@0'] },
+    { t: 'Cliente pede atendente humano', d: 'Passa para a equipe e mostra nos bastidores', p: ['Boa tarde, quanto custa uma lavagem?', 'Prefiro falar com um atendente'] },
+    { t: 'Cliente pergunta do plano mensal', d: 'Calcula o Clube Forte pelo carro do cliente', p: ['Vocês têm plano mensal?', 'Meu carro é um HB20', 'Como funciona o pagamento?'] },
+    { t: 'Pergunta fora do roteiro', d: 'Não entendeu? Não trava: dá opções e chama a equipe', p: ['Vocês lavam moto?', 'E tem café pra quem espera?', 'Chama alguém da equipe então'] }
+  ];
+  var cenTok = 0, cenAtivo = -1;
+  $('listaCen').innerHTML = CENARIOS.map(function (c, i) {
+    return '<button type="button" class="cen" aria-pressed="false" data-i="' + i + '"><span class="n" aria-hidden="true">' + U.pad(i + 1) + '</span><b>' + esc(c.t) + '</b><small>' + esc(c.d) + '</small></button>';
+  }).join('');
+  var botoesCen = document.querySelectorAll('.cen');
+  Array.prototype.forEach.call(botoesCen, function (b) { b.addEventListener('click', function () { rodarCenario(+b.getAttribute('data-i')); }); });
+  function marcarCen() {
+    Array.prototype.forEach.call(botoesCen, function (b, i) { b.classList.toggle('ativo', i === cenAtivo); b.setAttribute('aria-pressed', i === cenAtivo ? 'true' : 'false'); });
+  }
+  function pararCenario() { cenTok++; if (cenAtivo > -1) { cenAtivo = -1; marcarCen(); } }
+  function clicar(b) { autoClique = true; try { b.click(); } finally { autoClique = false; } }
+  function digitar(txt, tok) {
+    return new Promise(function (res) {
+      var i = 0, intervalo = Math.max(14, Math.min(45, 1000 / txt.length));
+      (function tecla() {
+        if (tok !== cenTok) return res();
+        input.value = txt.slice(0, ++i);
+        if (i < txt.length) setTimeout(tecla, intervalo / vel);
+        else setTimeout(function () { if (tok === cenTok) enviar(txt); res(); }, 220 / vel);
+      })();
+    });
+  }
+  function executar(p, tok) {
+    var m = /^([a-z]+)>(.*)$/.exec(p), alvo = m ? m[1] : null, guarda = 0;
+    if (m) p = m[2];
+    function agir() {
+      if (tok !== cenTok) return null;
+      if (p.charAt(0) === '@') { var cs = chipsAtuais(), k = +p.slice(1); if (cs[k]) clicar(cs[k]); return null; }
+      return digitar(p, tok);
+    }
+    function tenta() {
+      if (tok !== cenTok) return null;
+      if (alvo && est.passo !== alvo && guarda < 4) {
+        var cs = chipsAtuais(); guarda++;
+        if (!cs.length) return agir();
+        clicar(cs[0]);
+        return ocioso().then(function () { return espera(900); }).then(tenta);
+      }
+      return agir();
+    }
+    return Promise.resolve(tenta());
+  }
+  function rodarCenario(i) {
+    reiniciar();
+    var tok = ++cenTok, passos = CENARIOS[i].p.slice();
+    cenAtivo = i; marcarCen(); trocarAba('conversa');
+    registrar('Cenário: ' + CENARIOS[i].t, 'quente');
+    (function prox() {
+      if (tok !== cenTok) return;
+      if (!passos.length) { cenAtivo = -1; marcarCen(); registrar('Cenário concluído'); return; }
+      var p = passos.shift();
+      ocioso().then(function () { return espera(950); }).then(function () { return executar(p, tok); }).then(prox);
+    })();
+  }
+
+  /* ---------------- reiniciar e iniciar ---------------- */
+  function inicio() {
+    chatEl.innerHTML = '<div class="dia-chat">Hoje</div><div class="boas-vindas"><svg aria-hidden="true"><use href="#emblema"/></svg><b>Fala com o Forte</b>Faça o papel do cliente: escreva uma mensagem ou toque num cenário pronto.</div>' +
+      '<p class="nota-sis">Conversa simulada. As respostas do Forte são geradas aqui mesmo, no navegador.</p>';
+    renderChips([{ t: 'Oi, tudo bem?', prim: 1 }, 'Quanto custa a lavagem?', 'Quero agendar', 'Vocês abrem domingo?']);
+    registrar('Forte online, aguardando cliente');
+  }
+  function reiniciar() {
+    pararCenario();
+    geracao++; fila = Promise.resolve();
+    est = novoEstado(); intUI = null; ultimaDataSeguida = null; agendaDia = hoje();
+    statusEl.textContent = 'online'; statusEl.className = ''; input.value = '';
+    $('registro').innerHTML = '';
+    inicio(); painel();
+  }
+  $('btnReiniciar').addEventListener('click', function () { reiniciar(); registrar('Conversa reiniciada'); input.focus(); });
+  $('btnVel').addEventListener('click', function () {
+    vel = vel === 1 ? 2 : 1;
+    this.setAttribute('aria-pressed', vel === 2 ? 'true' : 'false');
+  });
+  function relogio() { $('relogio').textContent = agoraHM(); }
+  relogio(); setInterval(relogio, 15000);
+
+  /* animação discreta de entrada */
+  var revelas = document.querySelectorAll('.revela');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visivel'); io.unobserve(e.target); } }); }, { threshold: 0.12 });
+    Array.prototype.forEach.call(revelas, function (el) { io.observe(el); });
+  } else Array.prototype.forEach.call(revelas, function (el) { el.classList.add('visivel'); });
+
+  /* banco de dados: demonstração (localStorage) ou modo real (Firestore) */
+  $('banco').innerHTML = (D.modo === 'real'
+    ? 'Banco: Firestore da loja (modo real). O agendamento entra direto no <a href="../sistema/index.html">sistema da loja</a>.'
+    : 'Banco: demonstração, salvo neste navegador. Abra o <a href="../sistema/index.html">sistema da loja</a> para ver o agendamento com origem WhatsApp.') +
+    (D.armazenamentoOk() ? '' : '<span class="aviso-arm" style="display:block">O navegador bloqueou o armazenamento: os agendamentos ficam só nesta aba.</span>');
+
+  inicio();
+  painel();
+  D.ouvirOcupacao(function (lista) { ocup = lista || []; renderAgenda(); });
+})();
+</script>
+</body>
+</html>
