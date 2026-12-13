@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Lavagem da Família">
+  <!-- Selo da Lavagem da Família (releitura da logo: círculo marinho, cromado e azul elétrico).
+       Telhado = família/casa · onda = lavagem · lua = aberta 24 horas. -->
+  <defs>
+    <radialGradient id="lf-fundo" cx=".38" cy=".3" r=".8">
+      <stop offset="0" stop-color="#14305C"/><stop offset=".6" stop-color="#0A1A33"/><stop offset="1" stop-color="#050D1C"/>
+    </radialGradient>
+    <linearGradient id="lf-cromo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4F8FC"/><stop offset=".35" stop-color="#C9D6E3"/><stop offset=".55" stop-color="#7F93AB"/>
+      <stop offset=".75" stop-color="#E3EBF3"/><stop offset="1" stop-color="#9AAEC4"/>
+    </linearGradient>
+    <linearGradient id="lf-azul" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1F8BFF"/><stop offset="1" stop-color="#5CC8FF"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="57" fill="url(#lf-fundo)"/>
+  <circle cx="60" cy="60" r="55" fill="none" stroke="url(#lf-cromo)" stroke-width="3.5"/>
+  <circle cx="60" cy="60" r="49" fill="none" stroke="#1F8BFF" stroke-opacity=".35" stroke-width="1"/>
+  <!-- lua (24h) -->
+  <path d="M86 26a10 10 0 1 0 9 14a8 8 0 1 1-9-14z" fill="url(#lf-cromo)"/>
+  <!-- telhado -->
+  <path d="M28 62L60 36L92 62" fill="none" stroke="url(#lf-cromo)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- ondas -->
+  <path d="M26 76C34 69 42 69 50 76S66 83 74 76S90 69 96 74" fill="none" stroke="url(#lf-azul)" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M32 88C39 82 46 82 53 88S67 94 74 88S88 82 92 86" fill="none" stroke="#1F8BFF" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+  <!-- gotinhas -->
+  <circle cx="60" cy="58" r="3.2" fill="#5CC8FF"/>
+</svg>

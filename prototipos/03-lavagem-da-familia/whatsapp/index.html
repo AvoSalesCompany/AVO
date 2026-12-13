@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lua · Atendimento automático 24h da Lavagem da Família (demonstração)</title>
+<meta name="description" content="Demonstração do atendimento automático da Lavagem da Família: a Lua responde, passa preços, monta o Plano Família e agenda lavagens 24 horas, direto na agenda dos boxes.">
+<meta name="theme-color" content="#0A1A33">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/jpeg" href="../comum/logo-instagram.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   LAVAGEM DA FAMÍLIA · Demo do atendimento automático ("Lua")
+   Conceito: "24 horas, com cara de casa". A cidade à noite, a lua, o neon azul
+   do lava-rápido e a luz âmbar de uma janela acesa em casa.
+   Paleta: marinho #0A1A33 / #050D1C · azul elétrico #1F8BFF · azul claro #5CC8FF
+   · cromado #C9D6E3 (gradiente #F4F8FC → #C9D6E3 → #7F93AB → #E3EBF3) · branco
+   · âmbar #FFB547 só em detalhes (janela acesa, lembrete, atendente humano).
+   Fontes: Exo 2 (títulos) + Nunito Sans (texto).
+   ========================================================================== */
+:root{
+  --marinho:#0A1A33; --fundo:#050D1C; --marinho-3:#0E2445; --marinho-4:#13305A;
+  --azul:#1F8BFF; --azul-claro:#5CC8FF; --cromo:#C9D6E3;
+  --cromo-grad:linear-gradient(135deg,#F4F8FC 0%,#C9D6E3 32%,#7F93AB 56%,#E3EBF3 78%,#C9D6E3 100%);
+  --ambar:#FFB547; --branco:#fff;
+  --texto:#E4ECF5; --suave:#A9BBD0; --apagado:#7F93AB;
+  --linha:rgba(201,214,227,.14); --linha-forte:rgba(201,214,227,.28);
+  --vidro:rgba(13,32,61,.72);
+  --raio:22px; --sombra:0 28px 70px -28px rgba(0,0,0,.75);
+  --titulo:'Exo 2',system-ui,sans-serif; --corpo:'Nunito Sans',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--corpo);font-size:16px;line-height:1.55;color:var(--texto);overflow-x:hidden;
+  background:radial-gradient(900px 520px at 88% -8%,rgba(92,200,255,.16),transparent 60%),
+             radial-gradient(700px 520px at -12% 38%,rgba(31,139,255,.12),transparent 62%),
+             linear-gradient(180deg,#0A1A33 0%,#071326 42%,#050D1C 100%);background-color:var(--fundo)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.5;
+  background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 130px 84px,#C9D6E3,transparent),
+  radial-gradient(1.5px 1.5px at 210px 150px,#fff,transparent),radial-gradient(1px 1px at 64px 190px,#5CC8FF,transparent),
+  radial-gradient(1px 1px at 270px 44px,#fff,transparent);background-size:300px 220px}
+img,svg{max-width:100%;display:block}
+a{color:var(--azul-claro)}
+h1,h2,h3{font-family:var(--titulo);line-height:1.12;margin:0;color:#fff;letter-spacing:-.01em}
+p{margin:0}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--azul-claro);outline-offset:3px;border-radius:6px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.caixa{width:min(1320px,100% - 32px);margin-inline:auto}
+.pular{position:absolute;left:12px;top:-60px;z-index:100;background:var(--azul);color:#fff;padding:10px 16px;border-radius:10px;font-weight:800;text-decoration:none;transition:top .2s}
+.pular:focus{top:12px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 .74rem var(--titulo);letter-spacing:.18em;text-transform:uppercase;color:var(--azul-claro)}
+.eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--azul),var(--azul-claro))}
+.cromo-txt{background:var(--cromo-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-redonda{border-radius:50%;object-fit:cover;background:#0A1A33;flex:none}
+
+/* faixa demo + topo */
+.faixa-demo{background:linear-gradient(90deg,rgba(31,139,255,.18),rgba(92,200,255,.08));border-bottom:1px solid var(--linha);font-size:.8rem;color:var(--suave)}
+.faixa-demo .caixa{display:flex;align-items:center;gap:10px;padding:7px 0;flex-wrap:wrap}
+.selo-demo{font:800 .66rem var(--titulo);letter-spacing:.16em;text-transform:uppercase;color:#04122A;background:var(--cromo-grad);padding:3px 9px;border-radius:999px}
+.topo .caixa{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;min-width:0}
+.marca img{width:44px;height:44px;box-shadow:0 0 0 2px rgba(201,214,227,.5),0 0 18px rgba(31,139,255,.35)}
+.marca strong{display:block;font:700 1.02rem var(--titulo)}
+.marca small{display:block;font-size:.74rem;color:var(--suave)}
+.topo nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.pilula{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--linha-forte);color:var(--texto);text-decoration:none;font-weight:700;font-size:.84rem;transition:background .2s,border-color .2s,color .2s}
+.pilula:hover{background:rgba(31,139,255,.16);border-color:var(--azul-claro);color:#fff}
+
+/* herói */
+.heroi{position:relative;overflow:hidden;padding:22px 0 64px}
+.heroi .caixa{display:grid;gap:28px;align-items:center;position:relative;z-index:1}
+.heroi h1{font-size:clamp(1.9rem,4.6vw,3.3rem);font-weight:800;margin:14px 0 14px;max-width:16ch}
+.heroi h1 em{font-style:normal}
+.heroi__txt p{color:var(--suave);font-size:1.04rem;max-width:58ch}
+.provas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
+.provas li{display:flex;align-items:center;gap:8px;padding:8px 13px;border-radius:12px;background:var(--vidro);border:1px solid var(--linha);font-size:.86rem;font-weight:700}
+.provas b{font-family:var(--titulo);color:#fff}
+.lua-ficha{position:relative;background:linear-gradient(160deg,rgba(19,48,90,.85),rgba(8,20,40,.9));border:1px solid var(--linha);border-radius:26px;padding:22px;box-shadow:var(--sombra);max-width:440px;justify-self:end;width:100%}
+.lua-ficha::before{content:"";position:absolute;inset:0 0 auto;height:2px;border-radius:26px 26px 0 0;background:var(--cromo-grad);opacity:.8}
+.lua-ficha__topo{display:flex;align-items:center;gap:14px}
+.lua-icone{width:54px;height:54px;border-radius:50%;flex:none;background:radial-gradient(circle at 36% 34%,#F4F8FC,#C9D6E3 45%,#7F93AB 100%);box-shadow:0 0 0 4px rgba(92,200,255,.12),0 0 34px rgba(92,200,255,.45);position:relative}
+.lua-icone::after{content:"";position:absolute;width:44px;height:44px;border-radius:50%;background:#0E2445;top:-6px;left:18px}
+.lua-ficha h2{font-size:1.25rem}
+.lua-ficha small{color:var(--azul-claro);font-weight:700;font-size:.8rem}
+.lua-ficha ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px}
+.lua-ficha li{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--texto)}
+.lua-ficha li::before{content:"";width:8px;height:8px;margin-top:8px;border-radius:50%;flex:none;background:var(--azul-claro);box-shadow:0 0 10px var(--azul)}
+.lua-ficha .aviso-robo{margin-top:14px;font-size:.8rem;color:var(--suave);border-top:1px dashed var(--linha-forte);padding-top:12px}
+.lua-ceu{position:absolute;right:7%;top:26px;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#F4F8FC,#C9D6E3 50%,#7F93AB);box-shadow:0 0 60px 10px rgba(92,200,255,.22),0 0 120px 40px rgba(31,139,255,.12);opacity:.85}
+.skyline{position:absolute;left:0;right:0;bottom:0;height:96px;width:100%;opacity:.95}
+@media (min-width:900px){.heroi .caixa{grid-template-columns:1.15fr .85fr}}
+
+/* área da demonstração */
+.demo-sec{padding:8px 0 70px}
+.abas{display:none}
+.app{display:grid;gap:22px;align-items:start}
+.painel{min-width:0}
+@media (min-width:1180px){
+  .app{grid-template-columns:260px minmax(360px,400px) minmax(0,1fr)}
+  .cenarios,.painel--fone{position:sticky;top:16px}
+}
+@media (min-width:900px) and (max-width:1179px){
+  .app{grid-template-columns:minmax(340px,400px) minmax(0,1fr)}
+  .cenarios{grid-column:1 / -1}
+  .cen-lista{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+  .painel--fone{position:sticky;top:16px}
+}
+@media (max-width:899px){
+  .abas{display:flex;gap:6px;padding:6px;border-radius:16px;background:rgba(5,13,28,.85);border:1px solid var(--linha);position:sticky;top:8px;z-index:30;margin-bottom:16px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .abas button{flex:1;padding:11px 6px;border-radius:11px;border:0;background:transparent;color:var(--suave);font:700 .9rem var(--titulo);cursor:pointer}
+  .abas button[aria-selected="true"]{background:linear-gradient(135deg,#1F8BFF,#1767CC);color:#fff}
+  .painel:not(.ativo){display:none}
+}
+.aba-ponto{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ambar);margin-left:5px;vertical-align:middle;box-shadow:0 0 8px var(--ambar)}
+
+/* cenários */
+.cenarios{background:var(--vidro);border:1px solid var(--linha);border-radius:var(--raio);padding:18px}
+.cenarios h2{font-size:1.15rem;margin:8px 0 14px}
+.cen-lista{display:grid;gap:9px}
+.cen{display:grid;grid-template-columns:auto 1fr;gap:2px 11px;align-items:center;text-align:left;width:100%;padding:11px 12px;border-radius:14px;background:rgba(5,13,28,.55);border:1px solid var(--linha);color:var(--texto);cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.cen:hover{border-color:var(--azul-claro);background:rgba(31,139,255,.12);transform:translateY(-1px)}
+.cen[aria-pressed="true"]{border-color:var(--azul-claro);background:rgba(31,139,255,.2);box-shadow:0 0 0 1px var(--azul-claro) inset}
+.cen__hora{grid-row:span 2;font:800 .74rem var(--titulo);padding:7px 7px;border-radius:10px;background:rgba(92,200,255,.12);color:var(--azul-claro);min-width:50px;text-align:center}
+.cen__hora.noite{background:rgba(255,181,71,.12);color:var(--ambar)}
+.cen strong{font:700 .9rem var(--titulo);color:#fff;line-height:1.25}
+.cen span.sub{font-size:.76rem;color:var(--suave);line-height:1.3}
+.cen-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:12px;border:1px solid transparent;font:800 .86rem var(--corpo);cursor:pointer;text-decoration:none;transition:filter .2s,background .2s,border-color .2s}
+.btn--azul{background:linear-gradient(135deg,#1A7BEA,#1466C9);color:#fff}
+.btn--azul:hover{filter:brightness(1.12)}
+.btn--linha{background:transparent;border-color:var(--linha-forte);color:var(--texto)}
+.btn--linha:hover{border-color:var(--azul-claro);color:#fff}
+.relogio-demo{margin-top:14px;font-size:.8rem;color:var(--suave);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.relogio-demo b{color:#fff;font-family:var(--titulo)}
+.relogio-demo button{background:none;border:0;color:var(--azul-claro);text-decoration:underline;cursor:pointer;padding:0;font-size:.8rem}
+.dica{margin-top:12px;font-size:.8rem;color:var(--apagado)}
+
+/* celular */
+.fone{position:relative;width:100%;max-width:392px;margin-inline:auto;padding:9px;border-radius:50px;background:var(--cromo-grad);
+  box-shadow:0 0 0 1px rgba(255,255,255,.3) inset,0 40px 80px -30px rgba(0,0,0,.85),0 0 70px -10px rgba(31,139,255,.4)}
+.fone::before{content:"";position:absolute;right:-3px;top:140px;width:4px;height:64px;border-radius:3px;background:#7F93AB}
+.fone__tela{position:relative;height:clamp(580px,82vh,780px);border-radius:42px;overflow:hidden;background:#061227;display:flex;flex-direction:column}
+.fone__status{position:relative;flex:none;display:flex;justify-content:space-between;align-items:center;padding:12px 26px 6px;font:700 .82rem var(--titulo);color:#E8F0F8}
+.fone__ilha{position:absolute;left:50%;top:9px;transform:translateX(-50%);width:96px;height:26px;border-radius:20px;background:#000}
+.fone__icones{display:flex;gap:5px;align-items:center}
+.fone__icones svg{width:17px;height:12px}
+.chat-topo{flex:none;display:flex;align-items:center;gap:10px;padding:8px 14px 10px;background:linear-gradient(180deg,#0E2445,#0B1D39);border-bottom:1px solid var(--linha)}
+.chat-topo__voltar{width:18px;height:18px;color:var(--suave);flex:none}
+.chat-topo img{width:40px;height:40px;box-shadow:0 0 0 2px rgba(92,200,255,.4)}
+.chat-topo__txt{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.chat-topo__txt strong{font:700 .98rem var(--titulo);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-topo__txt span{font-size:.75rem;color:var(--azul-claro);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-topo__selo{margin-left:auto;flex:none;font:800 .68rem var(--titulo);padding:4px 8px;border-radius:999px;border:1px solid rgba(92,200,255,.45);color:var(--azul-claro)}
+.chat{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px 11px 10px;display:flex;flex-direction:column;gap:6px;
+  background:radial-gradient(circle at 82% 8%,rgba(92,200,255,.09),transparent 42%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%235CC8FF' stroke-opacity='.07' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 32l12-10 12 10'/%3E%3Cpath d='M68 88c5-4 9-4 14 0s9 4 14 0'/%3E%3C/g%3E%3Cg fill='%23C9D6E3' fill-opacity='.2'%3E%3Ccircle cx='92' cy='22' r='1'/%3E%3Ccircle cx='30' cy='80' r='.8'/%3E%3Ccircle cx='60' cy='52' r='.6'/%3E%3Ccircle cx='108' cy='106' r='.9'/%3E%3C/g%3E%3C/svg%3E"),#071631}
+.msg{display:flex;animation:entra .28s ease-out both}
+.msg--eu{justify-content:flex-end}
+.balao{position:relative;max-width:86%;padding:8px 10px 6px 12px;border-radius:16px;font-size:.9rem;line-height:1.42;overflow-wrap:anywhere;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.msg--bot .balao{background:#11284A;color:#E7EEF7;border-top-left-radius:5px;border:1px solid rgba(201,214,227,.1)}
+.msg--eu .balao{background:linear-gradient(135deg,#1F8BFF,#1767CC);color:#fff;border-top-right-radius:5px}
+.balao a{color:var(--azul-claro);font-weight:800}
+.balao strong{color:#fff}
+.meta{float:right;display:inline-flex;align-items:center;gap:3px;margin:7px 0 -3px 10px;font-size:.67rem;color:rgba(231,238,247,.55);white-space:nowrap}
+.msg--eu .meta{color:rgba(255,255,255,.78)}
+.ticks{display:inline-flex;opacity:.7}
+.ticks svg{width:16px;height:11px}
+.ticks[data-t="1"] .t2{display:none}
+.ticks[data-t="3"]{opacity:1;color:#CFF3FF;filter:drop-shadow(0 0 3px rgba(207,243,255,.8))}
+.info{align-self:center;max-width:90%;text-align:center;font-size:.72rem;line-height:1.4;color:#BFD3E8;background:rgba(92,200,255,.1);border:1px solid rgba(92,200,255,.18);padding:5px 10px;border-radius:10px;margin:4px 0;animation:entra .3s ease-out both}
+.info--ambar{color:#FFD9A0;background:rgba(255,181,71,.1);border-color:rgba(255,181,71,.3)}
+.balao--digitando{display:flex;gap:4px;padding:12px 14px}
+.balao--digitando i{width:7px;height:7px;border-radius:50%;background:#8FB3D9;animation:pula 1.2s infinite ease-in-out}
+.balao--digitando i:nth-child(2){animation-delay:.15s}.balao--digitando i:nth-child(3){animation-delay:.3s}
+.cartao{margin:2px 0 4px;min-width:210px}
+.cartao__tit{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;font:800 .76rem var(--titulo);letter-spacing:.08em;text-transform:uppercase;color:var(--azul-claro)}
+.cartao__tit span{font:600 .64rem var(--corpo);letter-spacing:0;text-transform:none;color:var(--suave)}
+.tab{width:100%;border-collapse:collapse;font-size:.8rem}
+.tab th,.tab td{padding:5px 4px;text-align:right;border-bottom:1px solid rgba(201,214,227,.1);font-weight:600}
+.tab th:first-child{text-align:left}
+.tab thead th{color:var(--suave);font-size:.72rem;font-weight:800}
+.tab tr.on th,.tab tr.on td{color:#fff;background:rgba(31,139,255,.18)}
+.cartao__nota{margin-top:6px;font-size:.72rem;color:var(--suave)}
+.resumo{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:.84rem}
+.resumo li{display:grid;grid-template-columns:62px 1fr;gap:6px}
+.resumo b{color:var(--suave);font-weight:700;font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+.valores{display:grid;grid-template-columns:1fr auto;gap:3px 10px;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(201,214,227,.25);font-size:.84rem}
+.valores strong{font:800 1rem var(--titulo);color:#fff}
+.chips{flex:none;display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px 2px;max-height:106px;overflow-y:auto;background:#061227}
+.chips[hidden]{display:none}
+.chip{font:700 .78rem var(--corpo);color:var(--azul-claro);background:rgba(31,139,255,.1);border:1px solid rgba(92,200,255,.38);padding:6px 11px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.chip:hover{background:rgba(31,139,255,.26);color:#fff}
+.compor{flex:none;display:flex;gap:8px;padding:8px 10px 14px;background:#061227}
+.compor input{flex:1;min-width:0;background:#10264A;border:1px solid rgba(201,214,227,.16);border-radius:999px;padding:11px 16px;color:#fff;font:400 16px var(--corpo)}
+.compor input::placeholder{color:#7F93AB}
+.compor input:focus{outline:none;border-color:var(--azul-claro);box-shadow:0 0 0 3px rgba(92,200,255,.18)}
+.compor button{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:linear-gradient(135deg,#1F8BFF,#5CC8FF);color:#04122A;display:grid;place-items:center;cursor:pointer}
+.compor button svg{width:20px;height:20px}
+.aviso-armaz{margin:10px auto 0;max-width:392px;font-size:.76rem;color:#FFD9A0;text-align:center}
+@media (max-width:899px){
+  .fone{max-width:440px;padding:7px;border-radius:42px}
+  .fone::before{display:none}
+  .fone__tela{height:calc(100svh - 110px);min-height:540px;max-height:820px;border-radius:35px}
+}
+
+/* bastidores */
+.bastidores{position:relative;background:linear-gradient(180deg,rgba(14,36,69,.8),rgba(8,22,44,.82));border:1px solid var(--linha);border-radius:26px;padding:20px;box-shadow:var(--sombra)}
+.bastidores::before{content:"";position:absolute;inset:0 0 auto;height:2px;border-radius:26px 26px 0 0;background:var(--cromo-grad);opacity:.75}
+.bast-topo h2{font-size:1.3rem;margin:8px 0 4px}
+.bast-topo p{font-size:.86rem;color:var(--suave)}
+.ao-vivo{width:8px;height:8px;border-radius:50%;background:#3DDC97;box-shadow:0 0 0 0 rgba(61,220,151,.6);animation:pulsa 1.8s infinite}
+.eyebrow.vivo::before{display:none}
+.bast-grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}
+.bcard{background:rgba(5,13,28,.55);border:1px solid var(--linha);border-radius:16px;padding:14px;min-width:0}
+.bcard--larga{grid-column:1 / -1}
+.bcard h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:800 .72rem var(--titulo);letter-spacing:.15em;text-transform:uppercase;color:var(--suave)}
+@media (max-width:560px){.bast-grid{grid-template-columns:1fr}.bastidores{padding:16px}}
+.int-nome{font:800 1.12rem var(--titulo);color:#fff}
+.barra{height:6px;border-radius:9px;background:rgba(201,214,227,.12);overflow:hidden;margin:9px 0 5px}
+.barra span{display:block;height:100%;background:linear-gradient(90deg,#1F8BFF,#5CC8FF);transition:width .5s ease}
+.int-conf{font-size:.76rem;color:var(--suave)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.tag{font-size:.72rem;padding:3px 8px;border-radius:999px;background:rgba(31,139,255,.14);color:#CFE6FF;border:1px solid rgba(92,200,255,.22)}
+.tag--corr{background:rgba(201,214,227,.08);color:var(--cromo);border-color:var(--linha-forte)}
+.int-norm{margin-top:9px;font-size:.74rem;color:var(--apagado);overflow-wrap:anywhere}
+.humor{margin-top:8px;font-size:.78rem;color:var(--suave)}
+.humor b{color:#fff}.humor b.alto{color:var(--ambar)}
+.estado{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border-radius:999px;font-weight:800;font-size:.8rem}
+.estado::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.estado--bot{background:rgba(31,139,255,.15);color:#9FD8FF}
+.estado--humano{background:rgba(255,181,71,.14);color:var(--ambar)}
+.fluxo-txt{margin-top:9px;font-size:.84rem;color:var(--texto)}
+.fluxo-txt b{color:#fff}
+.passos{display:flex;flex-wrap:wrap;gap:4px;list-style:none;padding:0;margin:10px 0 0}
+.passos li{font-size:.69rem;padding:3px 7px;border-radius:6px;background:rgba(201,214,227,.07);color:var(--apagado);font-weight:700}
+.passos li.feito{color:#CFE6FF;background:rgba(31,139,255,.16)}
+.passos li.feito::before{content:"✓ "}
+.passos li.atual{color:#04122A;background:var(--azul-claro)}
+.dados{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 14px;margin:0}
+.dado dt{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--apagado);font-weight:800}
+.dado dd{margin:2px 0 0;color:#fff;font-weight:700;font-size:.88rem;overflow-wrap:anywhere}
+.dado dd.vazio{color:#4F6584;font-weight:600}
+.dado--total dd{font:800 1.15rem var(--titulo);color:var(--azul-claro)}
+.dado small{display:block;color:var(--suave);font-weight:600;font-size:.72rem}
+.plano-lista{margin:12px 0 0;padding:10px 0 0;border-top:1px dashed var(--linha-forte);font-size:.84rem;display:grid;gap:4px}
+.ag-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.ag-topo strong{font:700 .95rem var(--titulo);color:#fff;text-align:center}
+.ag-nav{width:32px;height:32px;border-radius:9px;border:1px solid var(--linha-forte);background:transparent;color:#fff;cursor:pointer;font-size:1.1rem;line-height:1}
+.ag-nav:hover{border-color:var(--azul-claro)}
+.ag-linha{display:grid;grid-template-columns:50px 1fr;align-items:center;gap:8px;margin-bottom:6px}
+.ag-box{font:700 .74rem var(--titulo);color:var(--suave)}
+.ag-cels{position:relative;display:grid;grid-template-columns:repeat(48,1fr);gap:2px;height:28px}
+.cel{border-radius:2px;background:rgba(201,214,227,.1)}
+.cel.mad{background:rgba(92,200,255,.08)}
+.cel.ocup{background:#5D7390}
+.cel.nova{background:var(--azul-claro);box-shadow:0 0 8px var(--azul)}
+.cel.ofer{box-shadow:inset 0 0 0 1.5px rgba(92,200,255,.8)}
+.cel.prop{background:var(--ambar);box-shadow:0 0 8px rgba(255,181,71,.7)}
+.cel.pass{opacity:.3}
+.ag-agora{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff;border-radius:2px;box-shadow:0 0 6px #fff;pointer-events:none}
+.ag-eixo{display:grid;grid-template-columns:50px repeat(8,1fr);gap:8px;font-size:.66rem;color:var(--apagado);margin-top:2px}
+.ag-eixo span:first-child{grid-column:2}
+.ag-legenda{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:.72rem;color:var(--suave)}
+.ag-legenda i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.ag-rodape{margin-top:8px;font-size:.76rem;color:var(--suave)}
+.vazio-txt{font-size:.84rem;color:var(--apagado)}
+.lem-quando{display:flex;gap:9px;align-items:center;font-weight:800;color:#fff;font-size:.86rem}
+.lem-sino{width:10px;height:10px;border-radius:50%;flex:none;background:var(--ambar);box-shadow:0 0 10px var(--ambar)}
+.lem-previa{margin-top:9px;background:#11284A;border-radius:4px 12px 12px 12px;padding:9px 11px;font-size:.8rem;color:#E7EEF7;border:1px solid rgba(201,214,227,.1)}
+.lem-para{margin-top:6px;font-size:.72rem;color:var(--apagado)}
+.registro{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:230px;overflow:auto;font-size:.77rem}
+.registro li{display:grid;grid-template-columns:40px 1fr;gap:8px;color:#C6D4E4;line-height:1.35}
+.registro time{color:var(--apagado);font-variant-numeric:tabular-nums}
+.registro .lg--humano{color:var(--ambar)}
+.registro .lg--salvo{color:#9FE3FF;font-weight:700}
+.registro .lg--fluxo{color:#CFE6FF}
+.toast{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.3);font-size:.82rem;color:#C9F5E2}
+.toast[hidden]{display:none}
+.toast a{color:#fff;font-weight:800}
+
+/* como funciona, faixa da API, rodapé */
+.como{padding:10px 0 60px}
+.como h2{font-size:clamp(1.5rem,3vw,2.1rem);margin:10px 0 8px;max-width:22ch}
+.como .lead{color:var(--suave);max-width:60ch}
+.como-grade{display:grid;gap:14px;margin-top:26px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.como-card{background:var(--vidro);border:1px solid var(--linha);border-radius:20px;padding:20px}
+.como-card .num{font:800 .8rem var(--titulo);color:var(--azul-claro);letter-spacing:.12em}
+.como-card h3{font-size:1.06rem;margin:8px 0 6px}
+.como-card p{font-size:.9rem;color:var(--suave)}
+.faixa-api{margin:0 0 56px}
+.faixa-api .caixa{display:flex;gap:16px;align-items:center;padding:20px 22px;border-radius:20px;background:linear-gradient(120deg,rgba(31,139,255,.18),rgba(92,200,255,.06));border:1px solid rgba(92,200,255,.3)}
+.faixa-api svg{width:38px;height:38px;flex:none;color:var(--azul-claro)}
+.faixa-api p{font-size:.95rem;color:var(--texto)}
+.faixa-api strong{color:#fff}
+.rodape{border-top:1px solid var(--linha);padding:26px 0 34px;font-size:.84rem;color:var(--suave)}
+.rodape .caixa{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between}
+.rodape nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+.rodape a{color:var(--suave);text-decoration:none;font-weight:700}
+.rodape a:hover{color:#fff}
+.rodape .avo strong{color:#fff}
+
+/* movimento */
+.revelar{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.revelar.visivel{opacity:1;transform:none}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pula{0%,60%,100%{transform:translateY(0);opacity:.6}30%{transform:translateY(-4px);opacity:1}}
+@keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(61,220,151,.55)}70%{box-shadow:0 0 0 8px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .revelar{opacity:1;transform:none}
+}
+@media (max-width:600px){
+  .topo .caixa{flex-direction:column;align-items:flex-start}
+  .topo nav{justify-content:flex-start}
+  .lua-ceu{width:56px;height:56px;right:18px;top:8px}
+  .faixa-api .caixa{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<a class="pular" href="#demo">Pular para a demonstração</a>
+
+<div class="faixa-demo" role="note">
+  <div class="caixa"><span class="selo-demo">Demonstração</span><span>Protótipo do atendimento automático da Lavagem da Família. Não é o canal oficial da loja.</span></div>
+</div>
+
+<header class="topo">
+  <div class="caixa">
+    <a class="marca" href="../site/index.html">
+      <img class="logo-redonda" src="../comum/logo-instagram.jpg" alt="Lavagem da Família" width="44" height="44" onerror="this.onerror=null;this.src='../comum/marca.svg'">
+      <span><strong>Lavagem da Família</strong><small>Atendimento automático 24h · demonstração</small></span>
+    </a>
+    <nav aria-label="Páginas da loja">
+      <a class="pilula" href="../site/index.html">Site da loja</a>
+      <a class="pilula" href="../sistema/index.html">Sistema da loja</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="heroi" aria-labelledby="titulo-heroi">
+    <span class="lua-ceu" aria-hidden="true"></span>
+    <div class="caixa">
+      <div class="heroi__txt">
+        <span class="eyebrow">Atendimento automático · 24 horas</span>
+        <h1 id="titulo-heroi">A Lua atende a Família <em class="cromo-txt">enquanto a cidade dorme.</em></h1>
+        <p>A Lavagem da Família nunca fecha, e o WhatsApp também não precisa esperar. A Lua responde na hora, passa a tabela, monta o Plano Família, agenda com placa e horário livre nos boxes e salva tudo no sistema da loja. Quando o assunto pede gente, ela chama a equipe.</p>
+        <ul class="provas" aria-label="Dados reais da loja">
+          <li><b>24h</b> todos os dias</li>
+          <li><b id="notaGoogle">4,8</b> no Google · <span id="qtdAval">481</span> avaliações</li>
+          <li>Av. Assis Brasil, 4141 · Zona Norte</li>
+        </ul>
+      </div>
+      <aside class="lua-ficha" aria-label="Quem é a Lua">
+        <div class="lua-ficha__topo">
+          <span class="lua-icone" aria-hidden="true"></span>
+          <div><h2>Lua</h2><small>atendente automática da Família</small></div>
+        </div>
+        <ul>
+          <li>Responde em segundos, de dia e de madrugada, com o jeito acolhedor da casa.</li>
+          <li>Entende do jeito que o cliente escreve: sem acento, abreviado e com erro.</li>
+          <li>Agenda de verdade: horário livre, box, total e lembrete automático.</li>
+          <li>Sabe a hora de chamar a equipe, sem fazer o cliente repetir nada.</li>
+        </ul>
+        <p class="aviso-robo">A Lua se apresenta como robô logo na primeira mensagem. Ninguém é enganado: quem quiser falar com uma pessoa é atendido.</p>
+      </aside>
+    </div>
+    <svg class="skyline" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#0B1E3B" d="M0 96V58h40V40h34v22h26V30h48v34h22V48h30v48zM200 96V36h28V20h40v26h22v50zM290 96V54h36V34h44v28h30V44h40v52zM440 96V26h52v20h24v50zM516 96V50h40V38h36v58zM592 96V30h30V14h46v30h22v52zM690 96V48h50V34h40v62zM780 96V22h44v24h30v50zM854 96V56h34V40h52v56zM940 96V30h40V18h38v34h26v44zM1044 96V46h42V30h48v66zM1134 96V36h36V24h44v32h30v40zM1244 96V52h44V34h40v62zM1328 96V28h46v22h66v46z"/>
+      <g fill="#5CC8FF" fill-opacity=".35"><rect x="60" y="50" width="5" height="5"/><rect x="118" y="40" width="5" height="5"/><rect x="214" y="44" width="5" height="5"/><rect x="246" y="30" width="5" height="5"/><rect x="380" y="52" width="5" height="5"/><rect x="460" y="36" width="5" height="5"/><rect x="606" y="40" width="5" height="5"/><rect x="640" y="24" width="5" height="5"/><rect x="796" y="34" width="5" height="5"/><rect x="900" y="50" width="5" height="5"/><rect x="958" y="28" width="5" height="5"/><rect x="1090" y="40" width="5" height="5"/><rect x="1180" y="34" width="5" height="5"/><rect x="1290" y="44" width="5" height="5"/><rect x="1350" y="38" width="5" height="5"/></g>
+      <g fill="#FFB547"><rect x="132" y="52" width="5" height="5"/><rect x="474" y="54" width="5" height="5"/><rect x="980" y="42" width="5" height="5"/><rect x="1370" y="58" width="5" height="5"/></g>
+      <rect x="0" y="94" width="1440" height="2" fill="#1F8BFF" opacity=".55"/>
+    </svg>
+  </section>
+
+  <section id="demo" class="demo-sec" aria-labelledby="titulo-demo">
+    <div class="caixa">
+      <h2 id="titulo-demo" class="sr">Demonstração do atendimento</h2>
+      <div class="abas" role="tablist" aria-label="Partes da demonstração">
+        <button type="button" role="tab" id="aba-conversa" aria-controls="painel-conversa" aria-selected="true" data-aba="conversa">Conversa</button>
+        <button type="button" role="tab" id="aba-bast" aria-controls="painel-bast" aria-selected="false" data-aba="bast" tabindex="-1">Bastidores<span class="aba-ponto" id="abaPonto" hidden></span></button>
+        <button type="button" role="tab" id="aba-cen" aria-controls="painel-cen" aria-selected="false" data-aba="cen" tabindex="-1">Cenários</button>
+      </div>
+
+      <div class="app">
+        <aside class="cenarios painel" id="painel-cen" role="tabpanel" aria-labelledby="aba-cen">
+          <span class="eyebrow">Cenários prontos</span>
+          <h2>Toque e assista a Lua trabalhar</h2>
+          <div class="cen-lista" id="cenLista"></div>
+          <div class="cen-acoes">
+            <button type="button" class="btn btn--azul" id="btnReiniciar">Reiniciar conversa</button>
+            <a class="btn btn--linha" href="../sistema/index.html">Ver no sistema</a>
+          </div>
+          <p class="relogio-demo" id="relogioDemo"></p>
+          <p class="dica">Ou escreva do seu jeito no celular: sem acento, abreviado, com erro. Tudo que a Lua agendar aparece no sistema da loja com origem "WhatsApp".</p>
+        </aside>
+
+        <div class="painel painel--fone ativo" id="painel-conversa" role="tabpanel" aria-labelledby="aba-conversa">
+          <div class="fone" role="group" aria-label="Simulação da conversa no celular do cliente">
+            <div class="fone__tela">
+              <div class="fone__status" aria-hidden="true">
+                <span id="relogioFone">00:00</span><span class="fone__ilha"></span>
+                <span class="fone__icones">
+                  <svg viewBox="0 0 17 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="5.5" width="3" height="6.5" rx="1"/><rect x="9" y="3" width="3" height="9" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></g></svg>
+                  <svg viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".6"/><rect x="2" y="2" width="16" height="8" rx="1.6" fill="currentColor"/><rect x="22.5" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".6"/></svg>
+                </span>
+              </div>
+              <div class="chat-topo">
+                <svg class="chat-topo__voltar" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <img class="logo-redonda" src="../comum/logo-instagram.jpg" alt="Lavagem da Família" width="40" height="40" onerror="this.onerror=null;this.src='../comum/marca.svg'">
+                <div class="chat-topo__txt"><strong>Lavagem da Família</strong><span id="statusChat">online · atendimento automático</span></div>
+                <span class="chat-topo__selo">24h</span>
+              </div>
+              <div class="chat" id="chat" role="log" aria-live="polite" aria-label="Mensagens da conversa"></div>
+              <div class="chips" id="chips" aria-label="Respostas rápidas"></div>
+              <form class="compor" id="compor" autocomplete="off">
+                <label for="campo" class="sr">Escreva uma mensagem</label>
+                <input id="campo" type="text" placeholder="Mensagem" maxlength="300" enterkeyhint="send">
+                <button type="submit" aria-label="Enviar mensagem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z" fill="currentColor"/></svg></button>
+              </form>
+            </div>
+          </div>
+          <p class="aviso-armaz" id="avisoArmaz" hidden>O armazenamento deste navegador está bloqueado: a demonstração funciona só em memória e os agendamentos não vão para o sistema.</p>
+        </div>
+
+        <aside class="bastidores painel" id="painel-bast" role="tabpanel" aria-labelledby="aba-bast">
+          <div class="bast-topo">
+            <span class="eyebrow vivo"><span class="ao-vivo" aria-hidden="true"></span>Bastidores ao vivo</span>
+            <h2>O que a Lua está pensando</h2>
+            <p>O cliente não vê esta parte. É aqui que o dono acompanha cada conversa, em tempo real.</p>
+          </div>
+          <p class="toast" id="toastSalvo" role="status" hidden></p>
+          <div class="bast-grid">
+            <section class="bcard" aria-labelledby="t-int"><h3 id="t-int">Intenção detectada</h3><div id="bIntencao"></div></section>
+            <section class="bcard" aria-labelledby="t-atend"><h3 id="t-atend">Atendimento</h3><div id="bAtend"></div></section>
+            <section class="bcard bcard--larga" aria-labelledby="t-dados"><h3 id="t-dados">Dados coletados</h3><div id="bDados"></div></section>
+            <section class="bcard bcard--larga" aria-labelledby="t-agenda"><h3 id="t-agenda">Agenda dos boxes</h3><div id="bAgenda"></div></section>
+            <section class="bcard" aria-labelledby="t-lem"><h3 id="t-lem">Lembrete automático</h3><div id="bLembrete"></div></section>
+            <section class="bcard" aria-labelledby="t-log"><h3 id="t-log">Registro</h3><ol class="registro" id="bLog"></ol></section>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="como" aria-labelledby="titulo-como">
+    <div class="caixa">
+      <span class="eyebrow revelar">Como a Lua pensa</span>
+      <h2 id="titulo-como" class="revelar">Um atendimento com memória, horário e jeito de casa</h2>
+      <p class="lead revelar">Nada de menu engessado de "digite 1". A Lua entende a conversa, guarda o que o cliente já disse e só pergunta o que falta.</p>
+      <div class="como-grade">
+        <article class="como-card revelar"><span class="num">01</span><h3>Entende como o cliente escreve</h3><p>"qnto custa a lavajem conpleta num suv" vira pergunta de preço da Lavagem Completa, com o porte a confirmar.</p></article>
+        <article class="como-card revelar"><span class="num">02</span><h3>Lembra do que já foi dito</h3><p>Serviço, carro, placa, dia e horário são guardados. Se o cliente manda tudo numa mensagem só, ela pula as perguntas.</p></article>
+        <article class="como-card revelar"><span class="num">03</span><h3>Agenda nos boxes de verdade</h3><p>Só oferece horário livre, calcula o total com o desconto da madrugada e salva no sistema da loja com origem WhatsApp.</p></article>
+        <article class="como-card revelar"><span class="num">04</span><h3>Chama gente quando precisa</h3><p>Cliente irritado, plano para fechar ou pedido de pessoa: a conversa vai para a equipe já com o resumo pronto.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa-api" aria-label="Sobre a versão final">
+    <div class="caixa revelar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p><strong>Demonstração.</strong> Na versão final, este atendimento roda no número de WhatsApp da loja pela API oficial do WhatsApp Business, com IA respondendo e a agenda integrada.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="caixa">
+    <p class="avo">Protótipo de demonstração criado pela <strong>AVO Soluções Digitais</strong></p>
+    <nav aria-label="Rodapé">
+      <a href="../site/index.html">Site da loja</a>
+      <a href="../sistema/index.html">Sistema da loja</a>
+      <a id="linkWhatsReal" href="https://wa.me/5551991913041" target="_blank" rel="noopener">Chamar no WhatsApp da loja</a>
+    </nav>
+    <p>Preços, durações, boxes e descontos: valores de exemplo.</p>
+  </div>
+</footer>
+
+<script src="../comum/config.js"></script>
+<script src="../comum/dados.js"></script>
+<script>
+/* ==========================================================================
+   LUA · cérebro do atendimento automático (roda no navegador, sem API).
+   Normaliza o texto, corrige gírias e erros de digitação (Levenshtein curto),
+   detecta intenções por palavras-chave, preenche os dados por etapas (slot
+   filling) e agenda via Dados.criarAgendamento (origem "whatsapp").
+   ========================================================================== */
+(function () {
+  'use strict';
+  var C = window.CONFIG_LOJA, D = window.Dados;
+  if (!C || !D) { document.getElementById('chat').innerHTML = '<p class="info">Não foi possível carregar ../comum/config.js e ../comum/dados.js.</p>'; return; }
+  var U = D.util;
+  var TEL_CONVERSA = '51900001234'; /* número fictício do "cliente" desta demonstração */
+  var MAPA = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.endereco);
+  var INSTA = 'https://instagram.com/' + C.instagram;
+  var MAD = C.madrugada;
+  var PCT_MAD = MAD ? Math.round(MAD.desconto * 100) + '%' : '';
+  var DIAS_CURTO = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+  var DIAS_LONGO = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+  var DIAS_NORM = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'];
+  var reduzir = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function $(s) { return document.querySelector(s); }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function brl(v) { v = Math.round(v * 100) / 100; return 'R$ ' + (v % 1 ? v.toFixed(2).replace('.', ',') : String(v)); }
+  function cap(t) { return String(t).toLowerCase().replace(/(^|\s)(\S)/g, function (m, a, b) { return a + b.toUpperCase(); }); }
+  function cap1(t) { t = String(t); return t.charAt(0).toUpperCase() + t.slice(1); }
+  function pct(x) { return Math.round(x * 100) + '%'; }
+  function hl(h) { var p = String(h).split(':'); return (+p[0]) + 'h' + (p[1] && p[1] !== '00' ? p[1] : ''); }
+  function fmtDur(m) { if (m < 60) return m + ' min'; var h = Math.floor(m / 60), r = m % 60; return h + 'h' + (r ? (r < 10 ? '0' : '') + r : ''); }
+  function curto(t, n) { t = String(t); n = n || 46; return t.length > n ? t.slice(0, n - 1) + '…' : t; }
+  function esperar(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function R(msgs, chips) { return { msgs: msgs || [], chips: chips || [] }; }
+
+  /* ---------------- relógio (pode ser simulado pelos cenários) ---------------- */
+  var offset = 0;
+  function agoraSim() { return new Date(Date.now() + offset - 3 * 3600e3); } /* campos UTC = horário de Porto Alegre */
+  function hojeSim() { return agoraSim().toISOString().slice(0, 10); }
+  function minSim() { var d = agoraSim(); return d.getUTCHours() * 60 + d.getUTCMinutes(); }
+  function horaSim() { var d = agoraSim(); return U.pad(d.getUTCHours()) + ':' + U.pad(d.getUTCMinutes()); }
+  /* Leva o relógio para a próxima vez em que for hh:mm (sempre no futuro, para os horários livres valerem de verdade) */
+  function ajustarRelogio(hhmm) {
+    if (!hhmm) { offset = 0; } else { var dif = U.hm2min(hhmm) - U.agoraMin(); if (dif <= 0) dif += 1440; offset = dif * 60000; }
+    atualizarRelogio();
+  }
+  function ehMadrugada(h) {
+    if (!MAD || !h) return false;
+    var m = U.hm2min(h), i = U.hm2min(MAD.inicio), f = U.hm2min(MAD.fim);
+    return i > f ? (m >= i || m < f) : (m >= i && m < f);
+  }
+  function descontoMad(h, base) { return ehMadrugada(h) ? Math.round(base * MAD.desconto) : 0; }
+  function cumprimento() { var h = Math.floor(minSim() / 60); return h < 5 ? 'Boa madrugada' : h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'; }
+  function rotuloDia(iso) {
+    var hj = hojeSim(), p = iso.split('-'), base = DIAS_CURTO[U.diaSemana(iso)] + ', ' + p[2] + '/' + p[1];
+    if (iso === hj) return 'hoje (' + base + ')';
+    if (iso === U.somaDias(hj, 1)) return 'amanhã (' + base + ')';
+    return base;
+  }
+  function fmtMs(ms) { var d = new Date(ms - 3 * 3600e3), iso = d.toISOString(); return DIAS_CURTO[d.getUTCDay()] + ', ' + iso.slice(8, 10) + '/' + iso.slice(5, 7) + ' às ' + iso.slice(11, 16); }
+
+  /* ---------------- linguagem ---------------- */
+  function normBase(t) {
+    return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/[^a-z0-9:\/\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function lev(a, b) {
+    if (a === b) return 0;
+    var m = a.length, n = b.length, prev = [], cur, i, j;
+    if (!m) return n; if (!n) return m;
+    for (j = 0; j <= n; j++) prev[j] = j;
+    for (i = 1; i <= m; i++) {
+      cur = [i];
+      for (j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+      prev = cur;
+    }
+    return prev[n];
+  }
+  var GIRIA = { vc: 'voce', vcs: 'voces', hj: 'hoje', qnto: 'quanto', qto: 'quanto', qnt: 'quanto', qt: 'quanto', tb: 'tambem', tbm: 'tambem',
+    pq: 'porque', q: 'que', oq: 'o que', blz: 'beleza', vlw: 'valeu', obg: 'obrigado', brigado: 'obrigado', brigada: 'obrigada', msm: 'mesmo',
+    mto: 'muito', mt: 'muito', td: 'tudo', dps: 'depois', amn: 'amanha', amnh: 'amanha', amanhan: 'amanha', sab: 'sabado', seg: 'segunda',
+    qdo: 'quando', qnd: 'quando', p: 'pra', pro: 'pra', ss: 'sim', n: 'nao', nn: 'nao', naum: 'nao', agr: 'agora', pfv: 'por favor', pf: 'por favor',
+    flw: 'falou', ctz: 'certeza', hr: 'hora', hrs: 'horas', cm: 'com', tmb: 'tambem', eae: 'e ai', eai: 'e ai', oie: 'oi', oii: 'oi', oiii: 'oi' };
+
+  var INTENCOES = [
+    { id: 'humano', r: 'Falar com atendente', k: ['atendente', 'humano', 'humana', 'gerente', 'responsavel', 'ligacao', 'telefonar'],
+      f: ['uma pessoa', 'pessoa de verdade', 'pessoa real', 'falar com alguem', 'falar com o dono', 'chama alguem', 'chamar alguem', 'ser humano', 'nao quero robo', 'nao quero falar com robo', 'alguem da equipe', 'falar com gente'] },
+    { id: 'robo', r: 'Pergunta se é robô', k: ['robo', 'bot', 'robozinho'], f: ['e uma pessoa', 'e gente', 'e de verdade', 'inteligencia artificial', 'e uma ia', 'voce e ia'] },
+    { id: 'vou_chegar', r: 'Vai chegar sem marcar', k: [], f: ['vou chegar', 'vou passar', 'vou ai', 'vou aparecer', 'passo ai', 'chego ai', 'apareco ai', 'vou direto'] },
+    { id: 'precisa_marcar', r: 'Precisa marcar horário?', k: ['fila', 'espera', 'esperar', 'enche', 'lotado', 'movimento', 'movimentado'],
+      f: ['precisa marcar', 'precisa agendar', 'tem que marcar', 'tem que agendar', 'preciso marcar', 'preciso agendar', 'so chegar', 'chegar direto', 'ordem de chegada', 'sem marcar', 'sem agendar', 'posso chegar', 'posso ir direto', 'precisa de horario', 'tem fila', 'fica cheio', 'muito cheio', 'costuma encher'] },
+    { id: 'plano', r: 'Plano Família', k: ['plano', 'planos', 'mensal', 'mensalidade', 'assinatura', 'assinar', 'pacote', 'pacotes', 'fidelidade', 'frota'],
+      f: ['varios carros', 'mais de um carro', 'dois carros', '2 carros', 'tres carros', '3 carros', '4 carros', 'quatro carros', 'todo mes', 'por mes'] },
+    { id: 'agendar', r: 'Agendar lavagem', k: ['agendar', 'agenda', 'agendamento', 'marcar', 'marca', 'reservar', 'reserva', 'vaga', 'lavar', 'levar', 'encaixe', 'encaixar'],
+      f: ['quero lavar', 'queria lavar', 'quero agendar', 'marcar horario', 'tem horario', 'tem vaga', 'horario livre', 'horarios livres', 'posso levar', 'vou levar', 'da pra lavar', 'consigo lavar', 'lavar hoje', 'lavar agora'] },
+    { id: 'precos', r: 'Preços / tabela', k: ['preco', 'precos', 'valor', 'valores', 'quanto', 'custa', 'custo', 'cobra', 'cobram', 'tabela', 'orcamento', 'barato', 'caro', 'promocao', 'desconto'],
+      f: ['quanto custa', 'quanto fica', 'quanto sai', 'quanto e', 'quanto ta', 'sai por', 'fica quanto', 'tabela de precos'] },
+    { id: 'servicos', r: 'Serviços e adicionais', k: ['servicos', 'servico', 'inclui', 'diferenca', 'extras', 'adicional', 'adicionais', 'higienizacao', 'polimento', 'motor', 'farol', 'farois', 'cera', 'aromatizacao', 'indicam', 'indica', 'recomenda', 'recomendam', 'indicacao'],
+      f: ['o que inclui', 'o que vem', 'o que faz', 'o que voces fazem', 'quais servicos', 'qual a diferenca', 'tem polimento', 'tem higienizacao'] },
+    { id: 'fora', r: 'Serviço fora da tabela', k: ['vitrificacao', 'cristalizacao', 'insulfilm', 'martelinho', 'funilaria', 'mecanica', 'alinhamento', 'balanceamento', 'moto', 'caminhao', 'onibus', 'ppf'],
+      f: ['troca de oleo', 'envelopamento', 'lavagem a seco'] },
+    { id: 'tempo', r: 'Tempo de serviço', k: ['demora', 'demorar', 'demorado', 'duracao', 'rapido', 'rapidinho'], f: ['quanto tempo', 'leva quanto', 'fica pronto', 'tempo leva', 'quanto demora'] },
+    { id: 'endereco', r: 'Endereço / como chegar', k: ['onde', 'endereco', 'localizacao', 'local', 'mapa', 'maps', 'rua', 'avenida', 'bairro', 'gps', 'waze', 'estacionamento'],
+      f: ['onde fica', 'onde voces ficam', 'como chego', 'como chegar', 'assis brasil', 'qual o endereco', 'passa o endereco', 'manda a localizacao'] },
+    { id: 'pagamento', r: 'Formas de pagamento', k: ['pagamento', 'pagar', 'pix', 'cartao', 'credito', 'debito', 'dinheiro', 'parcela', 'parcelar', 'parcelado', 'aceita', 'aceitam', 'maquininha'],
+      f: ['forma de pagamento', 'formas de pagamento'] },
+    { id: 'funcionamento', r: 'Horário de funcionamento', k: ['aberto', 'aberta', 'abertos', 'abre', 'abrem', 'fecha', 'fecham', 'fechado', 'funciona', 'funcionamento', 'expediente', 'plantao', 'feriado', 'madrugada', '24h', '24hs'],
+      f: ['24 horas', 'que horas', 'ate que horas', 'horario de funcionamento', 'estao abertos', 'ta aberto', 'tao abertos', 'esta aberto', 'abre hoje', 'fecha hoje', 'de madrugada'] },
+    { id: 'cancelar', r: 'Cancelar / remarcar', k: ['cancelar', 'desmarcar', 'desmarca', 'remarcar', 'remarca', 'adiar'], f: ['trocar o horario', 'mudar o horario', 'nao vou poder', 'nao vou conseguir ir'] },
+    { id: 'avaliacao', r: 'Avaliações', k: ['avaliacao', 'avaliacoes', 'nota', 'estrelas', 'confiavel', 'google', 'reclamacao'], f: ['e bom', 'sao bons', 'e confiavel'] },
+    { id: 'instagram', r: 'Instagram / fotos', k: ['instagram', 'insta', 'fotos', 'foto', 'trabalhos', 'portfolio'], f: [] },
+    { id: 'obrigado', r: 'Agradecimento', k: ['obrigado', 'obrigada', 'valeu', 'agradeco', 'gratidao'], f: ['muito obrigado', 'valeu mesmo'] },
+    { id: 'tchau', r: 'Despedida', k: ['tchau', 'tchauzinho', 'falou', 'adeus', 'abraco', 'abracos'], f: ['ate mais', 'ate logo', 'ate amanha', 'fica com deus'] },
+    { id: 'menu', r: 'Menu de opções', k: ['menu', 'opcoes', 'ajuda', 'inicio'], f: ['o que voce faz', 'o que voce sabe', 'como funciona'] },
+    { id: 'saudacao', r: 'Saudação', k: ['oi', 'ola', 'opa', 'salve', 'bah', 'alo', 'hello'], f: ['bom dia', 'boa tarde', 'boa noite', 'tudo bem', 'tudo bom', 'e ai', 'boa madrugada'] }
+  ];
+  var PROTEGIDAS = {};
+  ('quando manda mando pegar pego semana semanas pessoal pessoas carros carro casa caso dentro fora ainda agora depois mesmo mesma certo certa gente tudo todo toda ' +
+   'hoje sabe saber fazer tenho temos vamos estou esta estao muito muita cedo tarde perto longe preto porta portas festa coisa coisas pouco pouca bancos banco chuva ' +
+   'limpo limpa sujo suja manha noite quais porque familia assis brasil pagou valeu passa passar ficar ficou fecho marco marcas olha olhar cachorro crianca criancas ' +
+   'filhos filho filha esposa marido minha minhas meus nossa nosso placa placas favor outro outra ontem assim entao sempre nunca essas esses aquele aquela tempo vezes ' +
+   'horas minutos falar falei chegar chego trazer deixar deixo buscar sabia achar queria quero podem posso poderia gostaria preciso precisa tinha estava estamos parte ' +
+   'branco prima primo amigo amiga bairro cidade centro senhor senhora tapete tapetes sujeira poeira barro areia passo dareia norte terceira segunda primeira vou chamar ' +
+   'serio tranquilo beleza certeza agradeco lavei lavou lavam lava hilux suco estrada pelos manchas sabado domingo trato ' +
+   /* palavras que as regras de entidade precisam ver intactas (não "corrigir" para outra) */
+   'mancha manchado manchada cerinha encerar encerada aroma aromatizar aromatizante cheirinho perfume perfuminho cheiroso farolete higienizar higieniza ' +
+   'vomito acaro acaros polir polida risco riscos arranhao arranhoes detalhada detalhado caprichada caprichado premium completinha basica basico rapidinha ' +
+   'externa hatch hatchback compacto pequeno popular sedan medio picape pickup caminhonete camionete utilitario minivan grande especie quinzena ' +
+   'semanalmente noitinha fechar fecho trocar troca mudar alterar corrigir errado errada informo chegada lembro esqueci primeiro primeira ' +
+   'qualquer proximo desisto esquece usar desse deste daqui celular numero telefone').split(' ').forEach(function (w) { if (w) PROTEGIDAS[w] = 1; });
+
+  var EXTRA_RX = [
+    ['cera', /\b(cera|cerinha|encerar|encerada)\b/],
+    ['aroma', /\b(aroma|aromatizacao|aromatizar|aromatizante|cheirinho|perfume|perfuminho|cheiroso)\b/],
+    ['motor', /\b(motor)\b/],
+    ['farois', /\b(farol|farois|farolete)\b/],
+    ['higienizacao', /\b(higienizacao|higienizar|higieniza|mancha|manchas|manchado|manchada|pelos? de (cachorro|cachorra|gato|cao)|vomito|mofo|acaro|acaros|xixi)\b/],
+    ['polimento', /\b(polimento|polir|polida|risco|riscos|arranhao|arranhoes)\b/]
+  ];
+
+  /* modelos de carro → porte (P, M, G). Junta os exemplos do config com uma lista comum. */
+  var MODELOS = (function () {
+    var base = {
+      P: 'Onix,HB20,Gol,Mobi,Kwid,Argo,Polo,Up,Fox,Ka,Sandero,Celta,Palio,Uno,March,Fiesta,C3,208,Etios,Clio,Picanto,Fit,Yaris,Corsa,Agile,Peugeot 207',
+      M: 'Prisma,Virtus,Creta,Renegade,Corolla,Cronos,Civic,Onix Plus,HB20S,Voyage,Logan,Versa,City,T-Cross,Tracker,Nivus,Pulse,Fastback,Kicks,HR-V,EcoSport,Duster,2008,Cruze,Jetta,Sentra,Cobalt,Siena,Grand Siena,Strada,Saveiro,Montana,Oroch,Captur,Kardian,C4 Cactus,Yaris Sedan,Tiggo 5x,Fiorino',
+      G: 'Compass,Hilux,S10,Spin,Doblò,Ranger,Amarok,Toro,Frontier,L200,SW4,Trailblazer,Commander,Taos,Tiguan,RAV4,Outlander,Ducato,Master,Sprinter,Kombi,Journey,Territory,Maverick,Rampage,Corolla Cross,Tiggo 7,Tiggo 8,Equinox,Zafira,Livina'
+    };
+    var lista = [], vistos = {};
+    ['P', 'M', 'G'].forEach(function (p) {
+      var ex = C.portes[p] && C.portes[p].ex ? C.portes[p].ex.split(',') : [];
+      ex.concat(base[p].split(',')).forEach(function (nome) {
+        nome = nome.trim(); if (!nome) return;
+        var k = normBase(nome);
+        if (!k || vistos[k]) return;
+        vistos[k] = 1; lista.push({ nome: nome, porte: p, chave: k }); PROTEGIDAS[k.split(' ')[0]] = 1;
+        var junto = k.replace(/ /g, '');
+        if (junto !== k && !vistos[junto]) { vistos[junto] = 1; lista.push({ nome: nome, porte: p, chave: junto }); }
+      });
+    });
+    lista.sort(function (a, b) { return b.chave.length - a.chave.length; });
+    return lista;
+  })();
+
+  /* vocabulário para corrigir erro de digitação (só palavras com 5+ letras) */
+  var VOCAB = {}, VOCAB_LISTA = [];
+  (function () {
+    var extra = 'lavagem completa completo simples horario horarios amanha madrugada sabado domingo segunda terca quarta quinta sexta quinzenal semanal ' +
+      'higienizacao aromatizacao polimento reservar marcar agendar mensal dinheiro credito debito cartao endereco localizacao quanto preco valor orcamento ' +
+      'atendente pessoa funciona aberto fechado lotado movimento obrigado obrigada desculpa cancelar remarcar';
+    var todas = extra.split(' ');
+    INTENCOES.forEach(function (it) { todas = todas.concat(it.k); });
+    todas.forEach(function (w) { if (w.length >= 5 && !/\d/.test(w) && !VOCAB[w]) { VOCAB[w] = 1; VOCAB_LISTA.push(w); } });
+  })();
+
+  function preparar(txt) {
+    var base = normBase(txt), corr = [], out = [];
+    (base ? base.split(' ') : []).forEach(function (t) {
+      if (Object.prototype.hasOwnProperty.call(GIRIA, t)) { var g = GIRIA[t]; if (g !== t) corr.push(t + ' → ' + g); out.push(g); return; }
+      if (t.length >= 5 && !/\d/.test(t) && !VOCAB[t] && !PROTEGIDAS[t]) {
+        var melhor = null, dist = 9, lim = t.length >= 8 ? 2 : 1;
+        for (var i = 0; i < VOCAB_LISTA.length; i++) {
+          var w = VOCAB_LISTA[i];
+          if (Math.abs(w.length - t.length) > lim) continue;
+          var d = lev(t, w); if (d < dist) { dist = d; melhor = w; }
+        }
+        if (melhor && dist <= lim) { corr.push(t + ' → ' + melhor); out.push(melhor); return; }
+      }
+      out.push(t);
+    });
+    var n = out.join(' ');
+    return { n: n, toks: n ? n.split(' ') : [], corr: corr };
+  }
+  function detectar(p) {
+    var s = ' ' + p.n + ' ', set = {}, res = [];
+    p.toks.forEach(function (t) { set[t] = 1; });
+    INTENCOES.forEach(function (it, ordem) {
+      var sc = 0, ach = [];
+      it.k.forEach(function (k) { if (set[k]) { sc += 2; ach.push(k); } });
+      it.f.forEach(function (f) { if (s.indexOf(' ' + f + ' ') > -1) { sc += 3; ach.push('"' + f + '"'); } });
+      if (sc) res.push({ id: it.id, r: it.r, sc: sc, ordem: ordem, ach: ach });
+    });
+    res.sort(function (a, b) { return b.sc - a.sc || a.ordem - b.ordem; });
+    return res;
+  }
+  function humorDe(n) {
+    if (/\b(absurdo|ridiculo|pessimo|horrivel|vergonha|palhacada|raiva|irritado|irritada|reclamar|descaso|cansei|ninguem atende|ninguem atendeu|ninguem responde|terceira vez|desrespeito)\b/.test(n)) return 'irritado';
+    if (/\b(urgente|urgencia|pressa|correndo|agora mesmo|o quanto antes)\b/.test(n)) return 'com pressa';
+    return null;
+  }
+  function ehSim(n) {
+    return /^(sim|isso|pode|ok|okay|beleza|claro|bora|fechado|fechou|certo|confirmo|confirma|confirmar|confirmado|positivo|aham|uhum|perfeito|quero|manda|partiu|combinado|tranquilo|dale|exato|correto|otimo|com certeza)\b/.test(n) ||
+      /\b(pode confirmar|pode marcar|pode agendar|isso mesmo|ta certo|esta certo|tudo certo|pode ser)\b/.test(n);
+  }
+  function ehNao(n) {
+    return /^(nao|nem|negativo|nada|nenhum|nenhuma|sem|dispenso|melhor nao)\b/.test(n) ||
+      /\b(nao precisa|nao quero|so isso|sem adicional|sem extra|nenhum adicional|ta bom assim|so a lavagem)\b/.test(n);
+  }
+
+  /* ---------------- entidades ---------------- */
+  function acharServico(n) {
+    if (/\b(trato|detalhada|detalhado|caprichada|caprichado|premium)\b/.test(n)) return 'trato';
+    if (/\b(completa|completo|completinha|por dentro)\b/.test(n)) return 'completa';
+    if (/\b(simples|basica|basico|rapidinha|por fora|externa)\b/.test(n)) return 'simples';
+    return null;
+  }
+  function acharExtras(n) {
+    var out = [];
+    EXTRA_RX.forEach(function (x) { if (x[1].test(n)) out.push(x[0]); });
+    if (out.indexOf('farois') > -1 && out.indexOf('polimento') > -1 && !/\b(pintura|lataria)\b/.test(n)) out.splice(out.indexOf('polimento'), 1);
+    return out;
+  }
+  function acharPorte(n) {
+    if (/\bsuv (compacto|pequeno|medio)\b/.test(n)) return { porte: 'M' };
+    if (/\bsuv grande\b|\b(picape|pickup|pick up|caminhonete|camionete|van|utilitario|minivan|7 lugares)\b/.test(n)) return { porte: 'G' };
+    if (/\b(seda|sedan|medio)\b/.test(n)) return { porte: 'M' };
+    if (/\b(hatch|hatchback|compacto|pequeno|popular)\b/.test(n)) return { porte: 'P' };
+    if (/\bgrande\b/.test(n)) return { porte: 'G' };
+    if (/\bsuv\b/.test(n)) return { porte: null, amb: true };
+    return { porte: null };
+  }
+  function acharModelos(n) {
+    var s = ' ' + n + ' ', achados = [];
+    MODELOS.forEach(function (m) {
+      var alvo = ' ' + m.chave + ' ', i = s.indexOf(alvo);
+      while (i > -1) {
+        achados.push({ nome: m.nome, porte: m.porte, pos: i });
+        s = s.slice(0, i + 1) + new Array(m.chave.length + 1).join('#') + s.slice(i + 1 + m.chave.length);
+        i = s.indexOf(alvo);
+      }
+    });
+    var re = /[a-z0-9]+/g, mt;
+    while ((mt = re.exec(s))) {
+      var t = mt[0];
+      if (t.length < 6 || PROTEGIDAS[t] || VOCAB[t]) continue;
+      for (var j = 0; j < MODELOS.length; j++) {
+        var md = MODELOS[j];
+        if (md.chave.length < 6 || md.chave.indexOf(' ') > -1 || Math.abs(md.chave.length - t.length) > 1) continue;
+        if (lev(t, md.chave) === 1) { achados.push({ nome: md.nome, porte: md.porte, pos: mt.index, corr: t }); break; }
+      }
+    }
+    achados.sort(function (a, b) { return a.pos - b.pos; });
+    return achados;
+  }
+  var NAO_PLACA = { SUV: 1, DIA: 1, DAS: 1, DOS: 1, UMA: 1, UNS: 1, POR: 1, PRA: 1, PRO: 1, QUE: 1, SEU: 1, MEU: 1, TEU: 1, NOS: 1, VOU: 1, TEM: 1, ANO: 1, MES: 1, HRS: 1, ATE: 1 };
+  function acharPlaca(txt) {
+    var up = String(txt).toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    var re = /\b([A-Z]{3})[\s-]?([0-9][A-Z0-9][0-9]{2})\b/g, m;
+    while ((m = re.exec(up))) { if (NAO_PLACA[m[1]]) continue; var p = U.formatarPlaca(m[1] + m[2]); if (p) return p; }
+    return null;
+  }
+  function acharTelefone(txt) {
+    var m = String(txt).match(/(?:\+?55[\s.-]?)?\(?\d{2}\)?[\s.-]?9?\s?\d{4}[\s.-]?\d{4}/);
+    if (!m) return null;
+    var d = U.soDigitos(m[0]); if (d.length >= 12 && d.indexOf('55') === 0) d = d.slice(2);
+    return d.length === 10 || d.length === 11 ? d : null;
+  }
+  function validaData(iso) { var d = new Date(iso + 'T12:00:00Z'); return !isNaN(d.getTime()) && d.toISOString().slice(0, 10) === iso; }
+  function proximoDow(dow) { var hj = hojeSim(); return U.somaDias(hj, (dow - U.diaSemana(hj) + 7) % 7); }
+  function acharDia(n, toks) {
+    var hj = hojeSim(), m;
+    if (/\bdepois de amanha\b/.test(n)) return U.somaDias(hj, 2);
+    if (/\bamanha\b/.test(n)) return U.somaDias(hj, 1);
+    if (/\b(hoje|agora|agorinha|esta noite|essa noite|hoje a noite)\b/.test(n)) return hj;
+    if ((m = n.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/))) {
+      var dd = +m[1], mm = +m[2], aa = m[3] ? +m[3] : +hj.slice(0, 4);
+      if (aa < 100) aa += 2000;
+      var iso = aa + '-' + U.pad(mm) + '-' + U.pad(dd);
+      if (!m[3] && iso < hj) iso = (aa + 1) + iso.slice(4);
+      if (validaData(iso)) return iso;
+    }
+    if ((m = n.match(/\bdia (\d{1,2})\b/))) {
+      var d2 = +m[1], y = +hj.slice(0, 4), mes = +hj.slice(5, 7);
+      var iso2 = y + '-' + U.pad(mes) + '-' + U.pad(d2);
+      if (iso2 < hj) { mes++; if (mes > 12) { mes = 1; y++; } iso2 = y + '-' + U.pad(mes) + '-' + U.pad(d2); }
+      if (validaData(iso2)) return iso2;
+    }
+    if (/\b(fim|final) de semana\b/.test(n)) return proximoDow(6);
+    for (var i = 0; i < DIAS_NORM.length; i++) if (toks.indexOf(DIAS_NORM[i]) > -1) return proximoDow(i);
+    return null;
+  }
+  function acharHora(n) {
+    var h = null, mi = 0, m;
+    if (/\bmeia noite\b/.test(n)) h = 0;
+    else if (/\bmeio dia\b/.test(n)) h = 12;
+    else if ((m = n.match(/\b(\d{1,2})(?::(\d{2})|\s?(?:h|hs|horas|hora)(?:\s?(\d{2}))?)(?![\da-z])/))) { h = +m[1]; mi = +(m[2] || m[3] || 0); }
+    else if ((m = n.match(/\b(\d{1,2}) da (manha|tarde|noite|madrugada)\b/))) h = +m[1];
+    else if ((m = n.match(/\b(?:as|pelas|umas|depois das|antes das|a partir das|por volta das)\s(\d{1,2})\b(?!\s?(?:carros?|vezes|lavagens|dias|pessoas|reais|anos))/))) {
+      h = +m[1]; if (h >= 1 && h <= 7 && !/\b(manha|madrugada)\b/.test(n)) h += 12;
+    }
+    if (h === null) return null;
+    if (/\b(da|de|a) tarde\b/.test(n) && h < 12) h += 12;
+    else if (/\b(da|de|a) noite\b/.test(n) && h >= 6 && h < 12) h += 12;
+    if (h > 23 || mi > 59) return null;
+    if (mi < 15) mi = 0; else if (mi < 45) mi = 30; else { mi = 0; h += 1; }
+    if (h > 23) { h = 23; mi = 30; }
+    return U.pad(h) + ':' + U.pad(mi);
+  }
+  function acharPeriodo(n) {
+    if (/\bmadrugada\b/.test(n)) return 'madrugada';
+    if (/\b(de|da|pela|a|na) manha\b|\bcedo\b/.test(n)) return 'manha';
+    if (/\b(de|da|a|na|pela) tarde\b/.test(n)) return 'tarde';
+    if (/\b(de|da|a|na|pela|esta|essa) noite\b|\bnoitinha\b/.test(n)) return 'noite';
+    return null;
+  }
+  var PERIODOS = { manha: [360, 720], tarde: [720, 1080], noite: [1080, 1440] };
+  var PERIODO_ROT = { madrugada: 'de madrugada', manha: 'de manhã', tarde: 'à tarde', noite: 'à noite' };
+  function noPeriodo(h, p) { if (p === 'madrugada') return ehMadrugada(h); var m = U.hm2min(h), r = PERIODOS[p]; return !!r && m >= r[0] && m < r[1]; }
+  var NAO_NOME = /^(quero|queria|e|da|do|aqui|tudo|gostaria|preciso|vou|tenho|meu|minha|pra|com|que)$/i;
+  function acharNome(txt) {
+    var m = String(txt).match(/(?:meu nome (?:é|e|eh)|me chamo|aqui (?:é|e|eh) (?:o|a)|pode chamar de|sou (?:o|a))\s+([A-Za-zÀ-ÿ']{2,}(?:\s+[A-Za-zÀ-ÿ']{2,})?)/i);
+    if (!m) return null;
+    var w = m[1].trim().split(/\s+/);
+    if (/^(dono|dona|cliente|mesmo|mesma|pai|mae|mãe)$/i.test(w[0])) return null;
+    if (w[1] && NAO_NOME.test(w[1])) w = [w[0]];
+    return cap(w.join(' '));
+  }
+  var NUMS = { um: 1, uma: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6 };
+  function acharCarros(n) {
+    var m = n.match(/\b(\d|um|uma|dois|duas|tres|quatro|cinco|seis)\s(?:carros?|veiculos?|autos?|automoveis|automovel)\b/);
+    return m ? (NUMS[m[1]] || +m[1]) : null;
+  }
+  function acharPagamento(n) {
+    if (/\bpix\b/.test(n)) return 'pix';
+    if (/\bcredito\b/.test(n)) return 'credito';
+    if (/\bdebito\b/.test(n)) return 'debito';
+    if (/\b(dinheiro|especie)\b/.test(n)) return 'dinheiro';
+    return null;
+  }
+  function acharOpcao(n) {
+    if (/\b(quinzenal|quinzena|15 dias|duas vezes|2 vezes|2x)\b/.test(n)) return 'quinzenal';
+    if (/\b(semanal|semanalmente|toda semana|por semana|quatro vezes|4 vezes|4x)\b/.test(n)) return 'semanal';
+    return null;
+  }
+  function extrair(txt, p) {
+    var n = p.n, po = acharPorte(n);
+    return {
+      servico: acharServico(n), extras: acharExtras(n), porte: po.porte, porteAmb: !!po.amb, modelos: acharModelos(n),
+      placa: acharPlaca(txt), telefone: acharTelefone(txt), dia: acharDia(n, p.toks),
+      agora: /\b(agora|agorinha|o quanto antes|agora mesmo)\b/.test(n), hora: acharHora(n), periodo: acharPeriodo(n),
+      nome: acharNome(txt), carros: acharCarros(n), pagamento: acharPagamento(n), opcao: acharOpcao(n)
+    };
+  }
+  function listarEntidades(e) {
+    var L = [];
+    if (e.servico) L.push('serviço: ' + U.servico(e.servico).nome);
+    e.extras.forEach(function (x) { L.push('adicional: ' + U.extra(x).nome); });
+    e.modelos.forEach(function (m) { L.push('carro: ' + m.nome + ' → porte ' + C.portes[m.porte].curto + (m.corr ? ' (escrito "' + m.corr + '")' : '')); });
+    if (e.porte) L.push('porte: ' + C.portes[e.porte].curto); else if (e.porteAmb) L.push('porte: SUV (confirmar tamanho)');
+    if (e.placa) L.push('placa: ' + e.placa);
+    if (e.telefone) L.push('telefone: ' + U.formatarTelefone(e.telefone));
+    if (e.agora) L.push('quando: agora');
+    else if (e.dia) L.push('dia: ' + rotuloDia(e.dia));
+    if (e.hora) L.push('hora: ' + e.hora);
+    if (e.periodo) L.push('período: ' + PERIODO_ROT[e.periodo]);
+    if (e.nome) L.push('nome: ' + e.nome);
+    if (e.carros) L.push('carros: ' + e.carros);
+    if (e.pagamento) L.push('pagamento: ' + e.pagamento);
+    if (e.opcao) L.push('frequência: ' + e.opcao);
+    return L;
+  }
+  function temEntidade(e) { return !!(e.servico || e.extras.length || e.modelos.length || e.porte || e.porteAmb || e.placa || e.telefone || e.dia || e.hora || e.carros || e.opcao); }
+
+  /* ---------------- estado ---------------- */
+  var S = null, OCUP = [], NOVOS = [], tokenConversa = 0, rodando = null, abaAtual = 'conversa';
+  var MENU = ['Agendar lavagem', 'Ver preços', 'Plano Família', 'Precisa marcar horário?', 'Endereço', 'Falar com atendente'];
+  function novoAg() { return { servico: null, extras: [], extrasOk: false, modelo: null, porte: null, placa: null, placaPulada: false, dia: null, hora: null, horaOk: false, box: null, agora: false, periodo: null, nome: null, telefone: null, telConversa: false, pagamento: null }; }
+  function estadoInicial() { return { fluxo: null, etapa: null, ag: novoAg(), plano: null, humano: false, motivoHumano: '', ofertas: [], salvo: null, naoEntendi: 0, apresentou: false, ctx: {}, intencao: null, conf: 0, ach: [], ents: [], corr: [], normal: '', humor: null, log: [], diaPainel: null }; }
+  function log(txt, tipo) { S.log.unshift({ t: horaSim(), txt: txt, tipo: tipo || '' }); if (S.log.length > 40) S.log.pop(); }
+
+  /* ---------------- preços e agenda ---------------- */
+  function nomeServ(id) { var s = U.servico(id); return s ? s.nome : '—'; }
+  function nomeExtra(id) { var x = U.extra(id); return x ? x.nome : id; }
+  function nomePag(id) { var p = C.pagamentos.filter(function (x) { return x.id === id; })[0]; return p ? p.nome : id; }
+  function extrasDisp(servId) { var s = U.servico(servId), inc = (s && s.incluiExtras) || []; return C.extras.filter(function (x) { return inc.indexOf(x.id) < 0; }); }
+  function precoExtraTxt(x, porte) { if (porte) return brl(U.precoExtra(x, porte)); return typeof x.preco === 'object' ? 'a partir de ' + brl(x.preco.P) : brl(x.preco); }
+  function porteCurto(p) { return C.portes[p] ? C.portes[p].curto : '—'; }
+  function comDesc(x) { return MAD ? x - Math.round(x * MAD.desconto) : x; }
+  function totalAg(a) { if (!a.servico || !a.porte) return null; var base = U.valor(a.servico, a.porte, a.extras), d = a.hora ? descontoMad(a.hora, base) : 0; return { base: base, desc: d, total: base - d }; }
+  function durAg(a) { return U.duracao(a.servico || 'completa', a.extras); }
+  function formasTxt() { var l = C.pagamentos.map(function (x) { return x.nome; }); return l.length > 1 ? l.slice(0, -1).join(', ') + ' ou ' + l[l.length - 1] : l.join(''); }
+  function livresDe(dia, dur) {
+    var hj = hojeSim();
+    if (!dia || dia < hj) return Promise.resolve([]);
+    return D.horariosOcupados(dia).then(function (oc) {
+      return U.calcularLivres(dia, dur, oc, { agoraMin: dia === hj ? minSim() : -1 });
+    }, function () { return []; });
+  }
+  function maisProximo(lista, h) { var alvo = U.hm2min(h), best = null, bd = 1e9; lista.forEach(function (x) { var d = Math.abs(U.hm2min(x.hora) - alvo); if (d < bd) { bd = d; best = x; } }); return best; }
+  function sugerir(lv, alvo, periodo) {
+    if (!lv.length) return [];
+    var pool = lv, out = [], vistos = {};
+    if (periodo) { var f = lv.filter(function (x) { return noPeriodo(x.hora, periodo); }); if (f.length) pool = f; }
+    function add(x) { if (x && !vistos[x.hora] && out.length < 6) { vistos[x.hora] = 1; out.push(x); } }
+    if (alvo) {
+      var am = U.hm2min(alvo);
+      pool.slice().sort(function (a, b) { return Math.abs(U.hm2min(a.hora) - am) - Math.abs(U.hm2min(b.hora) - am); }).slice(0, 4).forEach(add);
+    } else if (periodo) {
+      var passo = Math.max(1, Math.floor(pool.length / 6));
+      for (var i = 0; i < pool.length; i += passo) add(pool[i]);
+    } else {
+      add(pool[0]); add(pool[1]);
+      ['09:00', '14:00', '19:00', '22:30'].forEach(function (h) { add(maisProximo(pool, h)); });
+    }
+    return out.sort(function (a, b) { return U.hm2min(a.hora) - U.hm2min(b.hora); });
+  }
+  function chipsHoras(of) { return of.map(function (x) { return { r: x.hora + (ehMadrugada(x.hora) ? ' 🌙 −' + PCT_MAD : ''), t: x.hora }; }); }
+  function chipsDias() {
+    var hj = hojeSim(), out = ['Hoje', 'Amanhã'];
+    for (var i = 2; i < 5; i++) { var d = U.somaDias(hj, i), p = d.split('-'); out.push(cap1(DIAS_LONGO[U.diaSemana(d)]) + ' ' + p[2] + '/' + p[1]); }
+    return out;
+  }
+
+  /* ---------------- cartões dentro do balão ---------------- */
+  function intro() { return cumprimento() + '! Aqui é a *Lua* 🌙, atendente automática da *Lavagem da Família*. Sou um robô, viu? Mas fui feita com o jeitinho da casa, e se quiser falar com uma pessoa da equipe é só pedir.'; }
+  function cardTabela(destaque) {
+    var h = '<div class="cartao"><div class="cartao__tit">Tabela da Família <span>valores de exemplo</span></div><table class="tab"><thead><tr><th scope="col">Lavagem</th><th scope="col">P</th><th scope="col">M</th><th scope="col">G</th></tr></thead><tbody>';
+    C.servicos.forEach(function (s) { h += '<tr' + (destaque === s.id ? ' class="on"' : '') + '><th scope="row">' + esc(s.nome.replace('Lavagem ', '')) + '</th><td>' + brl(s.preco.P) + '</td><td>' + brl(s.preco.M) + '</td><td>' + brl(s.preco.G) + '</td></tr>'; });
+    h += '</tbody></table><p class="cartao__nota">P ' + esc(C.portes.P.curto) + ' · M ' + esc(C.portes.M.curto) + ' · G ' + esc(C.portes.G.curto) + '</p>';
+    if (MAD) h += '<p class="cartao__nota">🌙 ' + esc(MAD.rotulo) + ': das ' + hl(MAD.inicio) + ' às ' + hl(MAD.fim) + ', ' + PCT_MAD + ' de desconto.</p>';
+    return { html: h + '</div>' };
+  }
+  function li(r, v) { return '<li><b>' + esc(r) + '</b><span>' + esc(v) + '</span></li>'; }
+  function cardResumo() {
+    var a = S.ag, t = totalAg(a), ex = U.extrasValidos(a.servico, a.extras);
+    var h = '<div class="cartao"><div class="cartao__tit">Resumo do agendamento</div><ul class="resumo">';
+    h += li('Serviço', nomeServ(a.servico) + (ex.length ? ' + ' + ex.map(nomeExtra).join(' + ') : ''));
+    h += li('Carro', a.modelo + ' · ' + porteCurto(a.porte) + ' · ' + (a.placaPulada ? 'placa na chegada' : a.placa));
+    h += li('Quando', cap1(rotuloDia(a.dia)) + ' às ' + a.hora + (a.box ? ' · ' + C.boxes[a.box - 1] : ''));
+    h += li('Cliente', a.nome + ' · ' + U.formatarTelefone(a.telefone));
+    h += '</ul><div class="valores"><span>Subtotal</span><span>' + brl(t.base) + '</span>';
+    if (t.desc) h += '<span>🌙 ' + esc(MAD.rotulo) + ' (−' + PCT_MAD + ')</span><span>−' + brl(t.desc) + '</span>';
+    h += '<strong>Total</strong><strong>' + brl(t.total) + '</strong></div><p class="cartao__nota">Valores de exemplo · pagamento na entrega do carro</p></div>';
+    return { html: h };
+  }
+
+  /* ---------------- fluxo: agendamento ---------------- */
+  var ROT_ETAPA = { servico: 'serviço', modelo: 'carro', porte: 'porte', extras: 'adicionais', placa: 'placa', dia: 'dia', hora: 'horário', nome: 'nome', telefone: 'telefone', confirmar: 'confirmação', salvando: 'salvando' };
+  var DICA_PASSO = { servico: 'Me diz se é Simples, Completa ou Trato Completo.', modelo: 'Me diz o modelo do carro, tipo "Onix" ou "Compass".', porte: 'É hatch, sedã/SUV compacto ou SUV grande/picape?',
+    extras: 'Pode escolher um adicional ou dizer "sem adicional".', placa: 'Manda a placa (ABC-1234 ou ABC1D23) ou "informo na chegada".', dia: 'Pode ser "hoje", "amanhã", "sábado" ou uma data tipo 20/12.',
+    hora: 'Escolhe um dos horários ou escreve tipo "às 15h".', nome: 'Só o teu nome mesmo, pode ser o primeiro.', telefone: 'Manda o número com DDD ou diz "pode usar este".', confirmar: 'É só dizer "sim" pra confirmar ou o que quer trocar.' };
+  var RX_DESISTE = /\b(desisto|deixa pra la|deixa quieto|esquece|cancela|cancelar|nao quero mais|para tudo)\b/;
+  var RX_TROCA = /\b(troca|trocar|muda|mudar|outro|outra|alterar|altera|corrigir|corrige|errado|errada)\b/;
+  var PORTE_NUM = { '1': 'P', '2': 'M', '3': 'G', p: 'P', m: 'M', g: 'G' };
+  var CHIPS_PORTE = ['Hatch / compacto', 'Sedã / SUV compacto', 'SUV grande / picape / van'];
+  function proximoPasso() {
+    var a = S.ag;
+    if (!a.servico) return 'servico';
+    if (!a.modelo) return 'modelo';
+    if (!a.porte) return 'porte';
+    if (!a.extrasOk) return 'extras';
+    if (!a.placa) return 'placa';
+    if (!a.dia) return 'dia';
+    if (!a.hora || !a.horaOk) return 'hora';
+    if (!a.nome) return 'nome';
+    if (!a.telefone) return 'telefone';
+    return 'confirmar';
+  }
+  function aplicar(e) {
+    var a = S.ag;
+    if (e.servico && e.servico !== a.servico) { a.servico = e.servico; a.horaOk = false; log('Dado: serviço = ' + nomeServ(e.servico), 'fluxo'); }
+    if (e.extras.length) { a.extras = U.extrasValidos(a.servico || 'completa', a.extras.concat(e.extras)); a.extrasOk = true; a.horaOk = false; log('Dado: adicionais = ' + (a.extras.map(nomeExtra).join(', ') || 'já incluso no serviço'), 'fluxo'); }
+    if (e.modelos.length) { var m = e.modelos[0]; a.modelo = m.nome; if (!e.porte) a.porte = m.porte; log('Dado: carro = ' + m.nome + ' → porte ' + porteCurto(m.porte) + ' (deduzido pelo modelo)', 'fluxo'); }
+    if (e.porte) a.porte = e.porte;
+    if (e.placa) { a.placa = e.placa; a.placaPulada = false; log('Dado: placa = ' + e.placa, 'fluxo'); }
+    if (e.agora) { a.dia = hojeSim(); a.agora = true; a.hora = null; a.horaOk = false; S.diaPainel = null; }
+    else if (e.dia && e.dia !== a.dia) { a.dia = e.dia; a.hora = null; a.horaOk = false; a.agora = false; S.diaPainel = null; log('Dado: dia = ' + rotuloDia(e.dia), 'fluxo'); }
+    if (e.hora) { a.hora = e.hora; a.horaOk = false; a.agora = false; }
+    if (e.periodo) a.periodo = e.periodo;
+    if (e.nome) { a.nome = e.nome; log('Dado: nome = ' + e.nome, 'fluxo'); }
+    if (e.telefone) { a.telefone = e.telefone; a.telConversa = false; log('Dado: telefone = ' + U.formatarTelefone(e.telefone), 'fluxo'); }
+    if (e.pagamento) a.pagamento = e.pagamento;
+  }
+  function iniciarAgendar(e, pre) {
+    S.fluxo = 'agendar'; S.ag = novoAg(); S.ofertas = []; S.diaPainel = null;
+    var a = S.ag, rec = S.ctx.recomendado;
+    if (rec && !e.servico) { a.servico = rec.servico; if (rec.extras.length) { a.extras = rec.extras.slice(); a.extrasOk = true; } }
+    else if (S.ctx.servico && !e.servico) a.servico = S.ctx.servico;
+    S.ctx.recomendado = null;
+    if (S.ctx.porte && !e.porte && !e.modelos.length) a.porte = S.ctx.porte;
+    if (S.ctx.dia && !e.dia && !e.agora) { a.dia = S.ctx.dia; if (S.ctx.periodo) a.periodo = S.ctx.periodo; }
+    S.ctx.dia = null; S.ctx.periodo = null;
+    if (S.ctx.ultimoNome) { a.nome = S.ctx.ultimoNome; a.telefone = S.ctx.ultimoTel; }
+    log('Fluxo de agendamento iniciado', 'fluxo');
+    aplicar(e);
+    return seguirAgendar(pre || []);
+  }
+  function seguirAgendar(pre) {
+    pre = pre || [];
+    var a = S.ag, passo = proximoPasso(), s = U.servico(a.servico);
+    S.etapa = passo;
+    if (passo === 'servico') return R(pre.concat(['Bora! Qual lavagem vai ser? 🚗\n' + C.servicos.map(function (x, i) { return (i + 1) + '. *' + x.nome + '*: ' + x.resumo; }).join('\n')]), C.servicos.map(function (x) { return x.nome; }));
+    if (passo === 'modelo') return R(pre.concat(['E qual é o carro? Me diz o modelo (ex.: Onix, Creta, Hilux).']));
+    if (passo === 'porte') return R(pre.concat(['Esse ' + a.modelo + ' é de qual porte?']), CHIPS_PORTE);
+    if (passo === 'extras') {
+      var ex = extrasDisp(a.servico), inc = (s.incluiExtras || []).map(nomeExtra);
+      return R(pre.concat(['*' + s.nome + '* pro ' + a.modelo + ' sai *' + brl(U.valor(a.servico, a.porte, [])) + '*. Quer algum adicional junto?\n' +
+        ex.map(function (x) { return '• ' + x.nome + ': ' + precoExtraTxt(x, a.porte); }).join('\n') + (inc.length ? '\n_(' + inc.join(' e ') + ' já vem no ' + s.nome + ')_' : '')]),
+        ['Sem adicional'].concat(ex.slice(0, 4).map(function (x) { return x.nome; })));
+    }
+    if (passo === 'placa') return R(pre.concat(['Anota a placa pra mim? Pode ser no padrão antigo (ABC-1234) ou Mercosul (ABC1D23).']), ['Informo na chegada']);
+    if (passo === 'dia') return R(pre.concat(['Pra qual dia? A Família abre *todo dia, 24 horas*.']), chipsDias());
+    if (passo === 'hora') return passoHora(pre);
+    if (passo === 'nome') return R(pre.concat(['Show! E teu nome, pra eu deixar o box reservado?']));
+    if (passo === 'telefone') return R(pre.concat(['Um telefone pra contato e lembrete? Se for este mesmo do WhatsApp, é só dizer.']), ['Pode usar este número']);
+    return R(pre.concat([cardResumo(), 'Tá tudo certo? Posso confirmar?']), ['Sim, pode confirmar', 'Trocar horário', 'Trocar serviço', 'Cancelar']);
+  }
+  function passoHora(pre) {
+    var a = S.ag, hj = hojeSim();
+    if (a.dia < hj) { a.dia = null; return seguirAgendar(pre.concat(['Essa data já passou 😅'])); }
+    var dur = durAg(a);
+    return livresDe(a.dia, dur).then(function (lv) {
+      if (a.hora) {
+        var hit = null;
+        lv.forEach(function (x) { if (!hit && x.hora === a.hora) hit = x; });
+        if (hit) { a.horaOk = true; a.box = hit.box; S.ofertas = []; log('Agenda: ' + a.hora + ' livre no ' + C.boxes[hit.box - 1], 'fluxo'); return seguirAgendar(pre); }
+        var mH = U.hm2min(a.hora);
+        var motivo = a.dia === hj && mH <= minSim() ? 'às ' + a.hora + ' já passou' : mH + dur > 1440 ? 'esse serviço leva ' + fmtDur(dur) + ' e não fecha até a meia-noite' : 'às ' + a.hora + ' os boxes já estão ocupados';
+        log('Agenda: ' + a.hora + ' indisponível', 'fluxo');
+        var alt = sugerir(lv, a.hora, null);
+        a.hora = null; S.ofertas = alt;
+        if (!alt.length) { a.dia = null; return seguirAgendar(pre.concat(['Poxa, nesse dia não sobrou box livre pra esse serviço 😕'])); }
+        return R(pre.concat(['Poxa, ' + motivo + ' 😕 Os horários livres mais perto são estes:']), chipsHoras(alt));
+      }
+      if (!lv.length) { var d0 = a.dia; a.dia = null; return seguirAgendar(pre.concat([cap1(rotuloDia(d0)) + ' não tem mais box livre pra esse serviço 😕 Escolhe outro dia?'])); }
+      if (a.agora) {
+        var p0 = lv[0], falta = U.hm2min(p0.hora) - minSim();
+        a.hora = p0.hora; a.horaOk = true; a.box = p0.box; S.ofertas = [];
+        log('Agenda: primeiro horário livre ' + p0.hora + ' (' + C.boxes[p0.box - 1] + ')', 'fluxo');
+        return seguirAgendar(pre.concat(['Agora? Dá sim! O primeiro box livre é às *' + p0.hora + '*' + (falta > 0 && falta <= 60 ? ', daqui a uns ' + falta + ' minutinhos' : '') + '. Já separei pra ti' + (ehMadrugada(p0.hora) ? ', e de madrugada ainda tem *' + PCT_MAD + ' off* 🌙' : '') + '.']));
+      }
+      var of = sugerir(lv, null, a.periodo);
+      S.ofertas = of;
+      var temMad = of.some(function (x) { return ehMadrugada(x.hora); });
+      log('Agenda: ' + lv.length + ' horários livres em ' + rotuloDia(a.dia), 'fluxo');
+      return R(pre.concat(['Pra ' + rotuloDia(a.dia) + (a.periodo ? ' ' + PERIODO_ROT[a.periodo] : '') + ' tenho estes horários livres' + (temMad ? ' (os da madrugada saem com ' + PCT_MAD + ' off 🌙)' : '') + '. Qual fica melhor? Pode tocar ou escrever outro.']), chipsHoras(of));
+    });
+  }
+  function trocar(n) {
+    var a = S.ag;
+    if (!RX_TROCA.test(n)) return null;
+    if (/\b(horario|hora)\b/.test(n)) { a.hora = null; a.horaOk = false; a.agora = false; return 'Bora trocar o horário.'; }
+    if (/\b(dia|data)\b/.test(n)) { a.dia = null; a.hora = null; a.horaOk = false; a.agora = false; return 'Certo, outro dia então.'; }
+    if (/\b(servico|lavagem|adicional|adicionais|extra)\b/.test(n)) { a.servico = null; a.extras = []; a.extrasOk = false; a.horaOk = false; return 'Beleza, vamos escolher de novo.'; }
+    if (/\b(carro|modelo|placa|porte)\b/.test(n)) { a.modelo = null; a.porte = null; a.placa = null; a.placaPulada = false; a.horaOk = false; return 'Ok, me fala do carro de novo.'; }
+    if (/\bnome\b/.test(n)) { a.nome = null; return 'Pode mandar o nome certo.'; }
+    if (/\b(telefone|numero|celular)\b/.test(n)) { a.telefone = null; a.telConversa = false; return 'Me passa o número certo então.'; }
+    return null;
+  }
+  function modeloLivre(txt, it, sim, nao) {
+    if (sim || nao || (it[0] && it[0].sc >= 3)) return null;
+    var t = String(txt).trim().replace(/[.!?,;]+$/g, '');
+    for (var i = 0; i < 3; i++) t = t.replace(/^(é um|é uma|é|e|eh|um|uma|o|a|meu|minha|tenho|carro|modelo|ele|ela)\s+/i, '');
+    t = t.trim();
+    if (t.length < 2 || t.length > 30 || t.split(/\s+/).length > 4 || !/[A-Za-zÀ-ÿ]/.test(t)) return null;
+    return cap1(t);
+  }
+  function nomeLivre(txt, it, sim, nao) {
+    if (sim || nao || (it[0] && it[0].sc >= 3)) return null;
+    var t = String(txt).trim().replace(/[.!?,;]+$/g, '').replace(/^(meu nome é|meu nome e|o nome é|o nome e|me chamo|pode colocar|pode botar|coloca|sou o|sou a|sou|eh|é|e)\s+/i, '').trim();
+    if (!/^[A-Za-zÀ-ÿ' ]{2,40}$/.test(t)) return null;
+    var w = t.split(/\s+/);
+    if (w.length > 4) return null;
+    return cap(w.slice(0, 3).join(' '));
+  }
+  function etapaAgendar(txt, p, e, it, sim, nao) {
+    var n = p.n, a = S.ag, passo = proximoPasso(), top = it[0] ? it[0].id : null, nn;
+    if (RX_DESISTE.test(n)) {
+      S.fluxo = null; S.etapa = null; S.ag = novoAg(); S.ofertas = [];
+      log('Agendamento desistido pelo cliente', 'fluxo');
+      return R(['Tranquilo, cancelei esse agendamento. Se mudar de ideia é só me chamar: a Família fica de luz acesa a noite toda 🌙'], MENU);
+    }
+    if (passo === 'confirmar' && sim && !nao && !RX_TROCA.test(n)) return salvar();
+    var tr = trocar(n);
+    if (tr) { aplicar(e); return seguirAgendar([tr]); }
+    if (passo === 'confirmar' && nao) return R(['Sem problema! O que tu quer mudar?'], ['Trocar horário', 'Trocar dia', 'Trocar serviço', 'Trocar carro', 'Cancelar']);
+    var antes = JSON.stringify(a);
+    aplicar(e);
+    if (proximoPasso() === passo && JSON.stringify(a) === antes) {
+      if (passo === 'servico' && (nn = n.match(/^([123])\b/))) a.servico = C.servicos[+nn[1] - 1] ? C.servicos[+nn[1] - 1].id : null;
+      else if (passo === 'modelo') { var ml = modeloLivre(txt, it, sim, nao); if (ml) { a.modelo = ml; log('Dado: carro = ' + ml + ' (porte a confirmar)', 'fluxo'); } }
+      else if (passo === 'porte') {
+        if ((nn = n.match(/^([123pmg])\b/))) a.porte = PORTE_NUM[nn[1]];
+        else if (e.porteAmb) return R(['SUV compacto (tipo Creta, Renegade) ou SUV grande (tipo Compass, SW4)?'], ['SUV compacto', 'SUV grande']);
+      }
+      else if (passo === 'extras') {
+        if (nao) { a.extrasOk = true; a.extras = []; log('Dado: sem adicionais', 'fluxo'); }
+        else if (sim) return R(['Qual deles? É só tocar ou escrever.'], extrasDisp(a.servico).map(function (x) { return x.nome; }));
+      }
+      else if (passo === 'placa') {
+        if (nao || /\b(chegada|depois|nao sei|nao lembro|sem placa|informo|esqueci)\b/.test(n)) { a.placaPulada = true; a.placa = 'na chegada'; log('Dado: placa será informada na chegada', 'fluxo'); }
+        else if (/[a-z]{2,3}\s?\d/.test(n)) return R(['Hmm, essa placa não fechou 🤔 Confere pra mim? Antiga *ABC-1234* ou Mercosul *ABC1D23*. Se preferir, informa na chegada.'], ['Informo na chegada']);
+      }
+      else if (passo === 'hora' && S.ofertas.length && /\b(primeiro|primeira|mais cedo|qualquer|tanto faz|o que tiver|mais proximo)\b/.test(n)) a.hora = S.ofertas[0].hora;
+      else if (passo === 'nome') { var nm = nomeLivre(txt, it, sim, nao); if (nm) { a.nome = nm; log('Dado: nome = ' + nm, 'fluxo'); } }
+      else if (passo === 'telefone') {
+        if (sim || /\b(este|esse|mesmo|desse|deste|daqui|pode usar)\b/.test(n)) { a.telefone = TEL_CONVERSA; a.telConversa = true; log('Dado: telefone = número desta conversa', 'fluxo'); }
+        else if (U.soDigitos(txt).length >= 6) return R(['Esse número ficou incompleto. Me manda com DDD, tipo (51) 99999-9999?'], ['Pode usar este número']);
+      }
+    }
+    if (JSON.stringify(a) !== antes) return seguirAgendar([]);
+    if (top && top !== 'agendar' && top !== 'saudacao') return null;
+    return seguirAgendar(['Não peguei essa 😅 ' + (DICA_PASSO[passo] || '')]);
+  }
+  function salvar() {
+    var a = S.ag, t = totalAg(a);
+    S.etapa = 'salvando';
+    return D.criarAgendamento({
+      origem: 'whatsapp',
+      cliente: { nome: a.nome, telefone: a.telefone },
+      carro: { placa: a.placaPulada ? '' : a.placa, modelo: a.modelo, porte: a.porte },
+      servico: { tipo: a.servico, extras: a.extras, desconto: t.desc },
+      data: a.dia, hora: a.hora, status: 'agendado',
+      pagamento: { forma: a.pagamento || null, pago: false },
+      obs: 'Agendado pela Lua (atendimento automático)' + (t.desc ? ' · ' + MAD.rotulo + ' −' + PCT_MAD : '') + (a.placaPulada ? ' · placa a informar na chegada' : '')
+    }).then(function (ag) {
+      S.salvo = ag; S.fluxo = null; S.etapa = null; a.box = ag.box; NOVOS.push(ag.id);
+      S.ctx.ultimoNome = a.nome; S.ctx.ultimoTel = a.telefone;
+      log('Agendamento salvo no sistema · origem WhatsApp · ' + C.boxes[ag.box - 1], 'salvo');
+      mostrarToast(ag);
+      return R([
+        'Prontinho, ' + a.nome.split(' ')[0] + '! Tá *confirmado* ✅\n*' + nomeServ(ag.servico.tipo) + '* pro ' + ag.carro.modelo + ', ' + rotuloDia(ag.data) + ' às *' + ag.hora + '*, no *' + C.boxes[ag.box - 1] + '*.\nTotal: *' + brl(ag.servico.valorTotal) + '*' + (t.desc ? ' (já com o desconto da madrugada)' : '') + '.',
+        '📍 *Av. Assis Brasil, 4141*, Passo d\'Areia\n[[Abrir no mapa|' + MAPA + ']]\nO pagamento é na entrega do carro: ' + formasTxt() + '.',
+        'Vou te mandar um lembrete antes, tá? Qualquer coisa é só chamar aqui 💙'
+      ], ['Aceita Pix?', 'Como chegar', 'Agendar outro carro', 'Falar com atendente']);
+    }, function (err) {
+      if (err && err.codigo === 'ocupado') { a.hora = null; a.horaOk = false; log('Horário ocupado no último segundo', 'fluxo'); return seguirAgendar(['Ih, esse horário acabou de ser ocupado 😕 Vamos de outro:']); }
+      S.etapa = 'confirmar';
+      log('Erro ao salvar: ' + (err && err.message ? err.message : 'desconhecido'), 'humano');
+      return R(['Não consegui salvar agora (' + (err && err.message ? err.message : 'erro') + '). Quer tentar de novo ou falar com a equipe?'], ['Sim, pode confirmar', 'Falar com atendente']);
+    });
+  }
+
+  /* ---------------- fluxo: Plano Família ---------------- */
+  function opcaoPlano(id) { return C.plano.opcoes.filter(function (x) { return x.id === id; })[0] || C.plano.opcoes[0]; }
+  function iniciarPlano(e, pre) {
+    var P = C.plano, sv = U.servico(P.servico);
+    S.fluxo = 'plano'; S.plano = { carros: null, lista: [], opcao: null, pendente: null, etapa: null, excedeu: false };
+    log('Fluxo do Plano Família iniciado', 'fluxo');
+    aplicarPlano(e);
+    var txt = 'Tem sim! O *' + P.nome + '* é pra quem quer o carro sempre limpo pagando menos 💙\n' +
+      P.opcoes.map(function (o) { return '• *' + o.nome + '*: ' + o.lavagens + '× ' + sv.nome + ' por mês, com ' + pct(o.desconto) + ' off'; }).join('\n') +
+      '\n• E cada carro a mais da família ganha *+' + pct(P.descontoCarroAdicional) + '* de desconto\n_(valores de exemplo)_';
+    return seguirPlano((pre || []).concat([txt]));
+  }
+  function aplicarPlano(e) {
+    var pl = S.plano, P = C.plano;
+    if (e.carros) pl.carros = e.carros;
+    if (e.modelos.length) {
+      e.modelos.forEach(function (m) { if (!pl.carros || pl.lista.length < pl.carros) pl.lista.push({ nome: m.nome, porte: m.porte || null }); });
+      if (!pl.carros) pl.carros = pl.lista.length;
+      log('Plano: carros = ' + pl.lista.map(function (c) { return c.nome; }).join(', '), 'fluxo');
+    }
+    if (e.opcao) pl.opcao = e.opcao;
+    if (pl.carros > P.maxCarros) { pl.carros = P.maxCarros; pl.excedeu = true; pl.lista = pl.lista.slice(0, P.maxCarros); }
+  }
+  function calcPlano() {
+    var P = C.plano, pl = S.plano, op = opcaoPlano(pl.opcao), sv = U.servico(P.servico), linhas = [], total = 0, avulso = 0;
+    pl.lista.forEach(function (c, i) {
+      var unit = sv.preco[c.porte] || sv.preco.M, bruto = unit * op.lavagens, d = op.desconto + (i > 0 ? P.descontoCarroAdicional : 0), v = Math.round(bruto * (1 - d));
+      linhas.push({ c: c, unit: unit, d: d, v: v }); total += v; avulso += bruto;
+    });
+    return { op: op, sv: sv, linhas: linhas, total: total, avulso: avulso };
+  }
+  function cardPlano(c) {
+    var h = '<div class="cartao"><div class="cartao__tit">' + esc(C.plano.nome) + ' · ' + esc(c.op.nome) + ' <span>valores de exemplo</span></div><ul class="resumo">';
+    c.linhas.forEach(function (l) { h += '<li><b>' + esc(l.c.nome) + '</b><span>' + c.op.lavagens + '× ' + brl(l.unit) + ' −' + pct(l.d) + ' = <strong>' + brl(l.v) + '</strong>/mês</span></li>'; });
+    h += '</ul><div class="valores"><span>Avulso sairia</span><span>' + brl(c.avulso) + '</span><span>Economia</span><span>' + brl(c.avulso - c.total) + '/mês</span><strong>Total</strong><strong>' + brl(c.total) + '/mês</strong></div>';
+    h += '<p class="cartao__nota">' + esc(c.sv.nome) + ' em todos os carros · +' + pct(C.plano.descontoCarroAdicional) + ' em cada carro a mais</p></div>';
+    return { html: h };
+  }
+  function seguirPlano(pre) {
+    var pl = S.plano, P = C.plano;
+    pre = pre || [];
+    if (pl.excedeu) { pl.excedeu = false; pre.push('Aqui eu simulo até ' + P.maxCarros + ' carros. Pra uma frota maior, a equipe monta um plano sob medida, é só pedir.'); }
+    if (!pl.carros) { pl.etapa = 'carros'; S.etapa = 'quantos carros'; return R(pre.concat(['Quantos carros tem aí na família?']), ['1 carro', '2 carros', '3 carros', '4 carros']); }
+    var sem = pl.lista.filter(function (c) { return !c.porte; })[0];
+    if (sem) { pl.etapa = 'porte'; pl.pendente = sem; S.etapa = 'porte do ' + sem.nome; return R(pre.concat(['E o ' + sem.nome + ' é de qual porte?']), CHIPS_PORTE); }
+    if (pl.lista.length < pl.carros) {
+      pl.etapa = 'modelos'; S.etapa = 'modelos dos carros';
+      var falta = pl.carros - pl.lista.length;
+      return R(pre.concat([pl.lista.length ? 'Anotado! E ' + (falta > 1 ? 'os outros ' + falta : 'o outro') + '? Qual modelo?' : pl.carros === 1 ? 'Qual é o carro?' : 'Quais são os ' + pl.carros + ' carros? Pode mandar tudo numa mensagem só, tipo "um Onix e uma Spin".']));
+    }
+    if (!pl.opcao) {
+      pl.etapa = 'opcao'; S.etapa = 'frequência';
+      return R(pre.concat(['E a frequência: ' + P.opcoes.map(function (o) { return '*' + o.nome.toLowerCase() + '* (' + o.lavagens + ' lavagens por mês)'; }).join(' ou ') + '?']), P.opcoes.map(function (o) { return o.nome; }));
+    }
+    pl.etapa = 'resultado'; S.etapa = 'proposta do plano';
+    var outra = P.opcoes.filter(function (o) { return o.id !== pl.opcao; })[0], c = calcPlano();
+    log('Plano calculado: ' + c.op.nome + ' · ' + brl(c.total) + '/mês', 'fluxo');
+    return R(pre.concat([cardPlano(c), 'Quer que eu passe pra equipe fechar contigo, ou prefere já agendar a primeira lavagem?']),
+      ['Quero fechar o plano', 'Agendar a primeira lavagem'].concat(outra ? ['Simular ' + outra.nome.toLowerCase()] : []));
+  }
+  function etapaPlano(txt, p, e, it, sim, nao) {
+    var pl = S.plano, n = p.n, top = it[0] ? it[0].id : null, nn;
+    if (RX_DESISTE.test(n)) { S.fluxo = null; S.etapa = null; log('Plano: cliente desistiu', 'fluxo'); return R(['Tranquilo! Se quiser retomar o Plano Família depois, é só chamar 💙'], MENU); }
+    if (pl.etapa === 'resultado') {
+      if (/\b(fechar|fecha|assinar|contratar|aderir)\b/.test(n) || (sim && !e.opcao && !/\b(agendar|primeira|marcar)\b/.test(n))) return passarHumano('fechar o Plano Família');
+      if (/\b(agendar|primeira|marcar)\b/.test(n)) {
+        var c0 = pl.lista[0]; S.fluxo = null; S.ctx.servico = C.plano.servico;
+        return iniciarAgendar({ servico: C.plano.servico, extras: [], modelos: [{ nome: c0.nome, porte: c0.porte }], porte: null, porteAmb: false, placa: null, telefone: null, dia: e.dia, agora: e.agora, hora: e.hora, periodo: e.periodo, nome: e.nome, carros: null, pagamento: null, opcao: null }, ['Bora marcar a primeira do ' + c0.nome + '!']);
+      }
+    }
+    var antes = JSON.stringify(pl);
+    if (pl.etapa === 'porte' && pl.pendente) {
+      var po = e.porte || ((nn = n.match(/^([123pmg])\b/)) ? PORTE_NUM[nn[1]] : null);
+      if (po) { pl.pendente.porte = po; pl.pendente = null; }
+      else if (e.porteAmb) return R(['SUV compacto ou SUV grande?'], ['SUV compacto', 'SUV grande']);
+      if (e.opcao) pl.opcao = e.opcao;
+    } else {
+      if (pl.etapa === 'carros' && !e.carros && (nn = n.match(/^(\d)\b/))) e.carros = +nn[1];
+      if (pl.etapa === 'modelos' && !e.modelos.length) { var ml = modeloLivre(txt, it, sim, nao); if (ml) e.modelos = [{ nome: ml, porte: null }]; }
+      aplicarPlano(e);
+    }
+    if (JSON.stringify(pl) !== antes) return seguirPlano([]);
+    if (top && top !== 'plano' && top !== 'saudacao') return null;
+    return seguirPlano(['Não peguei essa 😅']);
+  }
+  function resumoPlano() {
+    var pl = S.plano;
+    if (!pl || !pl.lista.length) return 'Plano Família';
+    var c = pl.opcao && pl.lista.every(function (x) { return x.porte; }) ? calcPlano() : null;
+    return pl.lista.length + ' carro' + (pl.lista.length > 1 ? 's' : '') + ' (' + pl.lista.map(function (x) { return x.nome; }).join(' e ') + ')' + (c ? ', ' + c.op.nome.toLowerCase() + ', ' + brl(c.total) + '/mês' : '');
+  }
+
+  /* ---------------- atendente humano ---------------- */
+  function passarHumano(motivo) {
+    S.humano = true; S.motivoHumano = motivo; S.fluxo = null; S.etapa = null;
+    log('Transferido para atendente humano: ' + motivo + (S.humor === 'irritado' ? ' · PRIORIDADE' : ''), 'humano');
+    var mad = ehMadrugada(horaSim()), t;
+    if (S.humor === 'irritado') t = 'Poxa, desculpa mesmo pelo transtorno 😔 Já chamei uma pessoa da equipe da Família pra falar contigo, com *prioridade*.';
+    else if (/plano/i.test(motivo)) t = 'Show! Vou passar pra alguém da equipe fechar o *Plano Família* contigo. Já deixei anotado: ' + resumoPlano() + '.';
+    else t = 'Claro! Vou chamar uma pessoa da equipe da Família pra seguir contigo aqui mesmo 🙋';
+    return R([t, 'Já deixei tudo anotado pra ninguém te perguntar de novo.' + (mad ? ' Como é madrugada, pode levar uns minutinhos, tá?' : ' Em instantes alguém te responde por aqui.'),
+      { info: 'Conversa transferida para a equipe da loja · a Lua ficou em silêncio', ambar: true }], ['Voltar a falar com a Lua']);
+  }
+  function modoHumano(txt, n) {
+    if (/\b(lua|voltar|robo|bot)\b/.test(n)) { S.humano = false; S.motivoHumano = ''; log('Cliente voltou a falar com a Lua', 'fluxo'); return R(['Voltei! 🌙 Em que posso ajudar?'], MENU); }
+    log('Mensagem encaminhada à equipe: "' + curto(txt, 40) + '"', 'humano');
+    return R([{ info: 'Mensagem entregue à equipe. Na versão final, quem atende responde daqui mesmo, pelo celular da loja.', ambar: true }], ['Voltar a falar com a Lua']);
+  }
+
+  /* ---------------- respostas ---------------- */
+  function respSaudacao() {
+    var primeira = !S.apresentou;
+    S.apresentou = true;
+    var mad = ehMadrugada(horaSim());
+    return R([primeira ? intro() : cumprimento() + '! Que bom te ver de novo por aqui 💙',
+      'A gente tá aberto *24 horas*, todo dia' + (mad && MAD ? ', e agora é *' + MAD.rotulo.toLowerCase() + '* com *' + PCT_MAD + ' off* 🌙' : '') + '. Como posso te ajudar?'], MENU);
+  }
+  function respFuncionamento() {
+    var agora = horaSim(), mad = ehMadrugada(agora);
+    var t = 'Tamo abertos sim! *24 horas, todos os dias*, inclusive sábado, domingo e feriado. Agora, às ' + agora + ', a casa tá de luz acesa 💡';
+    return livresDe(hojeSim(), 60).then(function (lv) {
+      var t2 = !MAD ? '' : mad ? '🌙 E esse é o melhor horário: *' + MAD.rotulo.toLowerCase() + '* e *' + PCT_MAD + ' de desconto* (das ' + hl(MAD.inicio) + ' às ' + hl(MAD.fim) + ').'
+        : 'De madrugada (das ' + hl(MAD.inicio) + ' às ' + hl(MAD.fim) + ') não tem fila e ainda sai com ' + PCT_MAD + ' de desconto.';
+      if (lv[0]) { t2 += '\nO próximo box livre é às *' + lv[0].hora + '*. Quer que eu reserve?'; S.ctx.oferta = 'agora'; }
+      return R([t, t2], ['Quero lavar agora', 'Ver preços', 'Agendar pra outro dia']);
+    });
+  }
+  function movimentoTxt() {
+    var mov = C.movimento, hs = [], ds = [];
+    if (!mov) return '';
+    for (var h = 0; h < 24; h++) if ((mov.hora[h] || 0) >= 0.8) hs.push(h);
+    for (var d = 0; d < 7; d++) if ((mov.dia[d] || 0) >= 0.9) ds.push(DIAS_LONGO[d]);
+    if (!hs.length && !ds.length) return '';
+    return (hs.length ? 'O movimento costuma apertar entre ' + hs[0] + 'h e ' + (hs[hs.length - 1] + 1) + 'h' : 'Os dias mais cheios são') + (ds.length ? (hs.length ? ', principalmente na ' : ' ') + ds.join(' e ') : '') + '.';
+  }
+  function respPrecisaMarcar(e) {
+    var mov = C.movimento;
+    S.ctx.oferta = 'agendar';
+    if (e.dia && mov) {
+      var dow = U.diaSemana(e.dia), nd = mov.dia[dow] || 0.5, nh = 0.6;
+      if (e.periodo) { var soma = 0, q = 0; for (var h = 0; h < 24; h++) if (noPeriodo(U.pad(h) + ':00', e.periodo)) { soma += mov.hora[h] || 0; q++; } nh = q ? soma / q : 0.6; }
+      var nivel = nd * (nh / 0.6), quando = cap1(DIAS_LONGO[dow]) + (e.periodo ? ' ' + PERIODO_ROT[e.periodo] : '');
+      var txt = nivel >= 0.8 ? quando + ' costuma ser dos horários *mais cheios* da semana 😅' : nivel >= 0.5 ? quando + ' tem movimento médio, às vezes forma uma filinha.' : quando + ' costuma ser *tranquilo*.';
+      S.ctx.dia = e.dia; S.ctx.periodo = e.periodo;
+      return R([txt + ' Se vier nesse horário, o melhor é *reservar o box* comigo: tu chega e já entra. Quer que eu reserve?' + (MAD ? '\nE se quiser zero fila: de madrugada é tranquilo e sai com ' + PCT_MAD + ' off 🌙' : '')], ['Sim, reservar', 'Vou chegar direto', 'Ver preços']);
+    }
+    return R(['Não precisa marcar! A Família atende *24 horas* por ordem de chegada, é só vir 🚗',
+      'Mas se marcar comigo, teu box fica *reservado* e tu não espera. ' + movimentoTxt() + (MAD ? ' De madrugada (das ' + hl(MAD.inicio) + ' às ' + hl(MAD.fim) + ') quase nunca tem fila e ainda tem ' + PCT_MAD + ' de desconto.' : '') + '\nQuer que eu já reserve um horário?'],
+      ['Sim, reservar', 'Vou chegar direto', 'Sábado à tarde enche?']);
+  }
+  function respPrecos(e) {
+    var fl = S.fluxo === 'agendar' ? S.ag : null;
+    var rec = !e.servico && S.ctx.recomendado ? S.ctx.recomendado : null;
+    var sv = e.servico || (fl && fl.servico) || (rec && rec.servico) || ((e.porte || e.porteAmb || e.modelos.length) ? S.ctx.servico : null) || null;
+    var exs = rec ? rec.extras : [], mod = e.modelos[0] || null;
+    var porte = e.porte || (mod && mod.porte) || (fl && fl.porte) || (!e.porteAmb && e.servico ? S.ctx.porte : null) || null;
+    var amb = !porte && (e.porteAmb || (!!e.servico && !!S.ctx.porteAmb));
+    if (sv) S.ctx.servico = sv;
+    if (porte) { S.ctx.porte = porte; S.ctx.porteAmb = false; } else if (e.porteAmb) { S.ctx.porteAmb = true; S.ctx.porte = null; }
+    var madAgora = !!MAD && ehMadrugada(horaSim()), rotAgora = minSim() >= 1080 ? 'agora à noite' : 'agora de madrugada';
+    function v(p) { return U.valor(sv, p, exs); }
+    var nomeS = sv ? nomeServ(sv) + (exs.length ? ' + ' + exs.map(nomeExtra).join(' + ') : '') : '', s = sv ? U.servico(sv) : null, msgs = [];
+    var quem = mod ? mod.nome + ' (' + porteCurto(porte) + ')' : porteCurto(porte);
+    if (sv && porte) msgs.push('*' + nomeS + '* pra ' + quem + ': *' + brl(v(porte)) + '*' + (madAgora ? '. E ' + rotAgora + ' sai *' + brl(comDesc(v(porte))) + '* 🌙' : '') + '.\nInclui ' + s.resumo + '.');
+    else if (sv && amb) msgs.push('Pra SUV depende do tamanho:\n• SUV compacto (Creta, Renegade): *' + brl(v('M')) + '*\n• SUV grande (Compass, SW4): *' + brl(v('G')) + '*' +
+      (madAgora ? '\n🌙 ' + cap1(rotAgora) + ' tem ' + PCT_MAD + ' off: fica *' + brl(comDesc(v('M'))) + '* e *' + brl(comDesc(v('G'))) + '*.' : '') + '\nA ' + nomeS + ' inclui ' + s.resumo + '.');
+    else if (sv) msgs.push('*' + nomeS + '*:\n' + ['P', 'M', 'G'].map(function (p) { return '• ' + cap1(porteCurto(p)) + ': *' + brl(v(p)) + '*'; }).join('\n') + '\nInclui ' + s.resumo + '.');
+    else if (porte) msgs.push('Pra ' + quem + ':\n' + C.servicos.map(function (x) { return '• *' + x.nome + '*: ' + brl(x.preco[porte]); }).join('\n'));
+    if (e.extras.length) msgs.push('Adicionais:\n' + e.extras.map(function (id) { var x = U.extra(id); return '• *' + x.nome + '*: ' + precoExtraTxt(x, porte); }).join('\n'));
+    if (!msgs.length) { msgs.push('Olha a nossa tabela 👇'); msgs.push(cardTabela(S.ctx.servico)); }
+    else if (MAD && !madAgora) msgs.push('_De madrugada (das ' + hl(MAD.inicio) + ' às ' + hl(MAD.fim) + ') tem ' + PCT_MAD + ' de desconto._');
+    S.ctx.oferta = 'agendar';
+    return R(msgs, [sv ? 'Agendar essa' : 'Agendar lavagem', 'O que inclui cada uma?', 'Adicionais', 'Plano Família']);
+  }
+  function respServicos(e, n) {
+    var porte = e.porte || (e.modelos[0] && e.modelos[0].porte) || S.ctx.porte || null;
+    if (e.extras.indexOf('higienizacao') > -1 || /\b(cachorro|cachorra|gato|crianca|criancas|filhos|bebe|vomito|suco)\b/.test(n)) {
+      var hig = U.extra('higienizacao'), comp = U.servico('completa');
+      if (hig && comp) {
+        S.ctx.recomendado = { servico: 'completa', extras: ['higienizacao'] }; S.ctx.servico = 'completa'; S.ctx.oferta = 'agendar';
+        var preco = porte ? brl(U.valor('completa', porte, ['higienizacao'])) : 'a partir de ' + brl(U.valor('completa', 'P', ['higienizacao']));
+        return R(['Ah, carro de família é assim mesmo 😄 Pra pelo de bicho e mancha de criança, o ideal é *' + comp.nome + ' + ' + hig.nome + '*: ' + hig.desc,
+          'Fica ' + preco + (porte ? ' pra ' + porteCurto(porte) : '') + ' e leva em média ' + fmtDur(U.duracao('completa', ['higienizacao'])) + '. Dá pra deixar o carro e buscar depois. Quer agendar?'],
+          ['Quero agendar essa', 'Quanto fica pra SUV?', 'Ver outros adicionais']);
+      }
+    }
+    if (e.extras.length) return R([e.extras.map(function (id) { var x = U.extra(id); return '• *' + x.nome + '* (' + precoExtraTxt(x, porte) + '): ' + x.desc; }).join('\n') + '\nDá pra somar em qualquer lavagem.'], ['Ver preços', 'Agendar lavagem']);
+    return R(['Nossos serviços 👇\n' + C.servicos.map(function (s) { return '• *' + s.nome + '* (~' + fmtDur(s.duracaoMin) + '): ' + s.resumo; }).join('\n'),
+      '*Adicionais*:\n' + C.extras.map(function (x) { return '• ' + x.nome + ': ' + precoExtraTxt(x, porte); }).join('\n') + '\n_(valores de exemplo)_'], ['Ver preços', 'Agendar lavagem', 'Quanto tempo leva?']);
+  }
+  function respTempo(e) {
+    var rec = S.ctx.recomendado, sv = e.servico || (rec ? rec.servico : S.ctx.servico), ex = e.extras.length ? e.extras : (rec ? rec.extras : []);
+    var hig = U.extra('higienizacao');
+    var t = sv ? '*' + nomeServ(sv) + (ex.length ? ' + ' + ex.map(nomeExtra).join(' + ') : '') + '* leva em média *' + fmtDur(U.duracao(sv, ex)) + '*.'
+      : 'Tempo médio de cada uma:\n' + C.servicos.map(function (s) { return '• ' + s.nome + ': ~' + fmtDur(s.duracaoMin); }).join('\n') + (hig ? '\nAdicionais somam tempo (a higienização, por exemplo, ~' + fmtDur(hig.duracaoMin) + ').' : '');
+    return R([t + '\nDá pra esperar na loja ou deixar o carro e buscar depois. Marcando horário, o box já fica te esperando 😉'], ['Agendar lavagem', 'Ver preços']);
+  }
+  function respEndereco() { return R(['📍 *' + C.endereco + '*\n' + C.bairro + ' de Porto Alegre. Aberto *24 horas*, todo dia.\n[[Abrir no mapa|' + MAPA + ']]'], ['Agendar lavagem', 'Precisa marcar horário?', 'Ver preços']); }
+  function respPagamento(e) {
+    var f = e.pagamento, ok = !!f && C.pagamentos.some(function (x) { return x.id === f; }), msgs = [];
+    if (f) {
+      var t = ok ? 'Aceita sim! ' : 'Essa forma eu preciso confirmar com a equipe. ';
+      if (ok && S.salvo) {
+        t += 'Já deixei anotado no teu agendamento: *' + nomePag(f) + '* na entrega do carro.';
+        S.ag.pagamento = f; S.salvo.pagamento = { forma: f, pago: false };
+        D.atualizarAgendamento(S.salvo.id, { pagamento: { forma: f, pago: false } }).then(function () { log('Pagamento anotado no sistema: ' + nomePag(f), 'salvo'); painel(); }, function () { log('Pagamento anotado só na conversa', 'fluxo'); painel(); });
+      } else if (ok && S.fluxo === 'agendar') { S.ag.pagamento = f; t += 'Anotei aqui: *' + nomePag(f) + '*.'; }
+      msgs.push(t);
+    }
+    msgs.push('Aceitamos ' + formasTxt() + '. O pagamento é feito na entrega, depois que tu confere o capricho 😉' + (f ? '' : '\n_(formas de exemplo, a loja confirma)_'));
+    return R(msgs, S.salvo ? ['Como chegar', 'Obrigado!'] : ['Agendar lavagem', 'Ver preços']);
+  }
+  function respRobo() { return R(['Sou sim! 🤖 A *Lua* é o atendimento automático da Lavagem da Família: respondo na hora, a qualquer hora, e marco direto na agenda da loja. Se preferir uma pessoa, é só tocar aqui embaixo.'], ['Falar com atendente', 'Agendar lavagem', 'Ver preços']); }
+  function respEmpatia() { S.ctx.oferta = 'humano'; log('Humor: cliente irritado → oferecer atendente', 'humano'); return R(['Poxa, sinto muito por isso 😔 Não era pra acontecer. Quer que eu chame agora uma pessoa da equipe pra resolver contigo? Deixo marcado como *prioridade*.'], ['Sim, chama alguém', 'Não, pode seguir contigo']); }
+  function respNaoEntendi() {
+    S.naoEntendi++;
+    if (S.naoEntendi >= 2) { S.ctx.oferta = 'humano'; return R(['Desculpa, ainda não consegui entender 😅 Quer que eu chame uma pessoa da equipe? Ou toca numa opção:'], ['Falar com atendente'].concat(MENU.slice(0, 4))); }
+    return R(['Hmm, essa eu não peguei 🤔 Pode escrever de outro jeito? Eu entendo coisas como "quanto custa a completa", "quero lavar amanhã às 10h" ou "vcs abrem de madrugada?".'], MENU);
+  }
+  function responderIntencao(id, txt, p, e) {
+    switch (id) {
+      case 'saudacao': return respSaudacao();
+      case 'menu': return R(['Posso te ajudar com isso aqui 👇'], MENU);
+      case 'funcionamento': return respFuncionamento();
+      case 'precisa_marcar': return respPrecisaMarcar(e);
+      case 'vou_chegar': S.ctx.oferta = 'agendar'; return R(['Fechou! A gente te espera 💙 É na *Av. Assis Brasil, 4141*, Passo d\'Areia.\n[[Abrir no mapa|' + MAPA + ']]', 'Se quiser garantir o box sem espera, é só me chamar que eu reservo.'], ['Reservar box', 'Ver preços']);
+      case 'agendar': return iniciarAgendar(e);
+      case 'precos': return respPrecos(e);
+      case 'servicos': return respServicos(e, p.n);
+      case 'fora': S.ctx.oferta = 'humano'; return R(['Esse serviço não tá na minha tabela 🙈 Mas a equipe pode te dizer se faz. Quer que eu chame alguém?'], ['Sim, chama alguém', 'Ver serviços']);
+      case 'tempo': return respTempo(e);
+      case 'endereco': return respEndereco();
+      case 'pagamento': return respPagamento(e);
+      case 'plano': return iniciarPlano(e);
+      case 'cancelar': return Promise.resolve(passarHumano(S.salvo ? 'remarcar/cancelar o horário de ' + rotuloDia(S.salvo.data) + ' às ' + S.salvo.hora : 'remarcar ou cancelar um horário')).then(function (r) { r.msgs.unshift('Pra remarcar ou cancelar, quem confirma é a equipe.'); return r; });
+      case 'avaliacao': return R(['A Família tem nota *' + C.google.nota + '* no Google, com *' + C.google.avaliacoes + ' avaliações* ⭐\nUm cliente escreveu: “' + C.avaliacaoReal + '”'], ['Ver preços', 'Agendar lavagem', 'Instagram']);
+      case 'instagram': return R(['Os trabalhos da casa tão no Insta: [[@' + C.instagram + '|' + INSTA + ']] 📸'], ['Agendar lavagem', 'Ver preços']);
+      case 'obrigado': return R(['Imagina! Aqui é de casa 💙 Precisando, a Lua tá acordada a noite toda.'], ['Agendar lavagem', 'Ver preços']);
+      case 'tchau': return R(['Até mais! A luz da Família fica acesa 24h 🌙']);
+      case 'robo': return respRobo();
+      case 'humano': return passarHumano('pedido do cliente');
+    }
+    return respNaoEntendi();
+  }
+  function comRetomada(top, txt, p, e, seguir, rotulo) {
+    var fluxo = S.fluxo;
+    return Promise.resolve(responderIntencao(top, txt, p, e)).then(function (g) {
+      if (S.fluxo !== fluxo || S.humano) return g;
+      return Promise.resolve(seguir(['_Voltando ao teu ' + rotulo + '…_'])).then(function (s) { return R(g.msgs.concat(s.msgs), s.chips); });
+    });
+  }
+  function rotear(txt, p, e, it, humorAgora) {
+    var n = p.n, top = it[0] ? it[0].id : null, sim = ehSim(n), nao = ehNao(n), of = S.ctx.oferta;
+    if (S.humano) return modoHumano(txt, n);
+    S.ctx.oferta = null;
+    if (top === 'humano') return passarHumano('pedido do cliente');
+    if (top === 'robo') return respRobo();
+    if (humorAgora === 'irritado' && (!top || top === 'saudacao')) return respEmpatia();
+    if (S.fluxo === 'agendar') { var r = etapaAgendar(txt, p, e, it, sim, nao); return r || comRetomada(top, txt, p, e, seguirAgendar, 'agendamento'); }
+    if (S.fluxo === 'plano') { var r2 = etapaPlano(txt, p, e, it, sim, nao); return r2 || comRetomada(top, txt, p, e, seguirPlano, 'Plano Família'); }
+    if (!top) {
+      if (of && sim) { if (of === 'humano') return passarHumano('pedido do cliente'); if (of === 'agora') { e.agora = true; e.dia = hojeSim(); } return iniciarAgendar(e); }
+      if (of && nao) return R(['Combinado! Me conta: em que posso te ajudar?'], MENU);
+      if (S.ctx.ultima === 'precos' && (e.servico || e.porte || e.porteAmb || e.modelos.length)) top = 'precos';
+      else if (e.extras.length) top = 'servicos';
+      else if (e.servico || e.modelos.length || e.porte || e.porteAmb) top = 'precos';
+      else if (e.pagamento) top = 'pagamento';
+      else if (e.dia || e.hora || e.agora) top = 'agendar';
+    }
+    if (!top) return respNaoEntendi();
+    S.naoEntendi = 0;
+    return responderIntencao(top, txt, p, e);
+  }
+  function processar(txt) {
+    var p = preparar(txt), e = extrair(txt, p), it = detectar(p), hum = humorDe(p.n), top = it[0] || null, anterior = S.ctx.ultima;
+    if (hum) S.humor = hum;
+    S.ents = listarEntidades(e); S.corr = p.corr; S.normal = p.n; S.ach = top ? top.ach : [];
+    S.intencao = top ? top.r : S.humano ? 'Mensagem para a equipe' : temEntidade(e) ? 'Continuação da conversa' : 'Não identificada';
+    S.conf = top ? Math.min(0.97, 0.5 + top.sc * 0.07) : temEntidade(e) ? 0.62 : 0.18;
+    log('Cliente: "' + curto(txt, 38) + '" → ' + S.intencao, 'msg');
+    return Promise.resolve(rotear(txt, p, e, it, hum)).then(function (r) {
+      r = r || respNaoEntendi();
+      if (!S.apresentou) { S.apresentou = true; if (!S.humano) r.msgs.unshift(intro()); }
+      S.ctx.ultima = top ? top.id : anterior;
+      return r;
+    });
+  }
+
+  /* ---------------- conversa na tela ---------------- */
+  var chat = $('#chat'), chipsBox = $('#chips'), campo = $('#campo'), elDig = null, cadeia = Promise.resolve();
+  var SVG_TICK = '<svg viewBox="0 0 16 11" aria-hidden="true"><path d="M1 6l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path class="t2" d="M6.5 8.5l1 .8 6-7.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function fmt(t) {
+    var h = esc(t);
+    h = h.replace(/\*([^*\n]+)\*/g, '<strong>$1</strong>');
+    h = h.replace(/(^|\s)_([^_\n]+)_(?=\s|$|[.,!?])/g, '$1<em>$2</em>');
+    h = h.replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    return h.replace(/\n/g, '<br>');
+  }
+  function rolar() { chat.scrollTop = chat.scrollHeight; }
+  function addMsg(lado, html) {
+    var w = document.createElement('div');
+    w.className = 'msg msg--' + lado;
+    w.innerHTML = '<div class="balao">' + html + '<span class="meta"><time>' + horaSim() + '</time>' + (lado === 'eu' ? '<span class="ticks" data-t="1" role="img" aria-label="enviada">' + SVG_TICK + '</span>' : '') + '</span></div>';
+    chat.appendChild(w); rolar();
+    return w;
+  }
+  function addInfo(txt, ambar) { var d = document.createElement('p'); d.className = 'info' + (ambar ? ' info--ambar' : ''); d.textContent = txt; chat.appendChild(d); rolar(); }
+  function setTicks(w, n) { var t = w.querySelector('.ticks'); if (t) { t.setAttribute('data-t', String(n)); t.setAttribute('aria-label', n === 3 ? 'lida' : n === 2 ? 'entregue' : 'enviada'); } }
+  function statusPadrao() { return S && S.humano ? 'equipe da loja vai responder' : 'online · atendimento automático'; }
+  function digitando(on) {
+    $('#statusChat').textContent = on ? 'Lua está digitando…' : statusPadrao();
+    if (on && !elDig) {
+      elDig = document.createElement('div'); elDig.className = 'msg msg--bot';
+      elDig.innerHTML = '<div class="balao balao--digitando" role="img" aria-label="Lua está digitando"><i></i><i></i><i></i></div>';
+      chat.appendChild(elDig); rolar();
+    }
+    if (!on && elDig) { if (elDig.parentNode) elDig.parentNode.removeChild(elDig); elDig = null; }
+  }
+  function mostrarChips(lista) {
+    chipsBox.innerHTML = '';
+    (lista || []).forEach(function (c) {
+      var rot = typeof c === 'string' ? c : c.r, txt = typeof c === 'string' ? c : c.t, b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = rot;
+      b.addEventListener('click', function () { pararCenario(); enviar(txt); });
+      chipsBox.appendChild(b);
+    });
+    chipsBox.hidden = !(lista && lista.length);
+  }
+  function falar(resp, tk) {
+    var p = Promise.resolve();
+    (resp.msgs || []).forEach(function (m) {
+      p = p.then(function () {
+        if (tk !== tokenConversa) return;
+        if (m && m.info) { addInfo(m.info, m.ambar); return esperar(reduzir ? 50 : 300); }
+        digitando(true);
+        var tam = typeof m === 'string' ? m.length : 160;
+        return esperar(reduzir ? 200 : Math.min(2200, 520 + tam * 13)).then(function () {
+          if (tk !== tokenConversa) return;
+          digitando(false);
+          addMsg('bot', typeof m === 'string' ? fmt(m) : m.html);
+          return esperar(reduzir ? 0 : 180);
+        });
+      });
+    });
+    return p.then(function () { if (tk !== tokenConversa) return; digitando(false); mostrarChips(resp.chips); });
+  }
+  function enviar(texto) {
+    texto = String(texto || '').trim().slice(0, 300);
+    if (!texto) return;
+    var tk = tokenConversa, el = addMsg('eu', esc(texto));
+    mostrarChips([]);
+    setTimeout(function () { if (tk === tokenConversa) setTicks(el, 2); }, 320);
+    cadeia = cadeia.then(function () {
+      if (tk !== tokenConversa) return;
+      return esperar(reduzir ? 120 : 420 + Math.random() * 380).then(function () {
+        if (tk !== tokenConversa) return;
+        setTicks(el, 3);
+        var r;
+        try { r = processar(texto); } catch (err) { if (window.console) console.error(err); r = respNaoEntendi(); }
+        return Promise.resolve(r).catch(function (err) { if (window.console) console.error(err); return respNaoEntendi(); }).then(function (resp) {
+          if (tk !== tokenConversa) return;
+          painel(true);
+          return falar(resp || respNaoEntendi(), tk);
+        });
+      });
+    }).then(function () { if (tk === tokenConversa) { painel(false); aoTerminar(); } }, function (err) { if (window.console) console.error(err); });
+  }
+
+  /* ---------------- painel Bastidores ---------------- */
+  var PASSOS_ROT = [['servico', 'Serviço'], ['modelo', 'Carro'], ['porte', 'Porte'], ['extras', 'Adicionais'], ['placa', 'Placa'], ['dia', 'Dia'], ['hora', 'Horário'], ['nome', 'Nome'], ['telefone', 'Telefone'], ['confirmar', 'Confirmação']];
+  function feito(k, a) {
+    switch (k) {
+      case 'servico': return !!a.servico; case 'modelo': return !!a.modelo; case 'porte': return !!a.porte; case 'extras': return a.extrasOk;
+      case 'placa': return !!a.placa; case 'dia': return !!a.dia; case 'hora': return a.horaOk; case 'nome': return !!a.nome; case 'telefone': return !!a.telefone;
+    }
+    return !!(S.salvo && S.fluxo !== 'agendar');
+  }
+  function pIntencao() {
+    var el = $('#bIntencao');
+    if (!S.intencao) { el.innerHTML = '<p class="vazio-txt">Esperando a primeira mensagem do cliente…</p>'; return; }
+    var pc = Math.round(S.conf * 100);
+    var h = '<div class="int-nome">' + esc(S.intencao) + '</div><div class="barra"><span style="width:' + pc + '%"></span></div><p class="int-conf">confiança ' + pc + '%' + (S.ach.length ? ' · pistas: ' + esc(S.ach.slice(0, 4).join(', ')) : '') + '</p>';
+    if (S.ents.length || S.corr.length) h += '<div class="tags">' + S.ents.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + S.corr.map(function (t) { return '<span class="tag tag--corr" title="Correção automática">' + esc(t) + '</span>'; }).join('') + '</div>';
+    h += '<p class="int-norm">Texto normalizado: «' + esc(curto(S.normal, 90)) + '»</p>';
+    h += '<p class="humor">Humor do cliente: <b' + (S.humor === 'irritado' ? ' class="alto"' : '') + '>' + esc(S.humor || 'tranquilo') + '</b>' + (S.humor === 'irritado' ? ' · prioridade alta' : '') + '</p>';
+    el.innerHTML = h;
+  }
+  function pAtend() {
+    var h, a = S.ag;
+    if (S.humano) h = '<span class="estado estado--humano">Atendente humano · Lua pausada</span><p class="fluxo-txt">Motivo: <b>' + esc(S.motivoHumano) + '</b>' + (S.humor === 'irritado' ? ' · <b>prioridade</b>' : '') + '</p><p class="fluxo-txt">A equipe recebe o resumo da conversa e responde pelo celular da loja.</p>';
+    else {
+      var f = S.fluxo === 'agendar' ? 'Agendamento' : S.fluxo === 'plano' ? 'Plano Família' : 'Conversa livre';
+      h = '<span class="estado estado--bot">Lua no comando · automático</span><p class="fluxo-txt">Fluxo: <b>' + f + '</b>' + (S.etapa ? ' · etapa: <b>' + esc(ROT_ETAPA[S.etapa] || S.etapa) + '</b>' : '') + '</p>';
+    }
+    if (S.fluxo === 'agendar' || S.salvo) {
+      var atual = S.fluxo === 'agendar' ? proximoPasso() : null;
+      h += '<ol class="passos" aria-label="Etapas do agendamento">' + PASSOS_ROT.map(function (p) { var c = p[0] === atual ? 'atual' : feito(p[0], a) ? 'feito' : ''; return '<li' + (c ? ' class="' + c + '"' : '') + '>' + p[1] + '</li>'; }).join('') + '</ol>';
+    }
+    $('#bAtend').innerHTML = h;
+  }
+  function dado(r, v, cls, sub) { return '<div class="dado' + (cls ? ' ' + cls : '') + '"><dt>' + esc(r) + '</dt><dd' + (v ? '' : ' class="vazio"') + '>' + (v ? esc(v) : '—') + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</dd></div>'; }
+  function pDados() {
+    var a = S.ag, t = totalAg(a), ex = a.servico ? U.extrasValidos(a.servico, a.extras) : a.extras;
+    var h = '<dl class="dados">';
+    h += dado('Serviço', a.servico ? nomeServ(a.servico) : '');
+    h += dado('Adicionais', a.extrasOk ? (ex.length ? ex.map(nomeExtra).join(', ') : 'nenhum') : '');
+    h += dado('Carro', a.modelo ? a.modelo + (a.porte ? ' · ' + porteCurto(a.porte) : '') : (a.porte ? porteCurto(a.porte) : ''));
+    h += dado('Placa', a.placaPulada ? 'informar na chegada' : (a.placa || ''));
+    h += dado('Cliente', a.nome || '');
+    h += dado('Telefone', a.telefone ? U.formatarTelefone(a.telefone) + (a.telConversa ? ' (desta conversa)' : '') : '');
+    h += dado('Dia', a.dia ? cap1(rotuloDia(a.dia)) : '');
+    h += dado('Horário', a.hora ? a.hora + (a.horaOk && a.box ? ' · ' + C.boxes[a.box - 1] : a.horaOk ? '' : ' (conferindo)') : '', '', a.hora && ehMadrugada(a.hora) && MAD ? MAD.rotulo : '');
+    h += dado('Pagamento', a.pagamento ? nomePag(a.pagamento) + ' na entrega' : '');
+    h += dado('Total', t ? brl(t.total) : '', 'dado--total', t ? (t.desc ? 'subtotal ' + brl(t.base) + ' − ' + brl(t.desc) + ' madrugada' : 'valores de exemplo') : '');
+    h += '</dl>';
+    if (S.plano && S.plano.lista.length) {
+      var pl = S.plano, c = pl.opcao && pl.lista.every(function (x) { return x.porte; }) ? calcPlano() : null, falta = pl.carros - pl.lista.length;
+      h += '<div class="plano-lista"><strong>Plano Família</strong>' + pl.lista.map(function (x, i) { return '<span>' + (i + 1) + '. ' + esc(x.nome) + ' · ' + esc(x.porte ? porteCurto(x.porte) : 'porte a confirmar') + (c ? ' · ' + brl(c.linhas[i].v) + '/mês' : '') + '</span>'; }).join('') +
+        (c ? '<span>Frequência: ' + esc(c.op.nome) + ' · <b>Total ' + brl(c.total) + '/mês</b> (economia de ' + brl(c.avulso - c.total) + ')</span>' : '<span>Falta' + (falta > 0 ? 'm ' + falta + ' carro(s) e' : '') + ' a frequência</span>') + '</div>';
+    }
+    $('#bDados').innerHTML = h;
+  }
+  function diaMostrado() { return S.diaPainel || (S.fluxo === 'agendar' && S.ag.dia) || (S.salvo && S.salvo.data) || hojeSim(); }
+  function pAgenda() {
+    var dia = diaMostrado(), ehHoje = dia === hojeSim(), agoraM = minSim(), a = S.ag, busy = {}, prop = {}, of = {}, nOcup = 0, propBox = a.box || 1;
+    OCUP.forEach(function (o) { if (o.data === dia) busy[o.hora + '|' + o.box] = o.agendamentoId; });
+    if (S.fluxo === 'agendar' && a.dia === dia && a.hora) U.blocos(a.hora, durAg(a)).forEach(function (h) { prop[h] = 1; });
+    if (S.fluxo === 'agendar' && a.dia === dia) S.ofertas.forEach(function (x) { of[x.hora + '|' + x.box] = 1; });
+    var h = '<div class="ag-topo"><button type="button" class="ag-nav" data-d="-1" aria-label="Dia anterior">‹</button><strong>' + esc(cap1(rotuloDia(dia))) + '</strong><button type="button" class="ag-nav" data-d="1" aria-label="Próximo dia">›</button></div>';
+    for (var b = 1; b <= C.boxes.length; b++) {
+      h += '<div class="ag-linha"><span class="ag-box">' + esc(C.boxes[b - 1]) + '</span><div class="ag-cels" role="img" aria-label="' + esc(C.boxes[b - 1]) + ': ocupação do dia">';
+      for (var t = 0; t < 1440; t += 30) {
+        var hh = U.min2hm(t), id = busy[hh + '|' + b], cls = 'cel';
+        if (ehMadrugada(hh)) cls += ' mad';
+        if (id) { cls += NOVOS.indexOf(id) > -1 ? ' nova' : ' ocup'; nOcup++; }
+        else if (prop[hh] && propBox === b) cls += ' prop';
+        else if (ehHoje && t + 30 <= agoraM) cls += ' pass';
+        if (of[hh + '|' + b]) cls += ' ofer';
+        h += '<i class="' + cls + '" title="' + esc(C.boxes[b - 1] + ' · ' + hh + (id ? ' · ocupado' : ' · livre')) + '"></i>';
+      }
+      if (ehHoje) h += '<span class="ag-agora" style="left:' + (agoraM / 1440 * 100).toFixed(2) + '%"></span>';
+      h += '</div></div>';
+    }
+    h += '<div class="ag-eixo" aria-hidden="true">' + [0, 3, 6, 9, 12, 15, 18, 21].map(function (x) { return '<span>' + x + 'h</span>'; }).join('') + '</div>';
+    h += '<div class="ag-legenda"><span><i style="background:rgba(201,214,227,.18)"></i>livre</span><span><i style="background:#5D7390"></i>ocupado</span><span><i style="background:#5CC8FF"></i>marcado pela Lua</span><span><i style="background:#FFB547"></i>em negociação</span><span><i style="box-shadow:inset 0 0 0 1.5px #5CC8FF"></i>oferecido</span><span><i style="background:rgba(92,200,255,.18)"></i>madrugada</span></div>';
+    h += '<p class="ag-rodape">' + nOcup + ' de ' + (48 * C.boxes.length) + ' meias-horas ocupadas · <a href="../sistema/index.html">abrir a agenda no sistema</a></p>';
+    $('#bAgenda').innerHTML = h;
+  }
+  function pLembrete() {
+    var a = S.salvo, el = $('#bLembrete');
+    if (!a) { el.innerHTML = '<p class="vazio-txt">Quando a Lua confirmar um horário, o lembrete automático aparece aqui, pronto pra sair no WhatsApp do cliente.</p>'; return; }
+    var alvo = new Date(a.data + 'T' + a.hora + ':00-03:00').getTime(), faltam = (alvo - (Date.now() + offset)) / 60000, antes = faltam > 180 ? 120 : faltam > 50 ? 30 : 0;
+    var envio = alvo - antes * 60000, dataEnvio = new Date(envio - 3 * 3600e3).toISOString().slice(0, 10), p = a.data.split('-');
+    var quando = antes ? 'Sai ' + fmtMs(envio) + ' (' + (antes === 120 ? '2 horas' : '30 min') + ' antes)' : 'Sem lembrete: o horário é daqui a pouco e a confirmação já foi enviada.';
+    var msg = 'Oi, ' + a.cliente.nome.split(' ')[0] + '! Aqui é a Lua, da Lavagem da Família 🌙 Passando pra lembrar: ' + nomeServ(a.servico.tipo) + ' do ' + a.carro.modelo + ' ' + (dataEnvio === a.data ? 'hoje' : 'dia ' + p[2] + '/' + p[1]) + ' às ' + a.hora + ', no ' + C.boxes[a.box - 1] + '. Av. Assis Brasil, 4141. Precisa remarcar? É só responder aqui.';
+    el.innerHTML = '<p class="lem-quando"><span class="lem-sino" aria-hidden="true"></span>' + esc(quando) + '</p>' + (antes ? '<div class="lem-previa">' + esc(msg) + '</div><p class="lem-para">Para: ' + esc(a.cliente.nome + ' · ' + U.formatarTelefone(a.cliente.telefone)) + '</p>' : '');
+  }
+  function pLog() {
+    $('#bLog').innerHTML = S.log.length ? S.log.map(function (l) { return '<li class="lg--' + esc(l.tipo) + '"><time>' + esc(l.t) + '</time><span>' + esc(l.txt) + '</span></li>'; }).join('')
+      : '<li><time></time><span>Nada ainda. Mande uma mensagem ou rode um cenário.</span></li>';
+  }
+  function painel(sinal) {
+    if (!S) return;
+    pIntencao(); pAtend(); pDados(); pAgenda(); pLembrete(); pLog();
+    if (sinal && abaAtual !== 'bast') $('#abaPonto').hidden = false;
+  }
+  function mostrarToast(ag) {
+    var el = $('#toastSalvo');
+    el.innerHTML = '✓ Salvo no sistema da loja: ' + esc(ag.carro.modelo + ' · ' + cap1(rotuloDia(ag.data)) + ' às ' + ag.hora + ' · ' + C.boxes[ag.box - 1]) + ' · origem WhatsApp <a href="../sistema/index.html">abrir sistema</a>';
+    el.hidden = false;
+  }
+  function atualizarRelogio() {
+    $('#relogioFone').textContent = horaSim();
+    $('#relogioDemo').innerHTML = offset ? 'Relógio da demonstração: <b>' + horaSim() + '</b> (simulado) <button type="button" id="btnHoraReal">usar o horário real</button>'
+      : 'Relógio: <b>' + horaSim() + '</b>, horário real de Porto Alegre.';
+  }
+
+  /* ---------------- cenários prontos ---------------- */
+  var CENARIOS = [
+    { titulo: 'Cliente chama às 3h da manhã', sub: 'Madrugada sem fila, com desconto', relogio: '03:07', passos: [
+      'boa noite, vcs tao abertos agora??',
+      'quero lavar meu carro agora, a completa',
+      { loop: { servico: 'completa', modelo: 'é um onix', porte: 'hatch', extras: 'coloca um cheirinho', placa: 'IZK2E19', dia: 'hoje', nome: 'Rafael', telefone: 'pode usar esse número mesmo', confirmar: 'isso, pode confirmar' } },
+      'aceita pix?'
+    ] },
+    { titulo: 'Cliente quer plano para 2 carros', sub: 'Plano Família com desconto por carro', relogio: '19:40', passos: [
+      'oi! vcs tem plano mensal? aqui em casa sao 2 carros',
+      'um hb20 e uma hilux',
+      'semanal',
+      'quero fechar o plano'
+    ] },
+    { titulo: 'Cliente pergunta se precisa marcar horário', sub: 'Ordem de chegada ou box garantido', relogio: '11:20', passos: [
+      'precisa marcar horario ou posso so chegar?',
+      'e sabado de tarde enche?',
+      'entao marca sabado 15h uma simples pro meu gol',
+      { loop: { servico: 'simples', modelo: 'gol', porte: 'hatch', extras: 'sem extra', placa: 'IVF3B27', dia: 'sabado', nome: 'Paula', telefone: '51 90000-4321', confirmar: 'pode confirmar' } }
+    ] },
+    { titulo: 'Preço às 23h, escrito com erro', sub: 'Entende "qnto", "lavajem", "conpleta"', relogio: '23:15', passos: [
+      'qnto custa a lavajem conpleta num suv?',
+      'e o trato conpleto?',
+      'onde fica a loja?'
+    ] },
+    { titulo: 'Carro com pelo de cachorro e criança', sub: 'Recomenda higienização e agenda', relogio: '08:10', passos: [
+      'oi, meu carro ta com pelo de cachorro e mancha de suco das criancas, o que vcs indicam?',
+      'quero agendar essa',
+      { loop: { servico: 'completa', modelo: 'é uma spin', porte: 'SUV grande', extras: 'sem adicional', placa: 'informo na chegada', dia: 'amanha de manha', nome: 'Juliana', telefone: 'pode usar este', confirmar: 'sim, pode confirmar' } }
+    ] },
+    { titulo: 'Cliente irritado pede uma pessoa', sub: 'Empatia e passagem para a equipe', relogio: null, passos: [
+      'liguei 3 vezes e ninguem atendeu, que absurdo',
+      'quero falar com uma pessoa de verdade'
+    ] }
+  ];
+  function montarCenarios() {
+    var box = $('#cenLista');
+    box.innerHTML = CENARIOS.map(function (c, i) {
+      return '<button type="button" class="cen" data-i="' + i + '" aria-pressed="false"><span class="cen__hora' + (c.relogio && ehMadrugada(c.relogio) ? ' noite' : '') + '">' + (c.relogio || 'agora') + '</span><strong>' + esc(c.titulo) + '</strong><span class="sub">' + esc(c.sub) + '</span></button>';
+    }).join('');
+    box.addEventListener('click', function (ev) { var b = ev.target.closest('.cen'); if (b) rodarCenario(+b.getAttribute('data-i')); });
+  }
+  function atualizarBotoesCen() {
+    var bs = document.querySelectorAll('.cen');
+    for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', rodando && rodando.idx === +bs[i].getAttribute('data-i') ? 'true' : 'false');
+  }
+  function rodarCenario(i) {
+    var c = CENARIOS[i];
+    if (!c) return;
+    reiniciar();
+    if (c.relogio) ajustarRelogio(c.relogio);
+    rodando = { c: c, idx: i, passo: 0, voltas: 0, tk: tokenConversa };
+    atualizarBotoesCen();
+    log('Cenário iniciado: ' + c.titulo, 'fluxo');
+    painel(false);
+    if (window.matchMedia && window.matchMedia('(max-width: 899px)').matches) mostrarAba('conversa');
+    var tk = tokenConversa;
+    setTimeout(function () { if (rodando && rodando.tk === tk) proximoDoCenario(); }, reduzir ? 200 : 700);
+  }
+  function pararCenario() { if (rodando) { rodando = null; atualizarBotoesCen(); } }
+  function aoTerminar() { if (rodando && rodando.tk === tokenConversa) { var tk = tokenConversa; setTimeout(function () { if (rodando && rodando.tk === tk) proximoDoCenario(); }, reduzir ? 300 : 1300); } }
+  function proximoDoCenario() {
+    var r = rodando;
+    if (!r || r.tk !== tokenConversa) return;
+    var passos = r.c.passos;
+    while (r.passo < passos.length) {
+      var p = passos[r.passo], txt;
+      if (typeof p === 'string') { txt = p; r.passo++; }
+      else {
+        if (S.fluxo !== 'agendar' || r.voltas > 14) { r.passo++; r.voltas = 0; continue; }
+        r.voltas++;
+        var et = S.etapa;
+        txt = et === 'hora' ? (S.ofertas[0] ? S.ofertas[0].hora : 'o primeiro que tiver') : (p.loop[et] != null ? p.loop[et] : 'sim');
+      }
+      digitarEEnviar(txt, r.tk);
+      return;
+    }
+    rodando = null; atualizarBotoesCen();
+  }
+  function digitarEEnviar(txt, tk) {
+    if (reduzir) { enviar(txt); return; }
+    var i = 0;
+    (function tecla() {
+      if (tk !== tokenConversa || !rodando) { campo.value = ''; return; }
+      i = Math.min(txt.length, i + 2); campo.value = txt.slice(0, i);
+      if (i < txt.length) setTimeout(tecla, 26);
+      else setTimeout(function () { if (tk !== tokenConversa || !rodando) return; campo.value = ''; enviar(txt); }, 260);
+    })();
+  }
+  function reiniciar() {
+    tokenConversa++; rodando = null; cadeia = Promise.resolve();
+    chat.innerHTML = ''; elDig = null; campo.value = '';
+    S = estadoInicial(); offset = 0; atualizarRelogio();
+    $('#statusChat').textContent = statusPadrao();
+    $('#toastSalvo').hidden = true;
+    addInfo('Hoje');
+    addInfo('Atendimento automático da Lavagem da Família. Quem responde aqui é a Lua, uma assistente virtual.');
+    mostrarChips(['Oi! Quero agendar uma lavagem', 'Quanto custa a completa?', 'Vocês abrem de madrugada?', 'Tem plano pra família?']);
+    painel(false); atualizarBotoesCen();
+  }
+
+  /* ---------------- abas (celular) ---------------- */
+  function mostrarAba(qual) {
+    abaAtual = qual;
+    var mapa = { conversa: 'painel-conversa', bast: 'painel-bast', cen: 'painel-cen' }, tabs = document.querySelectorAll('.abas [role="tab"]');
+    for (var i = 0; i < tabs.length; i++) { var on = tabs[i].getAttribute('data-aba') === qual; tabs[i].setAttribute('aria-selected', on ? 'true' : 'false'); tabs[i].tabIndex = on ? 0 : -1; }
+    Object.keys(mapa).forEach(function (k) { document.getElementById(mapa[k]).classList.toggle('ativo', k === qual); });
+    if (qual === 'bast') $('#abaPonto').hidden = true;
+  }
+
+  /* ---------------- início ---------------- */
+  S = estadoInicial();
+  montarCenarios();
+  $('#compor').addEventListener('submit', function (ev) { ev.preventDefault(); var t = campo.value; campo.value = ''; pararCenario(); enviar(t); });
+  $('#btnReiniciar').addEventListener('click', function () { reiniciar(); });
+  $('#relogioDemo').addEventListener('click', function (ev) { if (ev.target && ev.target.id === 'btnHoraReal') { ajustarRelogio(null); painel(false); } });
+  $('#bAgenda').addEventListener('click', function (ev) {
+    var b = ev.target.closest('.ag-nav');
+    if (!b) return;
+    var d = b.getAttribute('data-d');
+    S.diaPainel = U.somaDias(diaMostrado(), +d);
+    pAgenda();
+    var nb = document.querySelector('.ag-nav[data-d="' + d + '"]'); if (nb) nb.focus();
+  });
+  var abas = document.querySelector('.abas');
+  abas.addEventListener('click', function (ev) { var b = ev.target.closest('[role="tab"]'); if (b) mostrarAba(b.getAttribute('data-aba')); });
+  abas.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+    var ordem = ['conversa', 'bast', 'cen'], i = ordem.indexOf(abaAtual) + (ev.key === 'ArrowRight' ? 1 : -1);
+    i = (i + ordem.length) % ordem.length; mostrarAba(ordem[i]);
+    var alvo = document.querySelector('.abas [data-aba="' + ordem[i] + '"]'); if (alvo) alvo.focus();
+    ev.preventDefault();
+  });
+  if (!D.armazenamentoOk()) $('#avisoArmaz').hidden = false;
+  $('#notaGoogle').textContent = C.google.nota;
+  $('#qtdAval').textContent = C.google.avaliacoes;
+  $('#linkWhatsReal').href = U.linkWhats(C.whatsapp, 'Oi! Quero agendar uma lavagem na Lavagem da Família.');
+  D.ouvirOcupacao(function (oc) { OCUP = oc || []; if (S) pAgenda(); });
+  reiniciar();
+  setInterval(atualizarRelogio, 15000);
+  setInterval(function () { if (S) { pAgenda(); pLembrete(); } }, 60000);
+
+  var rev = document.querySelectorAll('.revelar');
+  if (reduzir || !('IntersectionObserver' in window)) { for (var i = 0; i < rev.length; i++) rev[i].classList.add('visivel'); }
+  else {
+    var io = new IntersectionObserver(function (ents) { ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visivel'); io.unobserve(en.target); } }); }, { threshold: 0.15 });
+    for (var j = 0; j < rev.length; j++) io.observe(rev[j]);
+  }
+})();
+</script>
+</body>
+</html>
