@@ -10,9 +10,11 @@ Site oficial da AVO Soluções Digitais.
     a demo do atendimento automático (`whatsapp/`), o sistema da loja (`sistema/`), a base comum
     (`comum/`) e o `LEIA-ME.md`.
 - `robots.txt`: tira `/prototipos/` dos buscadores.
+- `.nojekyll`: o GitHub Pages serve os arquivos como estão, sem processar.
 
-## Atenção antes de publicar
+## Publicação
 
-Os protótipos usam o nome e os dados públicos de empresas reais que ainda não contrataram a AVO.
-O site institucional tem o link "Protótipos" no menu e no rodapé, e a pasta está fora dos buscadores. Antes de deixar `/prototipos/`
-acessível ao público, combine com cada loja, ou publique só o site institucional.
+O site está no GitHub Pages: https://avosalescompany.github.io/AVO/
+
+Os protótipos usam o nome, a logo e os dados públicos de empresas reais que ainda não contrataram a AVO.
+Todas as páginas de `/prototipos/` têm `noindex`, para não aparecerem no Google. Quem tiver o link consegue abrir.
