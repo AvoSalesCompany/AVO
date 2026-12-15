@@ -1,6 +1,6 @@
 # Lavagem Automotiva JR — protótipos AVO
 
-**Conceito:** "A lavagem que Porto Alegre aprovou 919 vezes". A prova social é o herói, num visual claro de água, espuma e brilho (marca em gota com "JR", bolhas, ondas, selo amarelo "5,0"). **Paleta:** azul-petróleo `#0B4250`, aqua `#2FD3C5`, amarelo-sol `#FFC93C`, espuma `#F2FAF9`. **Fontes:** Unbounded (títulos e números) + Outfit (texto).
+**Conceito:** "A lavagem que Porto Alegre aprovou 919 vezes". A prova social é o herói, com a **logo original da loja** (carro e letreiro dourados em fundo grafite, recortada das fotos das placas da JR no Google) e as bolhas azuis da fachada. **Paleta:** grafite `#26272B`, dourado `#FFC328`, azul das bolhas `#3B9BF0`, claro `#F6F6F4`. **Fontes:** Unbounded (títulos e números) + Outfit (texto).
 
 ## As três partes
 - `landing-page/index.html` (cliente): 919 animado, widget "Hoje a JR abre?" (relógio de POA + botão de chuva que oferece o próximo dia), preços por porte, **agendamento completo** (serviço, extras, porte, dia e horário livre, placa, modelo, nome, telefone, total na hora): salva e abre o WhatsApp com a mensagem pronta. Também tem o antes/depois, o mapa "melhor horário" e a calculadora do plano mensal.
