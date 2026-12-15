@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#191C23">
+<meta name="description" content="Sistema da Auto Limpo: fila do dia, fichas com passo a passo, agenda, carros inundados, clientes e caixa.">
+<title>Auto Limpo · Sistema da loja</title>
+<link rel="icon" type="image/jpeg" href="../comum/logo-instagram.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Montserrat:ital,wght@0,500;0,600;0,700;1,700;1,800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   AUTO LIMPO · SISTEMA DA LOJA: "A PRANCHETA"
+   Conceito: a ficha de papel que anda com o carro. Fila do dia à esquerda (como
+   caixa de e-mail), ficha presa na prancheta à direita, vistos de caneta,
+   carimbo de status e etiqueta de fita crepe. As barras "//" da logo viram o
+   rodo: cada passo feito é uma barra vermelha a mais.
+   Paleta (tirada da logo): branco e papel #F6F7F8, grafite-azulado #191C23,
+   vermelho-alaranjado #E4452B (ação e caneta), amarelo-fita #F6D23A (só etiqueta).
+   Fontes: Montserrat ExtraBold Italic (títulos, como a letra da logo) e
+   IBM Plex Mono (placas, horas e valores, como recibo).
+   ========================================================================== */
+:root{
+  --branco:#FFFFFF; --papel:#F6F7F8; --papel-2:#ECEEF1; --mesa:#D8DCE2;
+  --linha:#C9CED6; --linha-forte:#949CA9;
+  --tinta:#191C23; --tinta-2:#4A515E;
+  --vermelho:#E4452B; --vermelho-hover:#CB3A22; --vermelho-texto:#B93019;
+  --fita:#F6D23A;
+  --titulo:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Consolas,'Courier New',monospace;
+  --serrilha:polygon(0 0,4px 12%,1px 25%,5px 38%,0 50%,4px 63%,1px 76%,5px 88%,0 100%,100% 100%,calc(100% - 4px) 88%,calc(100% - 1px) 76%,calc(100% - 5px) 63%,100% 50%,calc(100% - 4px) 38%,calc(100% - 1px) 25%,calc(100% - 5px) 12%,100% 0);
+  --gasto:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 5.5'/%3E%3C/filter%3E%3Crect width='220' height='120' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:500 1rem/1.45 var(--titulo);-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,dl,dd,ul,ol,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pular{position:fixed;left:12px;top:-80px;z-index:90;background:var(--tinta);color:#fff;padding:14px 18px;font-weight:700}
+.pular:focus{top:12px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:8px 16px;border:2px solid var(--tinta);border-radius:5px;background:var(--branco);color:var(--tinta);font:700 1rem/1.15 var(--titulo);text-decoration:none;text-align:center;transition:background-color .15s,color .15s,transform .1s}
+.btn:hover{background:var(--papel-2)}
+.btn:active{transform:translateY(1px)}
+.btn-acao{background:var(--vermelho);border-color:var(--vermelho);color:#fff;font:italic 800 1.2rem/1.1 var(--titulo);min-height:56px}
+.btn-acao:hover{background:var(--vermelho-hover);border-color:var(--vermelho-hover)}
+.btn-grafite{background:var(--tinta);color:#fff}
+.btn-grafite:hover{background:#333947}
+.btn-linha{border:0;background:none;padding:8px 10px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;font-weight:600}
+.btn-linha:hover{background:var(--papel-2);text-decoration-thickness:2px}
+.btn-perigo{color:var(--vermelho-texto)}
+.btn[disabled],.btn[aria-disabled=true]{opacity:.5;cursor:not-allowed}
+.larg{width:100%}
+
+/* ---------- peças: placa, fita, rodo, carimbo ---------- */
+.placa{display:inline-flex;flex-direction:column;align-items:stretch;background:#fff;border:2px solid var(--tinta);border-radius:6px;overflow:hidden;text-align:center;font:700 1.06rem/1 var(--mono);letter-spacing:.02em;min-width:104px;flex:none}
+.placa::before{content:"";height:6px;background:var(--tinta)}
+.placa span{padding:6px 6px 7px}
+.placa-g{font-size:2.05rem;min-width:196px;border-width:3px;border-radius:9px}
+.placa-g::before{height:11px}
+.placa-g span{padding:8px 10px 10px}
+.placa-vazia span{color:var(--tinta-2);font-weight:500;font-size:.8em}
+.fita{display:inline-block;background:linear-gradient(180deg,rgba(255,255,255,.3),transparent 30% 72%,rgba(25,28,35,.07)),var(--fita);color:var(--tinta);clip-path:var(--serrilha);padding:5px 14px;font:italic 800 .8rem/1.2 var(--titulo);letter-spacing:.01em}
+.rodo{display:flex;gap:4px;height:12px;padding:0 4px}
+.rodo i{flex:1 1 0;max-width:26px;transform:skewX(-24deg);border:1.5px solid var(--linha-forte);background:transparent;border-radius:1px}
+.rodo i.on{background:var(--vermelho);border-color:var(--vermelho)}
+.rodo.fim i.on{background:var(--linha-forte);border-color:var(--linha-forte)}
+.rodo-g{height:30px;gap:7px;padding:0 8px}
+.rodo-g i{max-width:none;border-width:2px}
+.rodo i.novo{animation:rodo .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes rodo{from{transform:skewX(-24deg) scaleY(.1)}to{transform:skewX(-24deg) scaleY(1)}}
+.carimbo{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 18px 9px;border:3px solid currentColor;border-radius:8px;outline:1.5px solid currentColor;outline-offset:-8px;color:var(--tinta);font:italic 800 1.55rem/1 var(--titulo);transform:rotate(-7deg);white-space:nowrap;-webkit-mask-image:var(--gasto);mask-image:var(--gasto);-webkit-mask-size:220px 120px;mask-size:220px 120px}
+.carimbo small{font:600 .72rem/1 var(--mono);margin-top:6px}
+.carimbo-em_servico,.carimbo-atraso{color:var(--vermelho)}
+.carimbo-pronto{background:var(--tinta);color:var(--tinta);outline-color:#fff}
+.carimbo-pronto b,.carimbo-pronto small{color:#fff}
+.carimbo-entregue{color:#5E6675}
+.carimbo-cancelado{color:var(--vermelho-texto);text-decoration:line-through;text-decoration-thickness:2px}
+.carimbo b{font-weight:800}
+.carimbo.bate{animation:bate .38s cubic-bezier(.2,1.3,.4,1)}
+@keyframes bate{0%{transform:rotate(-13deg) scale(1.9);opacity:0}60%{opacity:1}100%{transform:rotate(-7deg) scale(1)}}
+
+/* ---------- entrada (login) ---------- */
+.entrada{min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:70px 16px 28px;background:
+  linear-gradient(var(--linha) 1px,transparent 1px) 0 -1px/100% 32px,var(--papel-2)}
+.entrada-prancheta{position:relative;width:100%;max-width:440px;margin:auto;padding:84px 12px 12px;background:var(--mesa);border:1px solid var(--linha-forte);border-radius:18px}
+.entrada-clipe{position:absolute;left:50%;top:-18px;transform:translateX(-50%);width:230px;height:74px;background:var(--tinta);border-radius:14px 14px 8px 8px;display:flex;justify-content:center}
+.entrada-clipe::after{content:"";position:absolute;left:-14px;right:-14px;bottom:-8px;height:16px;border-radius:5px;background:#333947}
+.entrada-clipe img{position:absolute;top:-30px;width:124px;height:124px;border-radius:50%;border:4px solid #333947;z-index:1;background:var(--tinta)}
+.entrada-folha{background:#fff;border:1px solid var(--linha);padding:36px 20px 20px}
+.entrada h1{font:italic 800 1.7rem/1.1 var(--titulo);letter-spacing:-.02em;text-wrap:balance}
+.entrada-sub{margin-top:6px;color:var(--tinta-2);font-size:.95rem}
+.linha-campo{display:block;margin-top:18px}
+.linha-campo>span{display:block;font-weight:700;font-size:.88rem}
+.linha-campo input{width:100%;min-height:48px;border:0;border-bottom:2px solid var(--tinta);background:transparent;font:500 1.08rem var(--mono);padding:8px 2px;border-radius:0}
+.linha-campo input:focus{outline:0;box-shadow:none;background:var(--papel);border-bottom-color:var(--vermelho)}
+.entrada-opcoes{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 12px;margin:12px 0 16px}
+.entrada-opcoes .btn-linha{padding-left:0;padding-right:0}
+.marca{display:inline-flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;font-weight:600;font-size:.95rem}
+.marca input{appearance:none;-webkit-appearance:none;width:26px;height:26px;margin:0;border:2px solid var(--tinta);border-radius:3px;background:#fff;flex:none;display:grid;place-items:center}
+.marca input:checked{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 26' fill='none' stroke='%23E4452B' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 14c2.2 1.6 4.2 4.2 5.8 7.4C13 14 17.6 7.6 24 3'/%3E%3C/svg%3E") center/20px no-repeat}
+.erro-form{margin:0 0 14px;color:var(--vermelho-texto);font-weight:700;font-size:.95rem}
+.aviso-form{margin:0 0 14px;font-size:.93rem;border-left:0;background:var(--papel-2);padding:10px 12px}
+.demo-acessos{margin-top:22px;padding-top:18px;border-top:2px dashed var(--linha-forte)}
+.demo-acessos p{font-size:.9rem;color:var(--tinta-2)}
+.demo-acessos div{display:grid;gap:12px;margin-top:12px}
+.acesso-fita{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:58px;border:0;padding:9px 18px;background:linear-gradient(180deg,rgba(255,255,255,.3),transparent 30% 72%,rgba(25,28,35,.07)),var(--fita);clip-path:var(--serrilha);font:italic 800 1.02rem/1.15 var(--titulo);text-align:left;transition:transform .15s}
+.acesso-fita:nth-child(1){transform:rotate(-.8deg)}
+.acesso-fita:nth-child(2){transform:rotate(.6deg)}
+.acesso-fita:hover{transform:none}
+.acesso-fita:focus-visible{outline-offset:-5px;box-shadow:none}
+.acesso-fita span{font:500 .88rem var(--mono)}
+.entrada-rodape{max-width:440px;text-align:center;font-size:.88rem;color:var(--tinta-2);margin-top:20px}
+.entrada-rodape a{display:inline-block;padding:13px 8px;font-weight:700;color:var(--tinta)}
+
+/* ---------- moldura do sistema ---------- */
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.faixa{display:flex;align-items:center;gap:4px 14px;flex:none;padding:3px 16px;background:var(--papel-2);border-bottom:1px solid var(--linha);font-size:.8rem;color:var(--tinta-2);min-height:26px}
+.faixa p{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.faixa b{color:var(--tinta)}
+.faixa button{display:none}
+.topo{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 10px;align-items:center;padding:8px 12px 0;background:var(--branco);border-bottom:1px solid var(--linha-forte);position:relative;z-index:20}
+.topo-logo{display:block;border-radius:50%}
+.topo-logo img{width:48px;height:48px;border-radius:50%;background:var(--tinta)}
+.busca{position:relative;min-width:0}
+.busca .ic{position:absolute;left:12px;top:14px;pointer-events:none}
+.busca input{width:100%;height:50px;border:2px solid var(--tinta);border-radius:5px;background:#fff;padding:0 12px 0 42px;font:600 1.12rem var(--mono);-webkit-appearance:none;appearance:none}
+.busca input::placeholder{color:#656D7B;font-weight:500;opacity:1}
+.busca input::-webkit-search-cancel-button{display:none}
+.busca input:focus{outline:3px solid var(--vermelho);outline-offset:-1px;box-shadow:none}
+.busca kbd{display:none}
+.busca-lista{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:2px solid var(--tinta);border-radius:5px;box-shadow:0 10px 30px rgba(25,28,35,.22);max-height:min(62vh,520px);overflow:auto;z-index:40}
+.busca-lista h3{font:700 .82rem var(--titulo);color:var(--tinta-2);padding:12px 14px 4px}
+.busca-op{display:flex;align-items:center;gap:12px;padding:9px 14px;min-height:58px;cursor:pointer;border-bottom:1px solid var(--linha);text-align:left;width:100%}
+.busca-op:last-child{border-bottom:0}
+.busca-op[aria-selected=true],.busca-op:hover{background:var(--papel-2)}
+.busca-op .txt{min-width:0;flex:1;font-weight:700;font-size:.97rem;line-height:1.25}
+.busca-op .txt small{display:block;font:500 .84rem var(--mono);color:var(--tinta-2);overflow-wrap:anywhere}
+.busca-nada{padding:16px 14px;font-size:.95rem}
+.btn-pessoa{width:48px;height:48px;border-radius:50%;border:2px solid var(--tinta);background:#fff;font:italic 800 1rem var(--titulo);padding:0}
+.btn-pessoa:hover{background:var(--papel-2)}
+.menu{position:absolute;right:12px;top:62px;width:min(320px,calc(100vw - 24px));background:#fff;border:2px solid var(--tinta);border-radius:6px;box-shadow:0 10px 30px rgba(25,28,35,.22);padding:8px;z-index:45}
+.menu-quem{padding:10px 10px 12px;border-bottom:1px solid var(--linha);margin-bottom:6px}
+.menu-quem strong{display:block;font:italic 800 1.1rem/1.2 var(--titulo)}
+.menu-quem small{font:500 .84rem var(--mono);color:var(--tinta-2);overflow-wrap:anywhere}
+.menu a,.menu button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 10px;border:0;background:none;border-radius:4px;font-weight:600;text-decoration:none;text-align:left}
+.menu a:hover,.menu button:hover{background:var(--papel-2)}
+.menu hr{border:0;border-top:1px solid var(--linha);margin:6px 0}
+.menu-pe{font-size:.8rem;color:var(--tinta-2);padding:8px 10px 6px}
+
+/* divisórias de fichário */
+.divisorias{grid-column:1/-1;display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -12px -1px;padding:4px 12px 0;scroll-padding:40px}
+.divisorias::-webkit-scrollbar{display:none}
+.divisorias a{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:8px 10px 7px;margin-left:-1px;border:1px solid var(--linha-forte);border-radius:9px 9px 0 0;background:var(--papel-2);color:var(--tinta-2);font:italic 700 .84rem/1 var(--titulo);text-decoration:none;white-space:nowrap;margin-top:5px;transition:margin .15s,background-color .15s}
+.divisorias a:hover{background:#fff;color:var(--tinta)}
+.divisorias a[aria-current=page]{background:var(--papel);border-bottom-color:var(--papel);color:var(--tinta);font-weight:800;margin-top:0;min-height:49px}
+.divisorias a[aria-current=page]::before{content:"";width:12px;height:13px;background:linear-gradient(102deg,transparent 0 18%,var(--vermelho) 18% 42%,transparent 42% 58%,var(--vermelho) 58% 82%,transparent 82%)}
+.divisorias a:focus-visible{outline-offset:-4px;box-shadow:none}
+.conta{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--tinta);color:#fff;font:700 .76rem/1 var(--mono)}
+.conta-atraso{background:var(--vermelho-texto)}
+
+/* ---------- pasta: dois painéis (fila + prancheta) ---------- */
+.pasta{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--papel);position:relative}
+.pasta:focus{outline:0}
+.dois{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr)}
+.fila{display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--papel)}
+.fila-topo{flex:none;padding:12px 14px 10px;border-bottom:1px solid var(--linha-forte)}
+.fila-topo-linha{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fila-topo h1,.fila-topo h2{font:italic 800 1.32rem/1.1 var(--titulo);letter-spacing:-.015em}
+.passa-dia{display:flex;align-items:center}
+.passa-dia button{min-height:48px;border:1px solid var(--linha-forte);background:#fff;font:600 .92rem var(--mono);padding:0 10px}
+.passa-dia button:hover{background:var(--papel-2)}
+.passa-dia button:first-child{border-radius:5px 0 0 5px;width:46px}
+.passa-dia button:last-child{border-radius:0 5px 5px 0;width:46px}
+.passa-dia button:nth-child(2){border-left:0;border-right:0;min-width:112px}
+.fila-resumo{font:500 .86rem var(--mono);color:var(--tinta-2);margin-top:6px}
+.fila-lista{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;padding-bottom:12px}
+.fila-rodape{flex:none;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--linha-forte)}
+.grupo>h2,.grupo>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 14px 6px;font:italic 800 1rem/1.2 var(--titulo)}
+.grupo>summary{cursor:pointer;min-height:48px;list-style-position:inside}
+.grupo>h2 span,.grupo>summary span{font:600 .86rem var(--mono);color:var(--tinta-2)}
+.grupo ul{border-top:1px solid var(--linha)}
+.cartao{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1px 12px;align-items:center;padding:11px 14px;min-height:74px;border-bottom:1px solid var(--linha);text-decoration:none;color:inherit;background:transparent}
+.cartao:hover{background:#fff}
+.cartao:focus-visible{outline-offset:-4px;box-shadow:none}
+.cartao .placa{grid-row:1/3}
+.cartao-modelo{font-weight:700;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cartao-servico{grid-column:2;font-size:.89rem;color:var(--tinta-2);line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cartao-hora{font:700 1.06rem/1.2 var(--mono);text-align:right}
+.cartao-vaga{font:500 .84rem/1.2 var(--mono);color:var(--tinta-2);text-align:right}
+.cartao-passos{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:8px}
+.cartao-passos .rodo{flex:1;max-width:250px}
+.cartao-passos span:last-child{font:600 .84rem var(--mono);margin-left:auto;white-space:nowrap}
+.cartao-fitas{grid-column:1/-1;grid-row:1;display:flex;gap:8px;margin:0 0 7px -2px}
+.cartao-fitas .fita{transform:rotate(-1.2deg)}
+.cartao-fitas .fita:nth-child(2){transform:rotate(1deg)}
+.cartao.com-fita .placa{grid-row:2/4}
+.cartao.com-fita .cartao-modelo,.cartao.com-fita .cartao-hora{grid-row:2}
+.cartao[aria-current=true]{background:#fff}
+.cartao-apagado .placa{border-color:var(--linha-forte);color:var(--tinta-2)}
+.cartao-apagado .placa::before{background:var(--linha-forte)}
+.vazio{padding:26px 18px;text-align:center}
+.vazio p{color:var(--tinta-2);margin:8px auto 16px;max-width:36ch}
+.vazio h2{font:italic 800 1.25rem/1.2 var(--titulo);text-wrap:balance}
+
+.detalhe{display:none;min-width:0;min-height:0;flex-direction:column}
+.dois[data-detalhe=sim] .fila{display:none}
+.dois[data-detalhe=sim] .detalhe{display:flex}
+.volta{flex:none;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 4px;background:#fff;border-bottom:1px solid var(--linha-forte)}
+.volta .btn-linha{text-decoration:none;font-weight:700}
+.volta strong{font:700 1.1rem var(--mono);margin-left:auto}
+.prancheta{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--mesa);position:relative}
+.rolagem{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;padding:10px;container:folha/inline-size;position:relative}
+.rolagem:focus{outline:0}
+.folha{background:#fff;border:1px solid var(--linha);box-shadow:0 2px 0 #fff,0 3px 0 var(--linha),0 5px 0 #fff,0 6px 0 var(--linha)}
+/* no celular, com a ficha aberta, o topo some e a ficha toma a tela */
+body.ficha-aberta .topo,body.ficha-aberta .faixa{display:none}
+
+/* ---------- ficha ---------- */
+.folha-topo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;padding:18px 16px 14px;position:relative}
+.folha-topo .fita{grid-column:1/-1;justify-self:start;transform:rotate(-1deg);font-size:.92rem;padding:7px 18px}
+.folha-topo h1{font:italic 800 1.6rem/1.1 var(--titulo);letter-spacing:-.02em;overflow-wrap:anywhere}
+.folha-topo h1:focus{outline:0}
+.folha-ident{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;min-width:0}
+.folha-ident>div{flex:1 1 210px;min-width:0}
+.folha-ident p{font-weight:600;margin-top:3px}
+.folha-ident small{display:block;color:var(--tinta-2);font-size:.9rem;font-weight:500;margin-top:2px}
+.folha-carimbo{padding:10px 4px 6px 0;justify-self:end}
+.campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--linha-forte);border-bottom:1px solid var(--linha-forte)}
+.campos>div{padding:7px 12px 9px;border-right:1px solid var(--linha);border-bottom:1px solid var(--linha);min-width:0;margin:0 -1px -1px 0}
+.campos dt{font-size:.8rem;font-weight:600;color:var(--tinta-2)}
+.campos dd{font:600 1rem/1.3 var(--mono);overflow-wrap:anywhere}
+.campos dd small{font-weight:500;font-size:.84rem;color:var(--tinta-2)}
+.campos a{text-underline-offset:3px;display:inline-block;padding:12px 0;margin:-12px 0}
+.folha-corpo{display:grid;grid-template-columns:minmax(0,1fr)}
+.bloco{padding:16px}
+.bloco+.bloco{border-top:1px solid var(--linha)}
+.bloco-topo{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.bloco h2,.canhoto h2{font:italic 800 1.16rem/1.2 var(--titulo);letter-spacing:-.01em}
+.bloco-topo span{font:600 .95rem var(--mono)}
+.tempos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.tempos dt{font-size:.8rem;font-weight:600;color:var(--tinta-2);line-height:1.25}
+.tempos dd{font:700 1.22rem/1.2 var(--mono)}
+.tempos .passou{color:var(--vermelho-texto)}
+.passos{display:grid;gap:0;margin-top:14px;border-top:1px solid var(--linha)}
+.passo{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:8px 4px;border:0;border-bottom:1px solid var(--linha);background:none;text-align:left;font:600 1.04rem/1.25 var(--titulo)}
+.passo:not(:disabled):hover{background:var(--papel)}
+.passo:disabled{cursor:default}
+.passo:focus-visible{outline-offset:-3px;box-shadow:none}
+.caixa{position:relative;width:36px;height:36px;border:2.5px solid var(--tinta);border-radius:4px;flex:none;background:#fff}
+.caixa svg{position:absolute;left:1px;top:-11px;width:46px;height:42px;overflow:visible;fill:none;stroke:var(--vermelho);stroke-width:4.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:48;stroke-dashoffset:48;opacity:0}
+.passo[aria-checked=true] .caixa svg{stroke-dashoffset:0;opacity:1}
+.passo.risca .caixa svg{animation:risca .3s ease-out}
+@keyframes risca{from{stroke-dashoffset:48}to{stroke-dashoffset:0}}
+.passo-nome{flex:1;min-width:0}
+.passo-nome i{font:500 .9rem var(--mono);color:var(--tinta-2);margin-right:4px}
+.passo time{display:block;font:500 .86rem/1.3 var(--mono);color:var(--tinta-2);margin-top:2px}
+.passo:disabled .caixa{border-color:var(--linha-forte)}
+.sugestao{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:14px;padding:14px 22px;background:linear-gradient(180deg,rgba(255,255,255,.3),transparent 24% 80%,rgba(25,28,35,.06)),var(--fita);clip-path:var(--serrilha);font-weight:700}
+.sugestao .btn{flex:1 1 220px}
+.nota-passos{margin-top:12px;font-size:.92rem;color:var(--tinta-2)}
+
+/* canhoto destacável */
+.canhoto{border-top:2px dashed var(--linha-forte);background:var(--papel);padding:16px;display:grid;gap:18px;align-content:start}
+.canhoto-acoes{display:none}
+.canhoto-acoes .btn{padding-left:8px;padding-right:8px}
+.valores{font:500 .95rem/1.45 var(--mono);width:100%;border-collapse:collapse}
+.valores td{padding:4px 0;vertical-align:top}
+.valores td:last-child{text-align:right;white-space:nowrap;padding-left:10px}
+.valores tfoot td{border-top:2px solid var(--tinta);padding-top:8px;font-weight:700;font-size:1.22rem}
+.formas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.chip{min-height:48px;border:1.5px solid var(--linha-forte);border-radius:5px;background:#fff;font-weight:600;font-size:.96rem;padding:6px 8px}
+.chip:hover{border-color:var(--tinta)}
+.chip[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff;font-weight:700}
+.pago{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;margin-top:10px;border:2px solid var(--tinta);border-radius:5px;background:#fff;padding:8px 12px;font:700 1.04rem var(--titulo);text-align:left}
+.pago[aria-checked=true] .caixa svg{stroke-dashoffset:0;opacity:1}
+.pago .caixa{width:30px;height:30px}
+.pago .caixa svg{width:38px;height:35px;top:-9px}
+.bilhete{font:500 .92rem/1.5 var(--mono);background:#fff;border:1px solid var(--linha);padding:10px 12px;margin:10px 0;overflow-wrap:anywhere;white-space:pre-line}
+textarea.bilhete{width:100%;min-height:330px;line-height:1.45;resize:vertical;display:block;font-size:1rem}
+.outras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.outras .btn:last-child:nth-child(odd){grid-column:1/-1}
+.outras .btn{font-size:.94rem;border-width:1.5px;padding:8px 8px}
+.pautado{width:100%;min-height:104px;border:0;border-radius:0;resize:vertical;padding:0 4px;font:500 1rem/32px var(--mono);background:repeating-linear-gradient(transparent 0 31px,var(--linha) 31px 32px);display:block;background-attachment:local}
+.pautado:focus{outline:2px solid var(--tinta);outline-offset:4px;box-shadow:none}
+.historico li{display:flex;gap:14px;padding:7px 0;border-bottom:1px dotted var(--linha-forte);font-weight:600;font-size:.96rem}
+.historico li:last-child{border-bottom:0}
+.historico time{font:500 .92rem/1.5 var(--mono);color:var(--tinta-2);flex:none;min-width:11ch}
+.ficha-id{font:500 .84rem var(--mono);color:var(--tinta-2);margin-top:12px}
+.barra-acoes{flex:none;display:flex;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--linha-forte)}
+.barra-acoes .btn{min-height:56px;min-width:0;flex:1 1 0}
+.barra-acoes .btn-acao{flex:1.7 1 0}
+
+@container folha (max-width:699px){
+  .folha-ident{display:contents}
+  .folha-ident>.placa{order:1;justify-self:start;align-self:center}
+  .folha-carimbo{order:2;padding:8px 2px 4px 0;align-self:center}
+  .folha-ident>div{order:3;grid-column:1/-1}
+  .folha-ident>.placa:last-of-type{margin:0}
+  .placa-g{font-size:1.7rem;min-width:164px}
+  .folha-carimbo .carimbo{font-size:1.16rem;padding:9px 13px 8px;outline-offset:-7px}
+  .folha-carimbo .carimbo small{font-size:.7rem;margin-top:4px}
+  .campos .so-largo{display:none}
+}
+@container folha (min-width:700px){
+  .folha-corpo{grid-template-columns:minmax(0,1fr) 286px;grid-template-rows:auto 1fr}
+  .folha-principal{grid-column:1;grid-row:1}
+  .folha-fim{grid-column:1;grid-row:2;border-top:1px solid var(--linha)}
+  .canhoto{grid-column:2;grid-row:1/3;border-top:0;border-left:2px dashed var(--linha-forte)}
+  .folha-topo{padding:20px 22px 16px}
+  .campos{grid-template-columns:1.2fr 1.2fr 1.2fr .9fr}
+  .bloco{padding:16px 22px}
+  .passos{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(var(--linhas),auto);column-gap:20px}
+}
+
+/* ---------- formulário (nova ficha / editar) ---------- */
+.form-topo{padding:18px 16px 12px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.form-topo h1{font:italic 800 1.6rem/1.1 var(--titulo);letter-spacing:-.02em}
+.form-bloco{border-top:1px solid var(--linha-forte);padding:16px}
+.form-bloco>legend,.form-legenda{font:italic 800 1.16rem/1.2 var(--titulo);padding:0;float:left;width:100%;margin-bottom:12px}
+.form-bloco>legend+*{clear:both}
+.grade-campos{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.campo{display:block;min-width:0}
+.campo>span,.campo-rotulo{display:block;font-weight:700;font-size:.9rem;margin-bottom:5px}
+.campo>span small,.campo-rotulo small{font-weight:500;color:var(--tinta-2)}
+.campo input,.campo textarea,.campo select{width:100%;min-height:50px;border:1.5px solid var(--linha-forte);border-radius:4px;background:#fff;padding:8px 12px;font:600 1.08rem var(--mono)}
+.campo textarea{font-weight:500;line-height:1.5}
+.campo input:focus,.campo textarea:focus,.campo select:focus{outline:3px solid var(--tinta);outline-offset:-1px;box-shadow:none}
+.campo input[aria-invalid=true]{border-color:var(--vermelho-texto);border-width:2px}
+.campo-placa input{font-size:1.9rem;font-weight:700;text-transform:uppercase;border:3px solid var(--tinta);border-top-width:12px;border-radius:9px;min-height:74px;text-align:center;letter-spacing:.03em}
+.campo-placa input::placeholder{color:#B5BBC5}
+.erro{display:block;margin-top:6px;color:var(--vermelho-texto);font-weight:700;font-size:.92rem}
+.erro:empty{display:none}
+.ja-conheco{grid-column:1/-1}
+.ja-conheco:empty{display:none}
+.ops{display:grid;gap:8px}
+.ops-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.op{position:relative;display:block}
+.op input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer;z-index:1}
+.op>span{display:flex;flex-direction:column;justify-content:center;min-height:56px;border:1.5px solid var(--linha-forte);border-radius:5px;padding:8px 12px;background:#fff;font-weight:700;line-height:1.25;height:100%}
+.op>span small{font-weight:500;font-size:.84rem;color:var(--tinta-2);margin-top:2px}
+.op input:hover+span{border-color:var(--tinta)}
+.op input:checked+span{border-color:var(--tinta);background:var(--tinta);color:#fff}
+.op input:checked+span small{color:#D5D9E0}
+.op input:focus-visible+span{outline:3px solid var(--vermelho);outline-offset:2px}
+.op-linha>span{flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+.op-linha>span>em{font:700 1rem var(--mono);font-style:normal;white-space:nowrap}
+.op-marca>span{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px}
+.op-marca>span>em{margin-left:auto;font:600 .96rem var(--mono);white-space:nowrap}
+.op-marca .quadro{width:26px;height:26px;border:2px solid var(--tinta);border-radius:3px;flex:none;background:#fff}
+.op-marca input:checked+span{background:#fff;color:var(--tinta)}
+.op-marca input:checked+span .quadro{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 26' fill='none' stroke='%23E4452B' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 14c2.2 1.6 4.2 4.2 5.8 7.4C13 14 17.6 7.6 24 3'/%3E%3C/svg%3E") center/20px no-repeat}
+.op-marca input:checked+span small{color:var(--tinta-2)}
+.incluso{font-size:.92rem;color:var(--tinta-2);margin-top:10px}
+.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1.5px solid var(--linha-forte);border-radius:5px;overflow:hidden;background:#fff}
+.dias button{min-height:58px;border:0;border-right:1px solid var(--linha);background:none;font:500 .78rem/1.2 var(--mono);padding:4px 0}
+.dias button:last-child{border-right:0}
+.dias button b{display:block;font:italic 800 1.22rem/1.15 var(--titulo)}
+.dias button:hover{background:var(--papel-2)}
+.dias button[aria-pressed=true]{background:var(--tinta);color:#fff}
+.dias button.fechado{color:var(--tinta-2);background:linear-gradient(to top right,transparent calc(50% - 1px),var(--vermelho) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),var(--papel-2)}
+.dias button.fechado[aria-pressed=true]{color:var(--tinta);outline:3px solid var(--vermelho-texto);outline-offset:-3px}
+.dias button:focus-visible{outline-offset:-3px;box-shadow:none}
+.quando-linha{display:grid;gap:14px;margin-top:14px}
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}
+.hora-op{min-height:48px;border:1.5px solid var(--linha-forte);border-radius:4px;background:#fff;font:600 1rem var(--mono);padding:0}
+.hora-op:hover:not(:disabled){border-color:var(--tinta);background:var(--papel-2)}
+.hora-op[aria-pressed=true]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.hora-op:disabled{color:#6B7382;background:var(--papel-2);border-color:var(--linha);text-decoration:line-through;cursor:not-allowed;font-weight:500}
+.legenda-horas{font-size:.88rem;color:var(--tinta-2);margin-top:8px}
+.recado-dia{padding:14px 16px;border:2px solid var(--vermelho-texto);border-radius:5px;font-weight:700}
+.recado-dia .btn{margin-top:10px}
+.barra-form{flex:none;display:flex;align-items:center;gap:12px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--linha-forte)}
+.barra-form .total{flex:1;min-width:0;line-height:1.15}
+.barra-form .total small{display:block;font-size:.82rem;font-weight:600;color:var(--tinta-2)}
+.barra-form .total b{font:700 1.34rem var(--mono);white-space:nowrap}
+.barra-form .total b.falta{font:600 1rem/1.2 var(--mono);white-space:normal;display:block}
+.barra-form .btn-acao{min-width:150px}
+.form-topo .btn{display:none}
+@container folha (max-width:619px){#f-portes .op>span{padding:8px;font-size:.94rem}}
+@container folha (min-width:620px){
+  .form-topo,.form-bloco{padding-left:22px;padding-right:22px}
+  .grade-campos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grade-carro{grid-template-columns:230px minmax(0,1fr);align-items:end}
+  .ops-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quando-linha{grid-template-columns:220px minmax(0,1fr)}
+  .cheio{grid-column:1/-1}
+}
+
+/* ---------- folhas largas (agenda, inundados, caixa, equipe) ---------- */
+.larga{flex:1;min-height:0;overflow:hidden auto;padding:14px 12px 28px;overscroll-behavior:contain}
+.larga:focus{outline:0}
+.vista-topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin-bottom:14px}
+.vista-topo h1{font:italic 800 1.5rem/1.1 var(--titulo);letter-spacing:-.02em}
+.vista-topo p{color:var(--tinta-2);font-size:.95rem;margin-top:3px}
+
+/* agenda: calendário de mesa */
+.calendario{position:relative;background:#fff;border:1px solid var(--linha-forte);border-radius:6px;padding-top:30px;box-shadow:0 2px 0 #fff,0 3px 0 var(--linha),0 5px 0 #fff,0 6px 0 var(--linha)}
+.calendario::before{content:"";position:absolute;left:12px;right:12px;top:-9px;height:30px;background:
+  radial-gradient(ellipse 4px 12px at 9px 14px,transparent 0 62%,var(--tinta) 64% 98%,transparent 100%) 0 0/30px 30px repeat-x,
+  radial-gradient(circle at 9px 24px,var(--mesa) 0 4px,transparent 4.6px) 0 0/30px 30px repeat-x}
+.semana{display:grid;grid-template-columns:50px minmax(0,1fr)}
+.horas-coluna{border-right:1px solid var(--linha-forte);--lin:48px}
+.horas-coluna .espaco{height:var(--cab)}
+.horas-coluna ol{display:grid;grid-auto-rows:var(--lin)}
+.horas-coluna li{font:600 .8rem/1 var(--mono);color:var(--tinta-2);text-align:right;padding:3px 5px 0 0}
+.semana{--cab:96px;--lin:48px}
+.dia{display:none;min-width:0;border-right:1px solid var(--linha-forte);position:relative}
+.dia.aberto{display:block}
+.dia:last-child{border-right:0}
+.dia-cab{height:var(--cab);padding:6px 10px;border-bottom:1px solid var(--linha-forte);position:relative;display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+.dia-num{position:relative;font:italic 800 2.1rem/1 var(--titulo);letter-spacing:-.03em;padding:4px 6px 0 2px}
+.dia-num small{display:block;font:italic 700 .86rem/1.1 var(--titulo);letter-spacing:0}
+.dia-hoje .dia-num svg{position:absolute;left:-9px;top:-5px;width:calc(100% + 16px);height:calc(100% + 12px);fill:none;stroke:var(--vermelho);stroke-width:2.6;stroke-linecap:round;pointer-events:none;overflow:visible}
+.dia-info{text-align:right;font:500 .8rem/1.3 var(--mono);color:var(--tinta-2);min-width:0;padding-top:4px}
+.dia-info .fita{font-size:.72rem;padding:3px 9px;margin-top:4px;white-space:nowrap}
+.dia-vagas{display:grid;grid-template-columns:repeat(var(--nv),minmax(0,1fr));position:absolute;left:0;right:0;top:calc(var(--cab) - 23px);font:600 .76rem/22px var(--mono);color:var(--tinta-2);text-align:center;pointer-events:none}
+.dia-grade{display:grid;grid-template-columns:repeat(var(--nv),minmax(0,1fr));grid-template-rows:repeat(var(--nl),var(--lin));position:relative}
+.livre{border:0;border-right:1px solid var(--linha);border-bottom:1px dotted var(--linha);background:none;padding:0;color:transparent;font:700 1.3rem/1 var(--mono);min-width:0}
+.livre:hover,.livre:focus-visible{background:var(--papel-2);color:var(--vermelho-texto)}
+.livre:focus-visible{outline-offset:-3px;box-shadow:none}
+.passado{border-right:1px solid var(--linha);border-bottom:1px dotted var(--linha);background:var(--papel-2)}
+.marcado{margin:1px 2px 2px 1px;border:1.5px solid var(--tinta);border-radius:3px;background:#fff;text-decoration:none;padding:4px 5px;overflow:hidden;min-width:0;line-height:1.2;font-size:.76rem;z-index:1}
+.marcado b{display:block;font:700 .84rem/1.2 var(--mono);white-space:nowrap}
+.marcado span{display:block;overflow:hidden;text-overflow:ellipsis}
+.marcado:hover{background:var(--papel-2)}
+.marcado:focus-visible{z-index:3}
+.marcado-em_servico{border-color:var(--vermelho);border-width:2.5px}
+.marcado-pronto{background:var(--tinta);color:#fff}
+.marcado-pronto:hover{background:#333947}
+.marcado-entregue{border-color:var(--linha-forte);color:var(--tinta-2);background:var(--papel-2)}
+.marcado .fita{font-size:.7rem;padding:2px 8px;margin:2px 0 0 -2px}
+.agora{position:absolute;left:0;right:0;height:0;border-top:2px solid var(--vermelho);z-index:0;pointer-events:none}
+.agora-marca{position:absolute;left:-7px;margin-top:-6px;width:9px;height:14px;background:var(--vermelho);transform:skewX(-24deg);z-index:2;pointer-events:none}
+.dia-riscado{background:linear-gradient(to top right,transparent calc(50% - 1.5px),var(--vermelho) calc(50% - 1.5px) calc(50% + 1.5px),transparent calc(50% + 1.5px)),linear-gradient(to bottom right,transparent calc(50% - 1.5px),var(--vermelho) calc(50% - 1.5px) calc(50% + 1.5px),transparent calc(50% + 1.5px)),var(--papel-2);min-height:calc(var(--cab) + var(--nl)*var(--lin))}
+.dia-riscado .dia-cab{border-bottom:0}
+.dia-riscado p{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border:2px solid var(--vermelho-texto);color:var(--vermelho-texto);padding:10px 14px;font:italic 800 1.05rem/1.2 var(--titulo);text-align:center;border-radius:4px}
+.dias-semana{margin-bottom:22px}
+.legenda{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-size:.88rem;color:var(--tinta-2)}
+.legenda span{display:inline-flex;align-items:center;gap:7px}
+.legenda i{width:20px;height:14px;border:1.5px solid var(--tinta);border-radius:2px;background:#fff}
+.legenda .l2{border-color:var(--vermelho);border-width:2.5px}.legenda .l3{background:var(--tinta)}.legenda .l4{border-color:var(--linha-forte);background:var(--papel-2)}
+
+/* inundados */
+.folha-agua{background:#fff;border:1px solid var(--linha-forte);margin-bottom:22px;position:relative}
+.agua-topo{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;padding:20px 16px 14px;border-bottom:1px solid var(--linha-forte)}
+.agua-topo h2{font:italic 800 1.3rem/1.15 var(--titulo)}
+.agua-topo p{font-size:.95rem;color:var(--tinta-2)}
+.agua-topo .carimbo{margin-left:auto;font-size:1.25rem}
+.agua-topo .placa{font-size:1.4rem;min-width:140px}
+.agua-corpo{display:grid;grid-template-columns:minmax(0,1fr)}
+.agua-corpo>div{padding:16px;min-width:0}
+.agua-corpo>div+div{border-top:1px solid var(--linha)}
+.agua-corpo h3{font:italic 800 1.06rem/1.2 var(--titulo);margin-bottom:10px}
+.regua{display:flex;gap:5px;flex-wrap:wrap}
+.regua li{flex:1 1 50px;max-width:92px;min-height:66px;border:1.5px solid var(--linha-forte);border-radius:4px;text-align:center;padding:6px 2px;font:500 .8rem/1.25 var(--mono);color:var(--tinta-2)}
+.regua b{display:block;font:italic 800 1.15rem/1.2 var(--titulo);color:var(--tinta)}
+.regua .foi{background:linear-gradient(to top right,transparent calc(50% - 1px),#F0A295 calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)) #fff}
+.regua .hoje{border:3px solid var(--tinta);background:#fff}
+.regua .prazo{background-color:var(--papel-2)}
+.regua em{display:block;font:700 .74rem/1.2 var(--titulo);color:var(--tinta)}
+.agua-dados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.agua-dados dt{font-size:.82rem;font-weight:600;color:var(--tinta-2)}
+.agua-dados dd{font:700 1.08rem/1.25 var(--mono)}
+.agua-dados .passou{color:var(--vermelho-texto)}
+.agua-passos li{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dotted var(--linha-forte);font-weight:600;font-size:.95rem;line-height:1.25}
+.agua-passos li:last-child{border:0}
+.agua-passos time{margin-left:auto;font:500 .86rem var(--mono);color:var(--tinta-2);white-space:nowrap}
+.mini-caixa{width:20px;height:20px;border:2px solid var(--linha-forte);border-radius:3px;flex:none}
+.feito .mini-caixa{border-color:var(--tinta);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 26' fill='none' stroke='%23E4452B' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 14c2.2 1.6 4.2 4.2 5.8 7.4C13 14 17.6 7.6 24 3'/%3E%3C/svg%3E") center/16px no-repeat}
+.agua-acoes{display:grid;gap:8px;margin-top:10px}
+.agua-lista a{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 4px;min-height:56px;border-bottom:1px solid var(--linha);text-decoration:none}
+.agua-lista a:hover{background:#fff}
+.agua-lista span:last-child{margin-left:auto;font:500 .9rem var(--mono)}
+.sub{font:italic 800 1.16rem/1.2 var(--titulo);margin:26px 0 8px}
+
+/* caixa: fita de recibo */
+.caixa-grade{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start}
+.recibo{background:#fff;padding:22px 18px 34px;font:500 .95rem/1.5 var(--mono);width:100%;max-width:400px;justify-self:center;filter:drop-shadow(0 1px 0 var(--linha-forte)) drop-shadow(0 2px 5px rgba(25,28,35,.16));--d:10px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/var(--d) 51% repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - var(--d)/2) no-repeat;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/var(--d) 51% repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - var(--d)/2) no-repeat}
+.recibo-topo{text-align:center;border-bottom:1.5px dashed var(--tinta);padding-bottom:12px;margin-bottom:10px}
+.recibo-topo img{width:66px;height:66px;border-radius:50%;margin:0 auto 8px}
+.recibo-topo strong{display:block;font:italic 800 1.2rem/1.2 var(--titulo)}
+.recibo-topo small{display:block;font-size:.82rem;line-height:1.4}
+.recibo table{width:100%;border-collapse:collapse}
+.recibo td,.recibo th{padding:3px 0;vertical-align:top;font-weight:500;text-align:left}
+.recibo td:last-child{text-align:right;white-space:nowrap;padding-left:8px}
+.recibo small{color:var(--tinta-2)}
+.recibo .corte td,.recibo .corte th{border-top:1.5px dashed var(--tinta);padding-top:8px}
+.recibo .totalzao td,.recibo .totalzao th{font-weight:700;font-size:1.28rem;padding-top:8px}
+.recibo .folga td,.recibo .folga th{padding-bottom:8px}
+.analise{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.quadro-papel{background:#fff;border:1px solid var(--linha-forte);padding:16px;min-width:0}
+.quadro-papel h2{font:italic 800 1.12rem/1.2 var(--titulo)}
+.grande{font:700 2rem/1.1 var(--mono);letter-spacing:-.03em;margin-top:4px}
+.numeros{display:flex;flex-wrap:wrap;gap:12px 34px}
+.numeros dt{font-size:.88rem;font-weight:600;color:var(--tinta-2)}
+.numeros dd{font:700 1.55rem/1.15 var(--mono);letter-spacing:-.02em}
+.barras{width:100%;border-collapse:collapse;margin-top:8px;table-layout:fixed}
+.barras th{font-weight:600;font-size:.93rem;text-align:left;width:38%;padding:8px 8px 8px 0;line-height:1.25;overflow-wrap:anywhere}
+.barras th small{display:block;font:500 .82rem var(--mono);color:var(--tinta-2)}
+.cheio .barras th{width:26%}
+.barras td{padding:8px 0}
+.barras td:last-child{width:104px;text-align:right;font:600 .95rem var(--mono);white-space:nowrap}
+.barras tr+tr th,.barras tr+tr td{border-top:1px solid var(--linha)}
+.barra{display:block;height:16px;min-width:2px;background:repeating-linear-gradient(114deg,var(--tinta) 0 8px,#fff 8px 11px)}
+.barra-hoje{background:repeating-linear-gradient(114deg,var(--vermelho) 0 8px,#fff 8px 11px)}
+.barra-zero{background:none;border-left:2px solid var(--linha-forte)}
+.troca{display:flex}
+.troca button{min-height:48px;padding:0 18px;border:2px solid var(--tinta);background:#fff;font-weight:700}
+.troca button:first-child{border-radius:5px 0 0 5px}
+.troca button:last-child{border-radius:0 5px 5px 0;border-left:0}
+.troca button[aria-pressed=true]{background:var(--tinta);color:#fff}
+
+/* clientes */
+.visitas a{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:2px 12px;padding:11px 4px;border-bottom:1px solid var(--linha);text-decoration:none;min-height:58px;align-items:center}
+.visitas a:hover{background:var(--papel)}
+.visitas time{font:600 .95rem var(--mono)}
+.visitas b{font-weight:700;line-height:1.25}
+.visitas small{display:block;font-size:.86rem;color:var(--tinta-2);font-weight:500}
+.visitas em{font:600 .95rem var(--mono);text-align:right}
+.visitas em small{font:500 .82rem var(--titulo)}
+.cliente-acoes{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 16px}
+.cliente-acoes .btn{flex:1 1 200px}
+
+/* equipe: crachás */
+.crachas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:26px 18px;padding-top:12px}
+.cracha{position:relative;background:#fff;border:1px solid var(--linha-forte);border-radius:10px;padding:34px 18px 14px;text-align:center}
+.cracha::before{content:"";position:absolute;left:50%;top:12px;width:46px;height:9px;margin-left:-23px;border:2px solid var(--linha-forte);border-radius:6px;background:var(--papel)}
+.cracha h2{font:italic 800 1.16rem/1.2 var(--titulo);overflow-wrap:anywhere}
+.cracha p{font:500 .88rem var(--mono);color:var(--tinta-2);overflow-wrap:anywhere;margin:4px 0 10px}
+.cracha .papel{display:inline-block;border:1.5px solid var(--tinta);border-radius:4px;padding:3px 10px;font-weight:700;font-size:.88rem}
+.cracha .papel-dono{background:var(--tinta);color:#fff}
+.cracha .btn{margin-top:10px}
+.form-equipe{background:#fff;border:1px solid var(--linha-forte);padding:18px 16px;margin-top:26px;max-width:820px;container:folha/inline-size}
+.form-equipe .btn-acao{margin-top:16px}
+
+/* ---------- avisos e diálogo ---------- */
+.avisos{position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:80;display:grid;gap:8px;justify-items:center;pointer-events:none}
+.aviso{pointer-events:auto;display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;max-width:460px;background:var(--tinta);color:#fff;border-radius:5px;padding:8px 8px 8px 16px;min-height:52px;font-weight:600;font-size:.96rem;box-shadow:0 6px 22px rgba(25,28,35,.28);animation:sobe .25s ease-out}
+.aviso span{flex:1 1 auto;padding:6px 8px 6px 0}
+.aviso button,.aviso a{min-height:44px;border:1.5px solid #fff;border-radius:4px;background:none;color:#fff;font-weight:700;padding:0 14px;text-decoration:none;display:inline-flex;align-items:center}
+.aviso button:hover,.aviso a:hover{background:#fff;color:var(--tinta)}
+.aviso :focus-visible{outline-color:#fff;box-shadow:none}
+.aviso-ficha{background:linear-gradient(180deg,rgba(255,255,255,.3),transparent 24% 80%,rgba(25,28,35,.06)),var(--fita);color:var(--tinta);clip-path:var(--serrilha);border-radius:0;padding:10px 18px 10px 22px}
+.aviso-ficha button,.aviso-ficha a{border-color:var(--tinta);color:var(--tinta)}
+.aviso-ficha button:hover,.aviso-ficha a:hover{background:var(--tinta);color:#fff}
+@keyframes sobe{from{transform:translateY(14px);opacity:0}}
+dialog{border:2px solid var(--tinta);border-radius:8px;padding:22px 20px 18px;width:min(460px,calc(100vw - 28px));color:var(--tinta);background:#fff}
+dialog::backdrop{background:rgba(25,28,35,.5)}
+dialog h2{font:italic 800 1.32rem/1.2 var(--titulo);text-wrap:balance}
+dialog p{margin:10px 0 18px;white-space:pre-line}
+.dialogo-botoes{display:grid;gap:8px}
+
+/* ---------- telas maiores ---------- */
+@media (min-width:860px){
+  body.ficha-aberta .topo{display:grid}
+  body.ficha-aberta .faixa{display:flex}
+  .faixa{padding:2px 18px}
+  .faixa button{display:inline-flex;align-items:center;min-height:32px;border:0;background:none;text-decoration:underline;text-underline-offset:3px;font-weight:700;font-size:.82rem;padding:0 8px;color:var(--tinta)}
+  .faixa button:hover{background:#fff}
+  .topo{padding:8px 18px 0}
+  .divisorias{margin:0 0 -1px;padding:4px 0 0;justify-content:flex-end}
+  .divisorias a{flex:0 0 auto;font-size:.96rem;padding:10px 15px 9px}
+  .busca kbd{display:block;position:absolute;right:11px;top:12px;border:1.5px solid var(--linha-forte);border-radius:4px;font:600 .9rem/1 var(--mono);padding:5px 9px;color:var(--tinta-2);background:var(--papel)}
+  .busca input:focus~kbd{display:none}
+  .dois{grid-template-columns:minmax(300px,348px) minmax(0,1fr)}
+  .fila{border-right:1px solid var(--linha-forte)}
+  .dois[data-detalhe=sim] .fila{display:flex}
+  .detalhe{display:flex;padding:20px 18px 14px 20px}
+  .volta{display:none}
+  .cartao[aria-current=true]{margin-right:-1px;box-shadow:inset 0 0 0 2px var(--tinta);z-index:3}
+  .cartao[aria-current=true]::after{content:"";position:absolute;right:-13px;top:50%;width:14px;height:26px;margin-top:-13px;background:var(--tinta);clip-path:polygon(0 0,100% 50%,0 100%)}
+  .fila-lista{margin-right:-14px;padding-right:13px;position:relative;z-index:2;scrollbar-width:thin}
+  .prancheta{border:1px solid var(--linha-forte);border-radius:14px}
+  .prancheta::before{content:"";position:absolute;left:50%;top:-13px;width:176px;height:30px;margin-left:-88px;background:var(--tinta);border-radius:9px 9px 4px 4px;z-index:5;pointer-events:none}
+  .prancheta::after{content:"";position:absolute;left:50%;top:-5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--mesa);z-index:6;pointer-events:none}
+  .rolagem{padding:26px 18px 18px;scrollbar-width:thin}
+  .barra-acoes{display:none}
+  .form-topo .btn{display:inline-flex}
+  .canhoto-acoes{display:grid;gap:8px}
+  .barra-form{border-radius:0 0 13px 13px;padding:10px 18px}
+  .avisos{left:386px;right:22px;bottom:30px;justify-items:start}
+  .larga{padding:18px 22px 34px}
+  .agua-topo{padding:20px 20px 14px}
+  .agua-corpo{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1.05fr)}
+  .agua-corpo>div{padding:18px 20px}
+  .agua-corpo>div+div{border-top:0;border-left:1px solid var(--linha)}
+  .caixa-grade{grid-template-columns:minmax(300px,370px) minmax(0,1fr);gap:28px}
+}
+@media (min-width:1180px){
+  /* agenda vira a folha da semana inteira */
+  .dias-semana{display:none}
+  .semana{grid-template-columns:50px repeat(6,minmax(0,1fr)) minmax(0,var(--dom,.46fr));--lin:30px;--cab:92px}
+  .horas-coluna{--lin:30px}
+  .dia{display:block}
+  .dia-cab{padding:6px 6px 6px 10px}
+  .dia-riscado p{writing-mode:vertical-rl;padding:14px 8px;transform:translate(-50%,-50%) rotate(180deg)}
+  .livre{font-size:1.05rem}
+}
+@media (min-width:1120px){
+  .topo{grid-template-columns:auto minmax(220px,1fr) auto auto;gap:14px;align-items:center;padding-top:9px}
+  .topo-logo img{width:58px;height:58px}
+  .busca{padding-bottom:9px}.topo-logo,.btn-pessoa{margin-bottom:9px}
+  .busca input{height:54px;font-size:1.2rem}
+  .busca .ic{top:17px}.busca kbd{top:14px}
+  .divisorias{grid-column:auto;align-self:end;overflow:visible}
+  .menu{right:18px;top:72px}
+  .analise{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .analise .cheio{grid-column:1/-1}
+}
+
+@media (max-width:859px){.busca-lista{left:-58px;right:-58px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ---------- impressão: uma folha A4 ---------- */
+#impressao{display:none}
+.imp{font:500 11pt/1.4 var(--titulo);color:#000;background:#fff}
+.imp-topo{display:flex;align-items:center;gap:14px;border-bottom:2.5px solid #000;padding-bottom:10px}
+.imp-topo img{width:64px;height:64px;border-radius:50%}
+.imp-topo strong{font:italic 800 17pt/1 var(--titulo);display:block}
+.imp-topo small{font:500 9pt/1.4 var(--mono);display:block;margin-top:4px}
+.imp-topo div:last-child{margin-left:auto;text-align:right;white-space:nowrap;font:600 9.5pt/1.5 var(--mono)}
+.imp-carro{display:flex;align-items:center;gap:20px;padding:14px 0}
+.imp-carro .placa{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.imp-carro h2{font:italic 800 16pt/1.15 var(--titulo)}
+.imp-carro .carimbo{margin-left:auto;-webkit-mask:none;mask:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.imp .campos{grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #000}
+.imp .campos dd{font-size:10.5pt}
+.imp h3{font:italic 800 12.5pt/1.2 var(--titulo);margin:14px 0 6px}
+.imp-duas{display:grid;grid-template-columns:1.25fr 1fr;gap:26px}
+.imp-passos li{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid #bbb;font-weight:600;font-size:10.5pt}
+.imp-passos time{margin-left:auto;font:500 9.5pt var(--mono)}
+.imp-passos .mini-caixa{border-color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.imp-obs{min-height:84px;border:1px solid #000;padding:8px 10px;font:500 10pt/1.5 var(--mono);white-space:pre-line}
+.imp-assina{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:44px;text-align:center;font-size:9.5pt}
+.imp-assina span{border-top:1px solid #000;padding-top:5px}
+.imp .recibo{filter:none;-webkit-mask:none;mask:none;max-width:88mm;margin:0 auto;border:1px dashed #000;padding:14px}
+@page{size:A4;margin:12mm}
+@media print{
+  html,body{background:#fff!important;height:auto!important;overflow:visible!important}
+  body>*:not(#impressao){display:none!important}
+  #impressao{display:block!important}
+  .imp{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-balao" viewBox="0 0 24 24"><path d="M20 11.5a7.8 7.8 0 0 1-11.6 6.8L4 19.8l1.5-4.2A7.8 7.8 0 1 1 20 11.5Z"/><path d="M9 10h6M9 13h4"/></symbol>
+  <symbol id="i-imprimir" viewBox="0 0 24 24"><path d="M7 8V3.5h10V8M7 17H4V8h16v9h-3"/><path d="M7 13.5h10v7H7z"/></symbol>
+  <symbol id="i-lapis" viewBox="0 0 24 24"><path d="m4 20 1-4.5L16 4.5l3.5 3.5L8.5 19 4 20Z"/></symbol>
+  <symbol id="i-volta" viewBox="0 0 24 24"><path d="M14.5 5 7.5 12l7 7"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-sair" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></symbol>
+</svg>
+<a class="pular" href="#principal" data-acao="pular">Pular para o conteúdo</a>
+
+<!-- ENTRADA -->
+<div class="entrada" id="entrada" hidden>
+  <main class="entrada-prancheta">
+    <div class="entrada-clipe"><img src="../comum/logo-instagram.jpg" alt="Logo da Auto Limpo" width="124" height="124"></div>
+    <div class="entrada-folha">
+      <h1 id="entrada-titulo">Pega a prancheta</h1>
+      <p class="entrada-sub" id="entrada-sub">Entre para ver a fila do dia da Auto Limpo.</p>
+      <form id="form-login" novalidate>
+        <label class="linha-campo"><span>E-mail</span><input type="email" name="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required></label>
+        <label class="linha-campo"><span>Senha</span><input type="password" name="senha" autocomplete="current-password" required></label>
+        <div class="entrada-opcoes">
+          <label class="marca"><input type="checkbox" name="lembrar"> Lembrar de mim</label>
+          <button type="button" class="btn btn-linha" data-acao="esqueci">Esqueci a senha</button>
+        </div>
+        <p class="erro-form" id="login-erro" role="alert" hidden></p>
+        <p class="aviso-form" id="login-aviso" role="status" hidden></p>
+        <button class="btn btn-acao larg" id="login-botao" type="submit">Entrar</button>
+        <button type="button" class="btn btn-linha larg" id="primeiro-acesso" data-acao="primeiro-acesso" hidden>Primeiro acesso: criar minha senha</button>
+      </form>
+      <div class="demo-acessos" id="demo-acessos" hidden>
+        <p>Demonstração: toque em uma das etiquetas para preencher. A senha das duas é <b class="mono">demo1234</b>.</p>
+        <div>
+          <button type="button" class="acesso-fita" data-acao="preencher" data-email="dono@demo.com">Dono<span>dono@demo.com</span></button>
+          <button type="button" class="acesso-fita" data-acao="preencher" data-email="funcionario@demo.com">Funcionário<span>funcionario@demo.com</span></button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <p class="entrada-rodape">
+    <a href="../landing-page/">Página do cliente</a> <a href="../whatsapp/">Atendimento automático</a><br>
+    Protótipo de demonstração criado pela <b>AVO Soluções Digitais</b>.
+  </p>
+</div>
+
+<!-- SISTEMA -->
+<div class="app" id="app" hidden>
+  <div class="faixa" id="faixa" hidden>
+    <p><b>Demonstração.</b> Os dados ficam só neste navegador. Na versão final, a equipe inteira vê a mesma fila, com login. Criado pela AVO Soluções Digitais.</p>
+    <button type="button" data-acao="exemplo">Carregar dados de exemplo</button>
+    <button type="button" data-acao="limpar">Limpar dados</button>
+  </div>
+  <header class="topo">
+    <a class="topo-logo" href="#/fila" aria-label="Auto Limpo: voltar para a fila do dia"><img src="../comum/logo-instagram.jpg" alt="" width="58" height="58"></a>
+    <div class="busca" role="search">
+      <svg class="ic" aria-hidden="true"><use href="#i-lupa"/></svg>
+      <label class="so-leitor" for="busca">Buscar por placa ou nome</label>
+      <input id="busca" type="search" placeholder="Placa ou nome" autocomplete="off" autocapitalize="none" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="busca-lista" aria-autocomplete="list">
+      <kbd aria-hidden="true">/</kbd>
+      <div class="busca-lista" id="busca-lista" role="listbox" aria-label="Resultados da busca" hidden></div>
+    </div>
+    <button type="button" class="btn-pessoa" id="btn-pessoa" data-acao="menu" aria-expanded="false" aria-controls="menu"></button>
+    <nav class="divisorias" id="divisorias" aria-label="Divisórias do sistema"></nav>
+    <div class="menu" id="menu" hidden></div>
+  </header>
+  <main class="pasta" id="principal" tabindex="-1"></main>
+</div>
+
+<div class="avisos" id="avisos" aria-live="polite"></div>
+<dialog id="dialogo" aria-labelledby="dialogo-titulo"></dialog>
+<div id="impressao"></div>
+
+<script src="../comum/config.js"></script>
+<script src="../comum/dados.js"></script>
+<script>
+(() => {
+'use strict';
+const C = window.CONFIG_LOJA, D = window.Dados, U = D.util, LOGO = '../comum/logo-instagram.jpg';
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = v => (Math.round((+v || 0) * 100) / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const brl = v => 'R$ ' + num(v);
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const ic = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const largo = window.matchMedia('(min-width:860px)');
+
+/* ---------------- datas (Porto Alegre, UTC-3) ---------------- */
+const DIA = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+const DC = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+const MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const hoje = () => U.hojeISO();
+const dm = iso => iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) : '';
+const ds = iso => DC[U.diaSemana(iso)];
+const curto = iso => ds(iso) + ' ' + dm(iso);
+const longo = iso => DIA[U.diaSemana(iso)] + ', ' + dm(iso);
+const falado = iso => iso === hoje() ? 'hoje' : iso === U.somaDias(hoje(), 1) ? 'amanhã' : iso === U.somaDias(hoje(), -1) ? 'ontem' : longo(iso);
+const poa = em => { const t = new Date(em).getTime(); return isNaN(t) ? null : new Date(t - 3 * 3600e3).toISOString(); };
+const dataDe = em => { const p = poa(em); return p ? p.slice(0, 10) : ''; };
+const horaDe = em => { const p = poa(em); return p ? p.slice(11, 16) : ''; };
+const isoEm = (data, hora) => new Date(data + 'T' + hora + ':00-03:00').toISOString();
+const difDias = (a, b) => Math.round((new Date(b + 'T12:00:00Z') - new Date(a + 'T12:00:00Z')) / 864e5);
+const segundaDe = iso => U.somaDias(iso, -((U.diaSemana(iso) + 6) % 7));
+const proximoAberto = iso => { let d = iso, n = 0; while (!U.expediente(d) && n++ < 30) d = U.somaDias(d, 1); return d; };
+const motivoFechado = iso => { const f = U.feriado(iso); return f ? `${dm(iso)} é feriado (${f})` : U.diaSemana(iso) === 0 ? 'Domingo' : DIA[U.diaSemana(iso)]; };
+function fmtDur(min) {
+  min = Math.max(0, Math.round(min));
+  if (min >= 1440) { const d = Math.floor(min / 1440), h = Math.floor((min % 1440) / 60); return d + (d > 1 ? ' dias' : ' dia') + (h ? ' ' + h + 'h' : ''); }
+  if (min < 60) return min + ' min';
+  return Math.floor(min / 60) + 'h' + (min % 60 ? U.pad(min % 60) : '');
+}
+
+/* ---------------- estado ---------------- */
+const E = { usuario: null, lista: [], carregou: false, vistos: {}, minhas: {}, novas: {}, rota: { nome: 'fila', arg: null }, vista: null,
+  dia: hoje(), semana: segundaDe(hoje()), diaAgenda: hoje(), diaCaixa: hoje(), periodo: 'semana', membros: null, form: null, rascunho: null,
+  filtroClientes: '', semeando: false, segurar: 0, timer: null, carimbar: null, riscar: null, parar: null, hojeVisto: hoje(), entregues: true };
+const NOMES = { agendado: 'Agendado', em_servico: 'Em serviço', pronto: 'Pronto', entregue: 'Entregue', cancelado: 'Cancelado' };
+const HIST = { agendado: 'Agendado', em_servico: 'Entrou em serviço', pronto: 'Ficou pronto', entregue: 'Entregue ao cliente', cancelado: 'Cancelado' };
+const ORIGEM = { site: 'Site', whatsapp: 'WhatsApp', balcao: 'Balcão' };
+const ehDono = () => !!E.usuario && E.usuario.papel === 'dono';
+const achar = id => E.lista.find(a => a.id === id) || null;
+const servicoDe = a => U.servico(a.servico.tipo) || { nome: 'Serviço', curto: 'serviço', passos: [], preco: {}, entrega: '' };
+const ehAgua = a => a.servico.tipo === 'enchente';
+const ehPrioridade = a => !!servicoDe(a).prioridade;
+const placaTxt = a => a.carro.placa || '';
+const nomeForma = id => { const p = C.pagamentos.find(x => x.id === id); return p ? p.nome : 'Sem forma anotada'; };
+const primeiroNome = a => (a.cliente.nome || '').split(' ')[0] || 'tudo bem';
+const vagaNome = n => n ? (C.boxes[n - 1] || C.rotuloBox + ' ' + n) : 'Sem vaga';
+const nomesExtras = a => (a.servico.extras || []).map(x => (U.extra(x) || { nome: x }).nome);
+const temZap = a => U.soDigitos(a.cliente.telefone).length >= 10;
+
+/* ---------------- contas de cada ficha ---------------- */
+function progresso(a) {
+  const ps = servicoDe(a).passos || [], m = a.passos || {}, n = ps.filter(p => m[p]).length;
+  const fechada = a.status === 'pronto' || a.status === 'entregue';
+  return { passos: ps, m, n, total: ps.length, fechada, semAnotar: fechada && n === 0 };
+}
+function tempoServico(a) {
+  const h = a.historicoStatus || [], ent = h.find(x => x.status === 'em_servico');
+  if (!ent || a.status === 'agendado') return null;
+  const ini = new Date(ent.em);
+  if (isNaN(ini)) return null;
+  let fim = new Date();
+  if (a.status !== 'em_servico') {
+    const p = h.filter(x => x.status === 'pronto' || x.status === 'entregue' || x.status === 'cancelado');
+    const pr = p.filter(x => x.status === 'pronto').pop() || p.pop();
+    if (pr) fim = new Date(pr.em);
+  }
+  return { ini, fim, min: Math.max(0, (fim - ini) / 6e4), aberto: a.status === 'em_servico' };
+}
+/* Carro inundado: dia 1 é o dia em que entrou. O prazo (ex.: 2 a 3 dias) vem do config e pula domingo e feriado. */
+function agua(a) {
+  const t = tempoServico(a), entrada = t ? dataDe(t.ini) : a.data;
+  const r = /(\d+)\s*a\s*(\d+)\s*dias/.exec(servicoDe(a).entrega || '') || [0, 2, 3];
+  const min = proximoAberto(U.somaDias(entrada, +r[1])), max = proximoAberto(U.somaDias(entrada, +r[2]));
+  const naCasa = a.status === 'em_servico', ref = t && !t.aberto ? dataDe(t.fim) : hoje();
+  const m = a.passos || {}, chave = re => Object.keys(m).find(k => re.test(k));
+  const kIni = chave(/extra[cç][aã]o/i), kFim = chave(/secagem/i);
+  const sIni = kIni && m[kIni] ? new Date(m[kIni]) : null, sFim = kFim ? new Date(m[kFim]) : (naCasa ? new Date() : (t ? t.fim : null));
+  return { entrada, min, max, naCasa, dia: Math.max(1, difDias(entrada, ref) + 1), atraso: naCasa && hoje() > max ? difDias(max, hoje()) : 0,
+    venceHoje: naCasa && hoje() === max, secagem: sIni && sFim ? { min: (sFim - sIni) / 6e4, pronta: !!kFim } : null };
+}
+/* Dia em que o valor entra no caixa: o da entrega; se ainda não entregou, o dia marcado na ficha. */
+function dataCaixa(a) {
+  if (a.status === 'entregue') { const e = (a.historicoStatus || []).filter(x => x.status === 'entregue').pop(); if (e && dataDe(e.em)) return dataDe(e.em); }
+  return a.data;
+}
+const chaveCarro = a => a.carro.placa ? a.carro.placa.replace('-', '') : a.cliente.telefone ? 'tel' + a.cliente.telefone : 'nome-' + norm(a.cliente.nome);
+function carros() {
+  const m = new Map();
+  E.lista.forEach(a => {
+    const k = chaveCarro(a);
+    if (!m.has(k)) m.set(k, { chave: k, fichas: [] });
+    m.get(k).fichas.push(a);
+  });
+  const l = Array.from(m.values());
+  l.forEach(c => {
+    const u = c.fichas[c.fichas.length - 1];
+    Object.assign(c, { placa: u.carro.placa, modelo: u.carro.modelo, porte: u.carro.porte, nome: u.cliente.nome, telefone: u.cliente.telefone });
+    const f = c.fichas.filter(a => a.status === 'entregue');
+    c.visitas = f.length; c.ultima = f.length ? f[f.length - 1].data : null;
+    c.gasto = f.reduce((s, a) => s + a.servico.valorTotal, 0);
+    c.proxima = c.fichas.find(a => a.status === 'agendado' && a.data >= hoje()) || null;
+  });
+  return l.sort((x, y) => norm(x.nome).localeCompare(norm(y.nome)));
+}
+
+/* ---------------- mensagens prontas ---------------- */
+function mensagem(a) {
+  if (ehAgua(a) && a.status === 'em_servico') return mensagemAgua(a);
+  const carro = (a.carro.modelo || 'carro') + (a.carro.placa ? ` (${a.carro.placa})` : ''), sv = servicoDe(a).nome;
+  const oi = `Oi, ${primeiroNome(a)}! Aqui é da ${C.nome}.`;
+  const ex = U.expediente(a.data), t = tempoServico(a);
+  if (a.status === 'agendado') return `${oi} Seu horário está marcado: ${sv} do ${carro}, ${falado(a.data)}, às ${a.hora}. Endereço: ${C.endereco}. Se precisar mudar, é só responder aqui.`;
+  if (a.status === 'em_servico') {
+    const fimP = t ? t.ini.getTime() + a.duracaoMin * 6e4 : 0, prev = fimP > Date.now() ? horaDe(fimP) : '';
+    return `${oi} O ${carro} já está na vaga para a ${sv}.${prev ? ` A previsão é ficar pronto por volta das ${prev}.` : ' Estamos nos últimos detalhes.'} Avisamos assim que terminar.`;
+  }
+  if (a.status === 'pronto') { const h = U.expediente(hoje()); return `${oi} O ${carro} está pronto! Valor: ${brl(a.servico.valorTotal)}${a.pagamento.pago ? ' (já pago)' : ''}. ${h && U.agoraMin() < U.hm2min(h.fecha) ? `Pode buscar hoje até as ${h.fecha.replace(':00', 'h')}.` : `Atendemos de ${C.horario.resumo.toLowerCase()}.`}`; }
+  if (a.status === 'entregue') return `${oi} Obrigado por trazer o ${carro}. Ficou do jeito que você queria? Se puder, conta pra gente na avaliação do Google. Até a próxima!`;
+  return `${oi} O horário do ${carro}, ${falado(a.data)}${ex ? ' às ' + a.hora : ''}, foi cancelado. Quer marcar outro dia? É só responder aqui.`;
+}
+function mensagemAgua(a) {
+  const g = agua(a), p = progresso(a), carro = (a.carro.modelo || 'carro') + (a.carro.placa ? ` (${a.carro.placa})` : '');
+  const lig = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1] : l[0];
+  const feitos = p.passos.filter(x => p.m[x]).map(x => x.toLowerCase()), falta = p.passos.filter(x => !p.m[x]).map(x => x.toLowerCase());
+  let s = `Oi, ${primeiroNome(a)}! Aqui é da ${C.nome}, com notícias do ${carro}. Hoje é o ${g.dia}º dia do carro aqui com a gente.\n`;
+  if (feitos.length) s += `Já fizemos: ${lig(feitos)}.\n`;
+  if (falta.length) s += `Falta: ${lig(falta)}.\n`;
+  s += g.atraso ? 'A secagem está levando mais tempo do que o previsto e preferimos não entregar o carro úmido. Assim que firmar a data, avisamos.' : `Previsão de entrega: ${g.min === g.max || hoje() >= g.min ? longo(g.max) : longo(g.min) + ' ou ' + longo(g.max)}.`;
+  return s + ' Qualquer dúvida, é só chamar.';
+}
+const linkZap = (a, msg) => U.linkWhats(a.cliente.telefone, msg || mensagem(a));
+
+/* ---------------- peças de HTML ---------------- */
+const placaHTML = (p, cl) => `<span class="placa ${cl || ''} ${p ? '' : 'placa-vazia'}"><span>${esc(p || 'sem placa')}</span></span>`;
+function rodo(a, grande, novo) {
+  const p = progresso(a);
+  const txt = p.semAnotar ? 'Passos concluídos' : `${p.n} de ${p.total} passos feitos`;
+  return `<span class="rodo ${grande ? 'rodo-g' : ''} ${a.status === 'entregue' ? 'fim' : ''}" role="img" aria-label="${txt}">${p.passos.map((x, i) => { const on = p.semAnotar || i < p.n; return `<i class="${on ? 'on' : ''} ${novo && on && i === p.n - 1 ? 'novo' : ''}"></i>`; }).join('')}</span>`;
+}
+const VISTO = '<svg viewBox="0 0 46 42" aria-hidden="true"><path d="M7 25c3 2 5.600 5 7.600 9C19 23 27 12 41 5"/></svg>';
+function carimbo(a, extra) {
+  const u = (a.historicoStatus || []).filter(x => x.status === a.status).pop();
+  const q = u && poa(u.em) ? dm(dataDe(u.em)) + ' ' + horaDe(u.em) : '';
+  const bate = E.carimbar === a.id ? 'bate' : '';
+  return `<span class="carimbo carimbo-${a.status} ${bate}"><b>${NOMES[a.status]}</b>${q && !extra ? `<small>${q}</small>` : ''}</span>`;
+}
+
+/* ---------------- avisos e diálogo ---------------- */
+function avisar(texto, o) {
+  o = o || {};
+  const el = document.createElement('div');
+  el.className = 'aviso ' + (o.ficha ? 'aviso-ficha' : '');
+  el.innerHTML = `<span>${esc(texto)}</span>`;
+  let t;
+  const fechar = () => { clearTimeout(t); el.remove(); };
+  if (o.rotulo) { const b = document.createElement('button'); b.type = 'button'; b.textContent = o.rotulo; b.onclick = () => { fechar(); o.fn(); }; el.appendChild(b); }
+  const cx = $('#avisos');
+  if (!o.ficha) $$('.aviso:not(.aviso-ficha)', cx).forEach(x => x.remove());
+  while (cx.children.length > 2) cx.firstChild.remove();
+  cx.appendChild(el);
+  t = setTimeout(fechar, o.tempo || (o.rotulo ? 7000 : 4500));
+}
+const falhou = e => avisar(e && e.message ? e.message : 'Não deu certo. Tente de novo.', { tempo: 7000 });
+function perguntar(titulo, texto, botoes) {
+  return new Promise(res => {
+    const d = $('#dialogo');
+    d.innerHTML = `<h2 id="dialogo-titulo">${esc(titulo)}</h2>${texto ? `<p>${esc(texto)}</p>` : '<p></p>'}<div class="dialogo-botoes">${botoes.map((b, i) => `<button type="button" class="btn ${b.classe || ''}" value="${i}">${esc(b.rotulo)}</button>`).join('')}</div>`;
+    d.onclose = null;
+    $$('button', d).forEach(b => b.onclick = () => { d.onclose = null; d.close(); res(botoes[+b.value].valor); });
+    d.oncancel = d.onclose = () => res(null);
+    d.showModal();
+  });
+}
+
+/* ---------------- gravação (uma por vez, para dois toques seguidos não se atropelarem) ---------------- */
+let fila = Promise.resolve();
+function gravar(fn) { const p = fila.then(fn); fila = p.catch(() => {}); return p; }
+async function mudarStatus(a, st, campos) {
+  const antes = a.status;
+  try {
+    E.carimbar = a.id;
+    await gravar(() => D.atualizarAgendamento(a.id, Object.assign({ status: st }, campos || {})));
+    avisar(`${placaTxt(a) || a.carro.modelo}: ${NOMES[st].toLowerCase()}.`, { rotulo: 'Desfazer', fn: () => gravar(() => D.atualizarStatus(a.id, antes)).catch(falhou) });
+  } catch (e) { E.carimbar = null; falhou(e); pintarTudo(); }
+}
+async function avancar(a) {
+  if (a.status === 'agendado') return mudarStatus(a, 'em_servico');
+  if (a.status === 'em_servico') {
+    const p = progresso(a), falta = p.passos.filter(x => !p.m[x]);
+    if (falta.length) {
+      const r = await perguntar(falta.length === 1 ? 'Falta 1 passo sem visto' : `Faltam ${falta.length} passos sem visto`, falta.join('\n'), [
+        { rotulo: 'Dar visto em tudo e marcar pronto', valor: 'tudo', classe: 'btn-grafite' },
+        { rotulo: 'Marcar pronto sem esses vistos', valor: 'sem' },
+        { rotulo: 'Voltar para o passo a passo', valor: null, classe: 'btn-linha' }]);
+      if (!r) return;
+      if (r === 'tudo') { const ps = Object.assign({}, a.passos), em = new Date().toISOString(); falta.forEach(x => ps[x] = em); return mudarStatus(a, 'pronto', { passos: ps }); }
+    }
+    return mudarStatus(a, 'pronto');
+  }
+  if (a.status === 'pronto') {
+    if (!a.pagamento.pago) {
+      const r = await perguntar('Este carro ainda não está pago', `Total: ${brl(a.servico.valorTotal)}`, [
+        ...C.pagamentos.map(p => ({ rotulo: `Recebi em ${p.nome.toLowerCase()} e entreguei`, valor: p.id, classe: p.id === a.pagamento.forma ? 'btn-grafite' : '' })),
+        { rotulo: 'Entregar e cobrar depois', valor: 'depois', classe: 'btn-linha' }, { rotulo: 'Voltar', valor: null, classe: 'btn-linha' }]);
+      if (!r) return;
+      return mudarStatus(a, 'entregue', r === 'depois' ? {} : { pagamento: { forma: r, pago: true } });
+    }
+    return mudarStatus(a, 'entregue');
+  }
+}
+const ACAO_PRINCIPAL = { agendado: 'Começar serviço', em_servico: 'Marcar como pronto', pronto: 'Entregar carro' };
+const VOLTAR_PARA = { em_servico: 'agendado', pronto: 'em_servico', entregue: 'pronto', cancelado: 'agendado' };
+
+/* ---------------- rota (divisórias pelo endereço) ---------------- */
+const ABAS = [['fila', 'Fila'], ['agenda', 'Agenda'], ['inundados', 'Inundados'], ['clientes', 'Clientes'], ['caixa', 'Caixa', 1], ['equipe', 'Equipe', 1]];
+const SO_DONO = ['caixa', 'equipe'];
+const ir = h => { if (location.hash === h) aplicarRota(); else location.hash = h; };
+function aplicarRota() {
+  if (!E.usuario) return;
+  const p = (location.hash || '#/fila').replace(/^#\/?/, '').split('/');
+  let nome = p[0] || 'fila';
+  const arg = p[1] ? decodeURIComponent(p[1]) : null;
+  if (SO_DONO.includes(nome) && !ehDono()) {
+    avisar('Essa divisória é só do dono.');
+    history.replaceState(null, '', '#/fila'); nome = 'fila';
+  }
+  if (!['fila', 'ficha', 'nova', 'editar', 'agenda', 'inundados', 'clientes', 'caixa', 'equipe'].includes(nome)) { history.replaceState(null, '', '#/fila'); nome = 'fila'; }
+  const mudou = E.rota.nome !== nome || E.rota.arg !== arg;
+  E.rota = { nome, arg };
+  if (nome === 'ficha' && arg) {
+    delete E.novas[arg];
+    const a = achar(arg);
+    if (a && !idsDoDia(E.dia).includes(arg)) E.dia = idsDoDia(hoje()).includes(arg) ? hoje() : a.data;
+  }
+  if (nome === 'nova' || nome === 'editar') { if (mudou || !E.form) E.form = null; } else E.form = null;
+  if (nome === 'equipe') carregarEquipe();
+  fecharMenu(); fecharBusca();
+  pintarTudo(true);
+  if (mudou) {
+    $$('.rolagem,.larga').forEach(x => x.scrollTop = 0);
+    const sel = largo.matches && $('#fila-lista [aria-current=true]'); if (sel) sel.scrollIntoView({ block: 'nearest' });
+    const alvo = nome === 'ficha' || nome === 'clientes' && arg ? $('#detalhe h1') : null;
+    if (alvo && !largo.matches) alvo.focus({ preventScroll: true });
+  }
+}
+
+/* ---------------- pintura ---------------- */
+function pintar(el, html) {
+  if (!el) return;
+  const at = document.activeElement, ch = at && el.contains(at) ? at.getAttribute('data-foco') : null;
+  el.innerHTML = html;
+  if (ch) { const n = el.querySelector(`[data-foco="${CSS.escape(ch)}"]`); if (n) n.focus({ preventScroll: true }); }
+}
+let espera = null;
+function pedirPintura() {
+  if (E.semeando) return;
+  const d = E.segurar - Date.now();
+  if (d > 0) { clearTimeout(espera); espera = setTimeout(() => pintarTudo(), d); return; }
+  pintarTudo();
+}
+function pintarTudo(forcar) {
+  if (!E.usuario) return;
+  pintarDivisorias();
+  const n = E.rota.nome, v = ['fila', 'ficha', 'nova', 'editar'].includes(n) ? 'fila' : n, main = $('#principal');
+  if (E.vista !== v) {
+    E.vista = v; main.dataset.vista = v;
+    if (v === 'fila' || v === 'clientes') main.innerHTML = `<div class="dois" id="dois"><section class="fila" aria-label="${v === 'fila' ? 'Fila do dia' : 'Lista de clientes'}"><div class="fila-topo" id="fila-topo"></div><div class="fila-lista" id="fila-lista"></div>${v === 'fila' ? `<div class="fila-rodape"><a class="btn btn-acao larg" href="#/nova" data-acao="nova">${ic('mais')} Nova ficha</a></div>` : ''}</section><section class="detalhe" aria-label="Ficha"><div id="detalhe" style="display:contents"></div></section></div>`;
+    else main.innerHTML = '<div class="larga" id="larga"></div>';
+    forcar = true;
+  }
+  if (v === 'fila') { pintarFila(); pintarDetalhe(forcar); }
+  else if (v === 'clientes') pintarClientes(forcar);
+  else {
+    const el = $('#larga'), at = document.activeElement;
+    if (!forcar && at && el.contains(at) && /TEXTAREA|INPUT|SELECT/.test(at.tagName)) return;
+    const rola = el.scrollTop;
+    pintar(el, v === 'agenda' ? htmlAgenda() : v === 'inundados' ? htmlInundados() : v === 'caixa' ? htmlCaixa() : htmlEquipe());
+    el.scrollTop = rola;
+  }
+  document.body.classList.toggle('ficha-aberta', ['ficha', 'nova', 'editar'].includes(n) || (n === 'clientes' && !!E.rota.arg));
+  const t = { fila: 'Fila do dia', ficha: 'Ficha', nova: 'Nova ficha', editar: 'Editar ficha', agenda: 'Agenda', inundados: 'Inundados', clientes: 'Clientes', caixa: 'Caixa', equipe: 'Equipe' };
+  document.title = t[n] + ' · Auto Limpo';
+}
+function pintarDivisorias() {
+  const n = E.rota.nome, at = ['ficha', 'nova', 'editar'].includes(n) ? 'fila' : n;
+  const ag = E.lista.filter(a => ehAgua(a) && a.status === 'em_servico'), atr = ag.some(a => agua(a).atraso);
+  pintar($('#divisorias'), ABAS.filter(x => !x[2] || ehDono()).map(([id, r]) =>
+    `<a href="#/${id}" data-foco="aba-${id}" ${at === id ? 'aria-current="page"' : ''}>${r}${id === 'inundados' && ag.length ? `<span class="conta ${atr ? 'conta-atraso' : ''}" aria-label="${ag.length} na loja${atr ? ', com atraso' : ''}">${ag.length}</span>` : ''}</a>`).join(''));
+  const a = $('#divisorias [aria-current]'), nav = $('#divisorias');
+  if (a && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - 60;
+}
+
+/* ---------------- FILA ---------------- */
+function grupos(dia) {
+  const h = hoje(), g = { prioridade: [], vaga: [], chegando: [], prontos: [], entregues: [], cancelados: [], abertas: [] };
+  E.lista.forEach(a => {
+    const s = a.status, pri = ehPrioridade(a);
+    if (dia === h) {
+      if (s === 'em_servico') (pri ? g.prioridade : g.vaga).push(a);
+      else if (s === 'pronto') g.prontos.push(a);
+      else if (s === 'agendado') { if (a.data === h) (pri ? g.prioridade : g.chegando).push(a); else if (a.data < h) g.abertas.push(a); }
+      else if (s === 'entregue') { if (dataCaixa(a) === h) g.entregues.push(a); }
+      else if (a.data === h) g.cancelados.push(a);
+    } else if (a.data === dia) {
+      if (pri && (s === 'agendado' || s === 'em_servico')) g.prioridade.push(a);
+      else g[{ em_servico: 'vaga', agendado: 'chegando', pronto: 'prontos', entregue: 'entregues', cancelado: 'cancelados' }[s]].push(a);
+    }
+  });
+  const peso = a => ehPrioridade(a) ? 0 : 1;
+  g.prontos.sort((x, y) => peso(x) - peso(y));
+  return g;
+}
+const ORDEM = [['prioridade', 'Prioridade: carro inundado'], ['vaga', 'Na vaga agora'], ['chegando', 'Chegando'], ['prontos', 'Prontos para entregar'], ['entregues', 'Entregues'], ['cancelados', 'Cancelados'], ['abertas', 'De outros dias, sem baixa']];
+const idsDoDia = dia => { const g = grupos(dia); return ORDEM.flatMap(([k]) => g[k].map(a => a.id)); };
+function idAberto() {
+  if (E.rota.nome === 'ficha') return E.rota.arg;
+  if (E.rota.nome === 'editar') return E.rota.arg;
+  if (E.rota.nome === 'nova' || !largo.matches) return null;
+  return idsDoDia(E.dia)[0] || null;
+}
+function cartao(a, sel) {
+  const p = progresso(a), g = ehAgua(a) && a.status === 'em_servico' ? agua(a) : null;
+  const t = a.status === 'em_servico' ? tempoServico(a) : null, fora = t && !g && t.min > a.duracaoMin + 5;
+  const apag = a.status === 'entregue' || a.status === 'cancelado';
+  const fitas = (ehPrioridade(a) && !apag ? '<span class="fita">PRIORIDADE</span>' : '') + (E.novas[a.id] ? '<span class="fita">NOVA</span>' : '');
+  const dir = g ? `dia ${g.dia}` : a.data !== E.dia ? dm(a.data) : a.hora;
+  const baixo = a.status === 'cancelado' ? 'cancelado' : g && a.data < hoje() ? (g.secagem && !g.secagem.pronta ? 'secando' : 'na loja') : vagaNome(a.box);
+  const pe = a.status === 'em_servico' ? `<span class="cartao-passos">${rodo(a)}<span>${p.n}/${p.total}${g ? (g.atraso ? ` · atrasado ${g.atraso}d` : '') : fora ? ' · passou do previsto' : ''}</span></span>`
+    : a.status === 'pronto' ? `<span class="cartao-passos">${rodo(a)}<span>${a.pagamento.pago ? 'pago' : 'a receber ' + num(a.servico.valorTotal)}</span></span>`
+    : a.status === 'agendado' ? `<span class="cartao-passos">${rodo(a)}<span>${fmtDur(a.duracaoMin)}</span></span>` : '';
+  return `<li><a class="cartao ${apag ? 'cartao-apagado' : ''} ${fitas ? 'com-fita' : ''}" href="#/ficha/${esc(a.id)}" data-foco="c-${esc(a.id)}" ${sel === a.id ? 'aria-current="true"' : ''}>
+    ${fitas ? `<span class="cartao-fitas">${fitas}</span>` : ''}${placaHTML(a.carro.placa)}
+    <span class="cartao-modelo">${esc(a.carro.modelo || a.cliente.nome)}</span><span class="cartao-hora">${dir}</span>
+    <span class="cartao-servico">${esc(servicoDe(a).nome)}${a.servico.extras.length ? ' +' + a.servico.extras.length : ''}</span><span class="cartao-vaga">${baixo}</span>${pe}</a></li>`;
+}
+function pintarFila() {
+  const g = grupos(E.dia), h = hoje(), ehHoje = E.dia === h, sel = idAberto(), fech = !U.expediente(E.dia);
+  $('#dois').dataset.detalhe = ['ficha', 'nova', 'editar'].includes(E.rota.nome) ? 'sim' : 'nao';
+  const rot = E.dia === h ? 'hoje ' + dm(E.dia) : curto(E.dia);
+  const naVaga = E.lista.filter(a => a.status === 'em_servico').length, cheg = E.lista.filter(a => a.status === 'agendado' && a.data === E.dia).length;
+  pintar($('#fila-topo'), `<div class="fila-topo-linha"><h1>Fila do dia</h1><div class="passa-dia"><button type="button" data-acao="dia" data-n="-1" data-foco="dia-" aria-label="Dia anterior">‹</button><button type="button" data-acao="dia" data-n="0" data-foco="dia0" aria-label="${rot}. Voltar para hoje">${rot}</button><button type="button" data-acao="dia" data-n="1" data-foco="dia+" aria-label="Próximo dia">›</button></div></div>
+    <p class="fila-resumo">${fech ? motivoFechado(E.dia) + ': loja fechada' : ehHoje ? `${naVaga} em serviço · ${cheg} chegando · ${g.prontos.length} ${g.prontos.length === 1 ? 'pronto' : 'prontos'}` : `${cheg} ${cheg === 1 ? 'marcado' : 'marcados'} · ${g.entregues.length} ${g.entregues.length === 1 ? 'entregue' : 'entregues'}`}</p>`);
+  let html = '';
+  ORDEM.forEach(([k, titulo]) => {
+    const l = g[k];
+    if (!l.length) return;
+    const ul = `<ul>${l.map(a => cartao(a, sel)).join('')}</ul>`;
+    const tit = ehHoje ? titulo : k === 'vaga' ? 'Em serviço' : k === 'chegando' ? 'Marcados' : titulo;
+    if (k === 'abertas' || k === 'cancelados') html += `<details class="grupo" ${l.some(a => a.id === sel) ? 'open' : ''}><summary>${tit} <span>${l.length}</span></summary>${ul}</details>`;
+    else html += `<div class="grupo"><h2>${tit} <span>${l.length}</span></h2>${ul}</div>`;
+  });
+  if (!html && !E.carregou) html = '<div class="vazio"><p>Abrindo a fila...</p></div>';
+  else if (!html) html = E.lista.length || D.modo !== 'demo'
+    ? `<div class="vazio"><h2>${fech ? 'Loja fechada' : 'Fila vazia'}</h2><p>${fech ? esc(motivoFechado(E.dia)) + '. Nenhum carro marcado.' : 'Nenhum carro marcado para ' + falado(E.dia) + '. Quem marcar pelo site ou pelo WhatsApp aparece aqui sozinho.'}</p></div>`
+    : `<div class="vazio"><h2>A prancheta está em branco</h2><p>Coloque uma semana de movimento de exemplo para ver o sistema funcionando, ou abra a primeira ficha.</p><button type="button" class="btn btn-grafite" data-acao="exemplo">Carregar dados de exemplo</button></div>`;
+  pintar($('#fila-lista'), html);
+}
+
+/* ---------------- FICHA ---------------- */
+function htmlFicha(a) {
+  const s = servicoDe(a), p = progresso(a), t = tempoServico(a), g = ehAgua(a) ? agua(a) : null, zap = temZap(a);
+  const pode = a.status === 'em_servico' || a.status === 'agendado', tudo = p.total > 0 && p.n === p.total;
+  const incl = (s.incluiExtras || []).map(x => (U.extra(x) || {}).nome).filter(Boolean);
+  const sub = U.valor(a.servico.tipo, a.carro.porte, a.servico.extras), ajuste = a.servico.valorTotal - (sub - a.servico.desconto);
+  const passou = t && !g && t.min > a.duracaoMin + 5;
+  const termina = t && t.aberto ? (g ? longo(g.max) : horaDe(t.ini.getTime() + a.duracaoMin * 6e4)) : null;
+  const acao = ACAO_PRINCIPAL[a.status];
+  const bPrin = cl => acao ? `<button type="button" class="btn btn-acao ${cl || ''}" data-acao="avancar" data-foco="avancar${cl || ''}">${acao}</button>` : `<button type="button" class="btn btn-grafite ${cl || ''}" data-acao="repetir">Nova ficha deste carro</button>`;
+  const bZap = (cl, r) => zap ? `<a class="btn ${cl || ''}" target="_blank" rel="noopener" href="${esc(linkZap(a))}">${ic('balao')} ${r || 'Avisar cliente'}</a>` : `<button type="button" class="btn ${cl || ''}" disabled>${ic('balao')} Sem WhatsApp</button>`;
+  const linhas = `<tr><td>${esc(s.nome)}</td><td>${num(s.preco[a.carro.porte])}</td></tr>` +
+    (a.servico.extras || []).map(x => `<tr><td>+ ${esc((U.extra(x) || { nome: x }).nome)}</td><td>${num(U.precoExtra(x, a.carro.porte))}</td></tr>`).join('') +
+    (a.servico.desconto ? `<tr><td>Desconto</td><td>- ${num(a.servico.desconto)}</td></tr>` : '') +
+    (Math.abs(ajuste) > 0.009 ? `<tr><td>Valor combinado</td><td>${ajuste > 0 ? '+ ' : '- '}${num(Math.abs(ajuste))}</td></tr>` : '');
+  return `<div class="volta"><a class="btn btn-linha" href="#/fila">${ic('volta')} Fila</a><strong>${esc(a.carro.placa || a.carro.modelo)}</strong></div>
+  <div class="prancheta"><div class="rolagem" tabindex="-1"><article class="folha">
+    <header class="folha-topo">
+      ${ehPrioridade(a) && a.status !== 'entregue' && a.status !== 'cancelado' ? `<span class="fita">PRIORIDADE: INUNDADO${g && g.naCasa ? `, DIA ${g.dia}` : ''}</span>` : ''}
+      <div class="folha-ident">${placaHTML(a.carro.placa, 'placa-g')}<div><h1 tabindex="-1">${esc(a.carro.modelo || 'Carro sem modelo')}</h1><p>${esc(s.nome)}</p>
+        ${a.servico.extras.length ? `<small>com ${esc(nomesExtras(a).join(', ').toLowerCase())}</small>` : ''}${incl.length ? `<small>já inclui ${esc(incl.join(', ').toLowerCase())}</small>` : ''}</div></div>
+      <div class="folha-carimbo">${carimbo(a)}</div>
+    </header>
+    <dl class="campos">
+      <div><dt>Dono do carro</dt><dd>${esc(a.cliente.nome)}</dd></div>
+      <div><dt>WhatsApp</dt><dd>${zap ? `<a href="tel:+55${U.soDigitos(a.cliente.telefone).replace(/^55(?=\d{10,11}$)/, '')}">${esc(U.formatarTelefone(a.cliente.telefone))}</a>` : 'não anotado'}</dd></div>
+      <div><dt>Dia e hora</dt><dd>${curto(a.data)} ${a.hora}</dd></div>
+      <div><dt>${esc(C.rotuloBox)}</dt><dd>${a.box || '-'}</dd></div>
+      <div><dt>Porte</dt><dd>${esc((C.portes[a.carro.porte] || {}).nome || a.carro.porte)}</dd></div>
+      <div><dt>Chegou por</dt><dd>${ORIGEM[a.origem] || a.origem}</dd></div>
+      <div class="so-largo"><dt>Entrega</dt><dd>${g ? (g.naCasa || a.status === 'agendado' ? `até ${curto(g.max)}` : curto(g.max)) : esc(s.entrega || '-')}</dd></div>
+      <div class="so-largo"><dt>Pagamento</dt><dd>${a.pagamento.pago ? 'pago' + (a.pagamento.forma ? ', ' + nomeForma(a.pagamento.forma).toLowerCase() : '') : 'a receber'}</dd></div>
+    </dl>
+    <div class="folha-corpo">
+      <div class="folha-principal"><section class="bloco" aria-labelledby="t-passos">
+        <div class="bloco-topo"><h2 id="t-passos">Passo a passo</h2><span>${p.semAnotar ? 'concluído' : `${p.n} de ${p.total}`}</span></div>
+        ${rodo(a, true, E.riscar)}
+        <dl class="tempos">
+          <div><dt>Previsto</dt><dd>${g ? esc(s.entrega.split(',')[0]) : fmtDur(a.duracaoMin)}</dd></div>
+          <div><dt>${t && !t.aberto ? 'Levou' : 'Em serviço'}</dt><dd class="${passou || (g && g.atraso) ? 'passou' : ''}" data-tempo="${esc(a.id)}">${t ? fmtDur(t.min) : 'não começou'}</dd></div>
+          <div><dt>${termina ? (passou || (g && g.atraso) ? (g ? 'Era até' : 'Era para as') : (g ? 'Entregar até' : 'Termina às')) : 'Marcado'}</dt><dd>${termina ? (g ? curto(g.max) : termina) : a.hora}</dd></div>
+        </dl>
+        <ol class="passos" style="--linhas:${Math.ceil(p.total / 2)}">${p.passos.map((x, i) => {
+          const f = p.m[x], q = f && poa(f) ? (dataDe(f) === a.data && !g ? horaDe(f) : `${dm(dataDe(f))} ${horaDe(f)}`) : '';
+          return `<li><button type="button" role="checkbox" aria-checked="${f ? 'true' : 'false'}" class="passo ${E.riscar === x ? 'risca' : ''}" data-acao="passo" data-passo="${esc(x)}" data-foco="p-${i}" ${pode ? '' : 'disabled'}><span class="caixa">${VISTO}</span><span class="passo-nome"><i>${i + 1}.</i> ${esc(x)}${q ? `<time>${q}</time>` : ''}</span></button></li>`;
+        }).join('')}</ol>
+        ${a.status === 'em_servico' && tudo ? `<div class="sugestao"><span>Todos os passos com visto. Terminou?</span><button type="button" class="btn btn-grafite" data-acao="avancar">Marcar como pronto</button></div>` : ''}
+        ${a.status === 'agendado' ? '<p class="nota-passos">O primeiro visto já começa o serviço.</p>' : p.semAnotar ? '<p class="nota-passos">Esta ficha foi fechada sem os vistos do passo a passo.</p>' : !pode && a.status !== 'cancelado' ? '<p class="nota-passos">Para mexer nos vistos, volte a ficha para "em serviço".</p>' : ''}
+      </section></div>
+      <aside class="canhoto" aria-label="Ações, valor e pagamento">
+        <div class="canhoto-acoes">${bPrin('larg')}${bZap('larg')}</div>
+        <section><h2>Valor</h2><table class="valores"><tbody>${linhas}</tbody><tfoot><tr><td>Total</td><td>${brl(a.servico.valorTotal)}</td></tr></tfoot></table></section>
+        <section><h2>Pagamento</h2><div class="formas" role="group" aria-label="Forma de pagamento">${C.pagamentos.map(f => `<button type="button" class="chip" data-acao="forma" data-id="${f.id}" data-foco="f-${f.id}" aria-pressed="${a.pagamento.forma === f.id}">${esc(f.nome)}</button>`).join('')}</div>
+          <button type="button" role="checkbox" class="pago" data-acao="pago" data-foco="pago" aria-checked="${a.pagamento.pago}"><span class="caixa">${VISTO}</span>${a.pagamento.pago ? 'Pago' : 'Marcar como pago'}</button></section>
+        <div class="outras">
+          <a class="btn" href="#/editar/${esc(a.id)}">${ic('lapis')} Editar</a>
+          <button type="button" class="btn" data-acao="imprimir">${ic('imprimir')} Imprimir</button>
+          ${VOLTAR_PARA[a.status] ? `<button type="button" class="btn" data-acao="voltar-etapa">${a.status === 'cancelado' ? 'Reabrir ficha' : 'Voltar etapa'}</button>` : ''}
+          ${a.status === 'agendado' || a.status === 'em_servico' ? '<button type="button" class="btn btn-perigo" data-acao="cancelar">Cancelar</button>' : ''}
+          <a class="btn" href="#/clientes/${encodeURIComponent(chaveCarro(a))}">Histórico do carro</a>
+        </div>
+      </aside>
+      <div class="folha-fim">
+        <section class="bloco"><div class="bloco-topo"><h2><label for="obs">Observações</label></h2></div><textarea class="pautado" id="obs" data-foco="obs" maxlength="500" placeholder="Risco na porta, chave reserva, pedido do cliente...">${esc(a.obs)}</textarea></section>
+        <section class="bloco"><div class="bloco-topo"><h2>Mensagem pronta para o cliente</h2></div><p class="bilhete" style="margin:0">${esc(mensagem(a))}</p></section>
+        <section class="bloco"><div class="bloco-topo"><h2>Histórico</h2></div><ul class="historico">${(a.historicoStatus || []).map(x => `<li><time>${dm(dataDe(x.em))} ${horaDe(x.em)}</time>${HIST[x.status] || x.status}</li>`).join('')}</ul>
+        <p class="ficha-id">Ficha ${esc(a.id.slice(-5).toUpperCase())}, aberta em ${dm(dataDe(a.criadoEm))} às ${horaDe(a.criadoEm)}</p></section>
+      </div>
+    </div>
+  </article></div></div>
+  <div class="barra-acoes">${bPrin('').replace('Marcar como pronto', 'Marcar pronto')}${bZap('', 'Avisar')}</div>`;
+}
+function pintarDetalhe(forcar) {
+  const el = $('#detalhe'), n = E.rota.nome;
+  if (n === 'nova' || n === 'editar') {
+    if (n === 'editar' && !E.carregou) return;
+    if (!E.form) montarForm(el); else atualizarForm(['horas', 'total']);
+    return;
+  }
+  const at = document.activeElement;
+  if (!forcar && at && at.id === 'obs' && el.contains(at)) return;
+  const id = idAberto(), a = id && achar(id);
+  const antes = $('.rolagem', el), topo = antes && el.dataset.id === id ? antes.scrollTop : 0;
+  el.dataset.id = id || '';
+  pintar(el, a ? htmlFicha(a) : `<div class="volta"><a class="btn btn-linha" href="#/fila">${ic('volta')} Fila</a></div><div class="prancheta"><div class="rolagem"><article class="folha"><div class="vazio" style="padding:70px 20px"><h2>${!E.carregou ? 'Abrindo a ficha...' : id ? 'Esta ficha não existe mais' : 'Nenhuma ficha neste dia'}</h2><p>${id && E.carregou ? 'Ela pode ter sido apagada com os dados de exemplo.' : 'Quando entrar um carro, a ficha dele fica presa aqui.'}</p><a class="btn btn-grafite" href="#/nova" data-acao="nova">Abrir nova ficha</a></div></article></div></div>`);
+  const r = $('.rolagem', el); if (r) r.scrollTop = topo;
+  E.carimbar = null; E.riscar = null;
+}
+
+/* ---------------- FORMULÁRIO ---------------- */
+function porteDoModelo(m) {
+  const x = norm(m).trim();
+  if (x.length < 2) return null;
+  for (const p in C.modelosExemplo || {}) if (C.modelosExemplo[p].some(k => x === norm(k) || x.startsWith(norm(k) + ' '))) return p;
+  return null;
+}
+function montarForm(el) {
+  const ed = E.rota.nome === 'editar' ? achar(E.rota.arg) : null;
+  if (E.rota.nome === 'editar' && !ed) { el.innerHTML = ''; ir('#/fila'); return; }
+  const r = {}; Object.keys(E.rascunho || {}).forEach(k => { if (E.rascunho[k] !== undefined) r[k] = E.rascunho[k]; }); E.rascunho = null;
+  const F = E.form = ed ? { id: ed.id, original: ed, placa: ed.carro.placa, modelo: ed.carro.modelo, porte: ed.carro.porte, nome: ed.cliente.nome, telefone: U.formatarTelefone(ed.cliente.telefone), tipo: ed.servico.tipo, extras: ed.servico.extras.slice(),
+    data: ed.data, hora: ed.hora, vaga: ed.box || 0, desconto: ed.servico.desconto || 0, manual: null, forma: ed.pagamento.forma, pago: ed.pagamento.pago, obs: ed.obs, origem: ed.origem, comecar: false, porteManual: true }
+    : Object.assign({ id: null, original: null, placa: '', modelo: '', porte: null, nome: '', telefone: '', tipo: C.servicos[0].id, extras: [], data: proximoAberto(hoje()), hora: null, vaga: 0, desconto: 0, manual: null, forma: null, pago: false, obs: '', origem: 'balcao', comecar: false, porteManual: false }, r);
+  if (ed) { const base = U.valor(F.tipo, F.porte, F.extras) - F.desconto; if (Math.abs(base - ed.servico.valorTotal) > 0.009) F.manual = ed.servico.valorTotal; }
+  if (!ed && !r.data && F.data === hoje() && !horasDoForm().some(x => x.livre)) { const pl = proximoLivre(); if (pl) F.data = pl; }
+  const mods = [].concat(...Object.values(C.modelosExemplo || {})).sort();
+  el.dataset.id = '';
+  el.innerHTML = `<div class="volta"><button type="button" class="btn btn-linha" data-acao="fechar-form">${ic('volta')} ${ed ? 'Ficha' : 'Fila'}</button><strong>${ed ? 'Editar' : 'Nova ficha'}</strong></div>
+  <form class="prancheta" id="form-ficha" novalidate><div class="rolagem" tabindex="-1"><div class="folha">
+    <div class="form-topo"><h1>${ed ? 'Editar ficha' : 'Nova ficha'}</h1><button type="button" class="btn btn-linha" data-acao="fechar-form">Fechar sem salvar</button></div>
+    <fieldset class="form-bloco"><legend>Carro</legend><div class="grade-campos grade-carro">
+      <label class="campo campo-placa"><span>Placa</span><input name="placa" id="f-placa" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC1D23" value="${esc(F.placa)}" aria-describedby="e-placa"><b class="erro" id="e-placa"></b></label>
+      <label class="campo"><span>Modelo</span><input name="modelo" id="f-modelo" maxlength="40" autocomplete="off" list="modelos" value="${esc(F.modelo)}" aria-describedby="e-modelo"><b class="erro" id="e-modelo"></b></label><datalist id="modelos">${mods.map(m => `<option value="${esc(m)}">`).join('')}</datalist>
+      <div class="ja-conheco" id="f-conheco" aria-live="polite"></div>
+      <div class="cheio"><span class="campo-rotulo" id="r-porte">Porte</span><div class="ops ops-3" role="radiogroup" aria-labelledby="r-porte" id="f-portes"></div><b class="erro" id="e-porte"></b></div></div></fieldset>
+    <fieldset class="form-bloco"><legend>Dono do carro</legend><div class="grade-campos">
+      <label class="campo"><span>Nome</span><input name="nome" id="f-nome" maxlength="80" autocomplete="off" value="${esc(F.nome)}" aria-describedby="e-nome"><b class="erro" id="e-nome"></b></label>
+      <label class="campo"><span>WhatsApp <small>(com DDD)</small></span><input name="telefone" id="f-telefone" type="tel" inputmode="tel" maxlength="16" autocomplete="off" placeholder="(51) 90000-0000" value="${esc(F.telefone)}" aria-describedby="e-telefone"><b class="erro" id="e-telefone"></b></label></div></fieldset>
+    <fieldset class="form-bloco"><legend>Serviço</legend><div class="ops ops-2" id="f-servicos"></div><div id="f-agua"></div></fieldset>
+    <fieldset class="form-bloco"><legend>Adicionais</legend><div class="ops ops-2" id="f-extras"></div><p class="incluso" id="f-incluso"></p></fieldset>
+    <fieldset class="form-bloco"><legend>Quando</legend><div id="f-dias"></div>
+      <div class="quando-linha"><div class="grade-campos" style="grid-template-columns:minmax(0,1fr)"><label class="campo"><span>Outro dia</span><input type="date" name="data" id="f-data" value="${F.data}" ${ed ? '' : `min="${hoje()}"`}></label>
+        <label class="campo"><span>${esc(C.rotuloBox)}</span><select name="vaga" id="f-vaga"><option value="0">A primeira livre</option>${C.boxes.map((b, i) => `<option value="${i + 1}" ${F.vaga === i + 1 ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select></label></div>
+        <div><span class="campo-rotulo">Horário</span><div id="f-horas" aria-live="polite"></div><b class="erro" id="e-hora" role="alert"></b></div></div></fieldset>
+    <fieldset class="form-bloco"><legend>Valor e pagamento</legend><div class="grade-campos">
+      <label class="campo"><span>Desconto em R$</span><input name="desconto" id="f-desconto" inputmode="decimal" autocomplete="off" value="${F.desconto ? num(F.desconto) : ''}" placeholder="0,00"></label>
+      <label class="campo"><span>Valor combinado <small>(se for diferente da tabela)</small></span><input name="manual" id="f-manual" inputmode="decimal" autocomplete="off" value="${F.manual != null ? num(F.manual) : ''}" placeholder="usar a tabela"></label>
+      <div><span class="campo-rotulo">Forma de pagamento</span><div class="formas" style="margin:0" id="f-formas"></div></div>
+      <div><span class="campo-rotulo">Já pagou?</span><div class="ops"><label class="op op-marca"><input type="checkbox" name="pago" ${F.pago ? 'checked' : ''}><span><i class="quadro"></i>Pago</span></label></div></div></div></fieldset>
+    <fieldset class="form-bloco"><legend>Anotações</legend><div class="grade-campos">
+      <label class="campo cheio"><span>Observações</span><textarea name="obs" id="f-obs" rows="3" maxlength="500">${esc(F.obs)}</textarea></label>
+      <div class="cheio"><span class="campo-rotulo" id="r-origem">Como o cliente chegou</span><div class="ops ops-3" role="radiogroup" aria-labelledby="r-origem">${['balcao', 'whatsapp', 'site'].map(o => `<label class="op"><input type="radio" name="origem" value="${o}" ${F.origem === o ? 'checked' : ''}><span>${ORIGEM[o]}</span></label>`).join('')}</div></div>
+      ${ed ? '' : `<div class="cheio" id="f-comecar"></div>`}</div></fieldset>
+  </div></div>
+  <div class="barra-form"><p class="total" id="f-total" aria-live="polite"></p><button class="btn btn-acao" type="submit" id="f-salvar">${ed ? 'Salvar' : 'Salvar ficha'}</button></div></form>`;
+  atualizarForm();
+  if (largo.matches && !ed) $('#f-placa').focus({ preventScroll: true });
+}
+const durForm = () => U.duracao(E.form.tipo, E.form.extras);
+function horasDoForm(data) {
+  const F = E.form; data = data || F.data;
+  const ex = U.expediente(data), passo = C.horario.intervaloMin, dur = durForm(), h = hoje(), mesma = F.original && F.original.data === data;
+  if (!ex || (data < h && !mesma)) return [];
+  const lim = mesma ? -1 : data === h ? Math.floor(U.agoraMin() / passo) * passo - 1 : -1;
+  const o = { agoraMin: lim, ignorarId: F.id };
+  if (F.vaga) o.box = F.vaga;
+  const oc = U.ocupacoesDe(E.lista), livres = {}, fim = U.hm2min(ex.fecha), out = [];
+  const testar = d => U.calcularLivres(data, d, oc, o).forEach(l => { if (!livres[l.hora]) livres[l.hora] = d; });
+  testar(dur);
+  /* carro inundado leva dias: a entrada reserva a vaga até onde der neste dia e o resto segue nos próximos */
+  if (F.tipo === 'enchente') for (let d = Math.floor((dur - 1) / passo) * passo; d >= 60; d -= passo) testar(d);
+  for (let t = U.hm2min(ex.abre); t < fim; t += passo) { const k = U.min2hm(t); out.push({ hora: k, livre: !!livres[k], passou: t <= lim, dur: livres[k] || dur }); }
+  return out;
+}
+function proximoLivre(aPartir) {
+  let d = U.somaDias(aPartir || E.form.data, 1);
+  for (let i = 0; i < 45; i++, d = U.somaDias(d, 1)) if (d >= hoje() && horasDoForm(d).some(x => x.livre)) return d;
+  return null;
+}
+function totalForm() {
+  const F = E.form;
+  if (!F.porte) return null;
+  if (F.manual != null) return F.manual;
+  return Math.max(0, U.valor(F.tipo, F.porte, F.extras) - (F.desconto || 0));
+}
+function atualizarForm(partes) {
+  const F = E.form, q = x => !partes || partes.includes(x);
+  if (!F || !$('#form-ficha')) return;
+  if (q('portes')) pintar($('#f-portes'), Object.keys(C.portes).map(p => `<label class="op"><input type="radio" name="porte" value="${p}" data-foco="porte-${p}" ${F.porte === p ? 'checked' : ''}><span>${esc(C.portes[p].curto.charAt(0).toUpperCase() + C.portes[p].curto.slice(1).split('/').join(' / '))}</span></label>`).join(''));
+  if (q('servicos')) {
+    pintar($('#f-servicos'), C.servicos.map(s => `<label class="op op-linha"><input type="radio" name="tipo" value="${s.id}" data-foco="tipo-${s.id}" ${F.tipo === s.id ? 'checked' : ''}><span><span>${esc(s.nome)}<small style="display:block">${s.id === 'enchente' ? esc(s.entrega.split(',')[0]) : fmtDur(s.duracaoMin)}</small></span><em>${F.porte ? num(s.preco[F.porte]) : 'de ' + num(Math.min(...Object.values(s.preco)))}</em></span></label>`).join(''));
+    const ag = F.tipo === 'enchente' && C.enchente;
+    pintar($('#f-agua'), ag ? `<div class="sugestao" style="display:block"><p style="margin-bottom:10px">Até onde a água chegou? ${esc(C.enchente.aviso)}</p><div class="ops ops-3">${C.enchente.niveis.map(n => `<button type="button" class="chip" data-acao="nivel" data-nome="${esc(n.nome)}" data-foco="nivel-${n.id}" aria-pressed="${F.obs.includes('Água: ' + n.nome)}">${esc(n.nome)}</button>`).join('')}</div></div>` : '');
+  }
+  if (q('extras')) {
+    const s = U.servico(F.tipo), inc = s.incluiExtras || [];
+    pintar($('#f-extras'), C.extras.filter(x => !inc.includes(x.id)).map(x => `<label class="op op-marca"><input type="checkbox" name="extra" value="${x.id}" data-foco="extra-${x.id}" ${F.extras.includes(x.id) ? 'checked' : ''}><span><i class="quadro"></i><span>${esc(x.nome)}<small style="display:block">+${fmtDur(x.duracaoMin)}</small></span><em>${num(U.precoExtra(x, F.porte || 'P'))}</em></span></label>`).join(''));
+    $('#f-incluso').textContent = inc.length ? 'Já incluso neste serviço: ' + inc.map(x => U.extra(x).nome.toLowerCase()).join(' e ') + '.' : '';
+  }
+  if (q('horas')) {
+    let d = hoje(), dias = '';
+    for (let i = 0; i < 7; i++, d = U.somaDias(d, 1)) dias += `<button type="button" data-acao="form-dia" data-dia="${d}" data-foco="fd-${d}" class="${U.expediente(d) ? '' : 'fechado'}" aria-pressed="${F.data === d}" aria-label="${longo(d)}${U.expediente(d) ? '' : ', fechado'}">${ds(d)}<b>${+d.slice(8)}</b></button>`;
+    pintar($('#f-dias'), `<div class="dias" role="group" aria-label="Dia">${dias}</div>`);
+    if ($('#f-data').value !== F.data && document.activeElement !== $('#f-data')) $('#f-data').value = F.data;
+    const hs = horasDoForm(), dur = durForm(), tem = hs.some(x => x.livre);
+    if (F.hora && !hs.some(x => x.hora === F.hora && x.livre)) { const era = F.hora; F.hora = null; if (hs.length) erroCampo('hora', `${era} não dá mais: ocupado, ou não cabe ${fmtDur(dur)} de serviço.`); }
+    else if (F.hora) erroCampo('hora', '');
+    let h; const escolhida = hs.find(x => x.hora === F.hora);
+    if (!F.data) h = '<p class="recado-dia">Escolha o dia.</p>';
+    else if (!U.expediente(F.data)) { erroCampo('hora', ''); h = `<div class="recado-dia">${esc(motivoFechado(F.data))}: a loja não abre. ${esc(C.horario.resumo)}.${botaoProximo()}</div>`; }
+    else if (!hs.length) h = `<div class="recado-dia">Esse dia já passou.${botaoProximo()}</div>`;
+    else if (!tem) h = `<div class="recado-dia">Nenhum horário ${F.vaga ? 'na ' + esc(vagaNome(F.vaga)) : ''} comporta ${fmtDur(dur)} de serviço em ${longo(F.data)}.${botaoProximo()}</div>`;
+    else h = `<div class="horas" role="group" aria-label="Horários de ${longo(F.data)}">${hs.map(x => `<button type="button" class="hora-op" data-acao="form-hora" data-hora="${x.hora}" data-foco="h-${x.hora}" aria-pressed="${F.hora === x.hora}" ${x.livre ? '' : `disabled aria-label="${x.hora}, ${x.passou ? 'já passou' : 'ocupado'}"`}>${x.hora}</button>`).join('')}</div><p class="legenda-horas">${F.tipo === 'enchente' ? `O carro entra nesse horário e ${escolhida ? `reserva a vaga até as ${U.min2hm(U.hm2min(F.hora) + escolhida.dur)}` : 'reserva a vaga no resto do dia'}. A secagem segue nos dias seguintes.` : `Serviço de ${fmtDur(dur)}.`} Riscado: já passou, está ocupado ou não cabe antes do próximo carro.</p>`;
+    pintar($('#f-horas'), h);
+    const com = $('#f-comecar');
+    if (com) { if (F.data !== hoje()) F.comecar = false; pintar(com, F.data === hoje() ? `<label class="op op-marca"><input type="checkbox" name="comecar" data-foco="comecar" ${F.comecar ? 'checked' : ''}><span><i class="quadro"></i><span>O carro já está aqui: começar agora<small style="display:block">A ficha nasce com o carimbo "em serviço"</small></span></span></label>` : ''); }
+  }
+  if (q('formas')) pintar($('#f-formas'), C.pagamentos.map(f => `<button type="button" class="chip" data-acao="form-forma" data-id="${f.id}" data-foco="ff-${f.id}" aria-pressed="${F.forma === f.id}">${esc(f.nome)}</button>`).join(''));
+  if (q('total')) { const t = totalForm(); $('#f-total').innerHTML = `<small>${F.manual != null ? 'Valor combinado' : F.desconto ? `Total com desconto de ${num(F.desconto)}` : 'Total'}</small>${t == null ? '<b class="falta">falta escolher o porte</b>' : `<b>${brl(t)}</b>`}`; }
+}
+function botaoProximo() { const d = proximoLivre(); return d ? `<br><button type="button" class="btn" data-acao="form-dia" data-dia="${d}">Ir para ${longo(d)}</button>` : ''; }
+function erroCampo(n, msg) {
+  const e = $('#e-' + n), i = $('#f-' + n);
+  if (e) e.textContent = msg || '';
+  if (i && i.tagName === 'INPUT') { if (msg) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); }
+}
+const lerNum = v => { const s = String(v || '').replace(/[^\d,.]/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.'); return s === '' ? null : Math.max(0, +s || 0); };
+function reconhecer() {
+  const F = E.form, p = U.formatarPlaca(F.placa), el = $('#f-conheco');
+  const c = p && carros().find(x => x.placa === p);
+  if (!c || F.id) { el.innerHTML = ''; return; }
+  if (!F.modelo) { F.modelo = c.modelo; $('#f-modelo').value = c.modelo; }
+  if (!F.porteManual) { F.porte = c.porte; F.porteManual = true; atualizarForm(['portes', 'servicos', 'extras', 'total']); }
+  if (!F.nome) { F.nome = c.nome; $('#f-nome').value = c.nome; }
+  if (!F.telefone) { F.telefone = U.formatarTelefone(c.telefone); $('#f-telefone').value = F.telefone; }
+  const ab = c.fichas.find(a => a.status === 'agendado' && a.data >= hoje() || a.status === 'em_servico' || a.status === 'pronto');
+  el.innerHTML = `<span class="fita" style="font-size:.95rem;padding:8px 18px">${ab ? `ESSE CARRO JÁ TEM FICHA: ${NOMES[ab.status].toLowerCase()}, ${curto(ab.data)} às ${ab.hora}` : `Já veio ${c.visitas} ${c.visitas === 1 ? 'vez' : 'vezes'}${c.ultima ? ', a última em ' + dm(c.ultima) : ''}`}</span>`;
+}
+async function salvarForm() {
+  const F = E.form, erros = [];
+  const poe = (n, m) => { erroCampo(n, m); if (m) erros.push(n); };
+  const placa = U.formatarPlaca(F.placa), tel = U.soDigitos(F.telefone), tl = tel.replace(/^55(?=\d{10,11}$)/, '');
+  poe('placa', placa ? '' : 'Confira a placa: ABC-1234 ou ABC1D23.');
+  poe('modelo', F.modelo.trim().length > 1 ? '' : 'Anote o modelo do carro.');
+  poe('porte', F.porte ? '' : 'Escolha o porte para calcular o valor.');
+  poe('nome', F.nome.trim().length > 1 ? '' : 'Anote o nome do dono.');
+  poe('telefone', !tel || tl.length === 10 || tl.length === 11 ? '' : 'Número incompleto. Use DDD e número, ou deixe em branco.');
+  if (!U.expediente(F.data)) poe('hora', `${motivoFechado(F.data)}: a loja não abre. Escolha outro dia.`);
+  else if (!F.hora) poe('hora', $('#e-hora').textContent || 'Escolha um horário livre.');
+  else if (!horasDoForm().some(x => x.hora === F.hora && x.livre)) poe('hora', 'Esse horário já está ocupado. Escolha outro.');
+  if (erros.length) {
+    const al = { porte: '#f-portes input', hora: '#f-horas button:not(:disabled)' }[erros[0]] || '#f-' + erros[0], el = $(al) || $('#f-dias button');
+    if (el) { el.focus({ preventScroll: true }); (el.closest('.campo') || $('#e-' + erros[0]) || el).scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    return;
+  }
+  const bt = $('#f-salvar'); bt.disabled = true;
+  const campos = { cliente: { nome: F.nome, telefone: tl }, carro: { placa, modelo: F.modelo, porte: F.porte }, servico: { tipo: F.tipo, extras: U.extrasValidos(F.tipo, F.extras), desconto: F.manual != null ? 0 : F.desconto || 0, valorTotal: totalForm() },
+    data: F.data, hora: F.hora, box: F.vaga || null, duracaoMin: horasDoForm().find(x => x.hora === F.hora).dur, pagamento: { forma: F.forma, pago: F.pago }, obs: F.obs };
+  try {
+    let a;
+    if (F.id) a = await gravar(() => D.atualizarAgendamento(F.id, Object.assign(campos, { origem: F.origem })));
+    else {
+      E.criando = true;
+      a = await gravar(() => D.criarAgendamento(Object.assign(campos, { origem: 'balcao' })));
+      E.minhas[a.id] = 1;
+      const dep = {};
+      if (F.origem !== 'balcao') dep.origem = F.origem;
+      if (F.comecar) dep.status = 'em_servico';
+      if (Object.keys(dep).length) await gravar(() => D.atualizarAgendamento(a.id, dep));
+      E.carimbar = a.id;
+    }
+    E.criando = false;
+    avisar(F.id ? 'Ficha atualizada.' : 'Ficha presa na prancheta.');
+    E.form = null;
+    if (F.id) history.replaceState(null, '', '#/ficha/' + a.id), aplicarRota(); else { history.replaceState(null, '', '#/ficha/' + a.id); aplicarRota(); }
+  } catch (e) {
+    E.criando = false; bt.disabled = false;
+    if (/ocupado|hora|dia/.test(e.codigo || '')) { atualizarForm(['horas']); erroCampo('hora', e.message); $('#e-hora').scrollIntoView({ block: 'center' }); } else falhou(e);
+  }
+}
+
+/* ---------------- AGENDA ---------------- */
+function htmlAgenda() {
+  const ini = E.semana, h = hoje(), passo = C.horario.intervaloMin, nv = C.boxes.length;
+  const a0 = U.hm2min(C.horario.abre), a1 = U.hm2min(C.horario.fecha), nl = Math.ceil((a1 - a0) / passo), agora = U.agoraMin();
+  const dias = Array.from({ length: 7 }, (_, i) => U.somaDias(ini, i));
+  if (!dias.includes(E.diaAgenda)) E.diaAgenda = dias.includes(h) ? h : dias[0];
+  const molhados = E.lista.filter(a => ehAgua(a) && a.status === 'em_servico');
+  const fim = dias[5], tit = ini.slice(5, 7) === fim.slice(5, 7) ? `${+ini.slice(8)} a ${+fim.slice(8)} de ${MES[+ini.slice(5, 7) - 1]}` : `${+ini.slice(8)} de ${MES[+ini.slice(5, 7) - 1]} a ${+fim.slice(8)} de ${MES[+fim.slice(5, 7) - 1]}`;
+  let livresSemana = 0;
+  const colunas = dias.map(d => {
+    const ex = U.expediente(d), classe = `dia ${d === E.diaAgenda ? 'aberto' : ''} ${d === h ? 'dia-hoje' : ''}`;
+    const cab = info => `<div class="dia-cab"><div class="dia-num"><small>${DC[U.diaSemana(d)]}</small>${+d.slice(8)}${d === h ? '<svg viewBox="0 0 60 60" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M39 5C21-1 5 11 4 30s15 27 31 25 24-16 22-30S43 3 29 6"/></svg>' : ''}</div>${info}</div>`;
+    const doDia = E.lista.filter(a => a.data === d && a.status !== 'cancelado' && a.box);
+    if (!ex && !doDia.length) return `<section class="${classe} dia-riscado" aria-label="${longo(d)}: fechado">${cab('')}<p>${esc(U.feriado(d) || (U.diaSemana(d) === 0 ? 'Domingo' : 'Fechado'))}${U.feriado(d) || U.diaSemana(d) === 0 ? ', fechado' : ''}</p></section>`;
+    const ocup = {}; let cel = '', n = 0;
+    doDia.forEach(a => {
+      const bl = U.blocos(a.hora, a.duracaoMin), l0 = Math.max(0, Math.round((U.hm2min(a.hora) - a0) / passo)), sp = Math.min(bl.length, nl - l0);
+      for (let k = 0; k < sp; k++) ocup[(l0 + k) + '|' + a.box] = 1;
+      cel += `<a class="marcado marcado-${a.status}" href="#/ficha/${esc(a.id)}" style="grid-column:${a.box};grid-row:${l0 + 1}/span ${Math.max(1, sp)}" aria-label="${a.hora}, ${esc(a.carro.placa)} ${esc(a.carro.modelo)}, ${esc(servicoDe(a).nome)}, ${NOMES[a.status]}"><b>${esc(a.carro.placa || a.carro.modelo)}</b>${sp > 1 ? `<span>${esc(a.carro.modelo)}</span>` : ''}${sp > 2 ? `<span>${esc(servicoDe(a).nome)}</span>` : ''}${ehAgua(a) && a.status !== 'entregue' ? '<i class="fita">ÁGUA</i>' : ''}</a>`;
+    });
+    for (let l = 0; l < nl; l++) for (let b = 1; b <= nv; b++) {
+      if (ocup[l + '|' + b]) continue;
+      const t = a0 + l * passo, pass = d < h || (d === h && t + passo <= agora), est = `style="grid-column:${b};grid-row:${l + 1}"`;
+      if (pass || !ex || t < U.hm2min(ex.abre) || t >= U.hm2min(ex.fecha)) cel += `<span class="passado" ${est}></span>`;
+      else { n++; cel += `<button type="button" class="livre" ${est} data-acao="agendar-em" data-data="${d}" data-hora="${U.min2hm(t)}" data-vaga="${b}" aria-label="Livre: ${longo(d)}, ${U.min2hm(t)}, ${esc(vagaNome(b))}">+</button>`; }
+    }
+    livresSemana += n;
+    const seca = molhados.filter(a => { const g = agua(a); return d > g.entrada && d <= (h > g.max ? h : g.max); });
+    const linhaAgora = d === h && agora >= a0 && agora <= a1 ? `<div class="agora" style="top:calc(var(--lin)*${((agora - a0) / passo).toFixed(2)})"></div><i class="agora-marca" style="top:calc(var(--lin)*${((agora - a0) / passo).toFixed(2)})"></i>` : '';
+    return `<section class="${classe}" aria-label="${longo(d)}">${cab(`<div class="dia-info">${d < h ? `${doDia.length} ${doDia.length === 1 ? 'carro' : 'carros'}` : n ? fmtDur(n * passo) + ' livres' : 'lotado'}${seca.length ? `<br><span class="fita" title="Carro inundado na loja: ${esc(seca.map(a => a.carro.placa).join(', '))}">${seca.length === 1 ? 'SECANDO 1' : 'SECANDO ' + seca.length}</span>` : ''}</div>`)}
+      <div class="dia-vagas" aria-hidden="true">${C.boxes.map((b, i) => `<span>${esc(b)}</span>`).join('')}</div><div class="dia-grade">${cel}${linhaAgora}</div></section>`;
+  }).join('');
+  return `<div class="vista-topo"><div><h1>${tit}</h1><p>Toque num espaço livre para abrir a ficha naquele horário.</p></div>
+    <div class="passa-dia"><button type="button" data-acao="semana" data-n="-7" data-foco="s-" aria-label="Semana anterior">‹</button><button type="button" data-acao="semana" data-n="0" data-foco="s0">esta semana</button><button type="button" data-acao="semana" data-n="7" data-foco="s+" aria-label="Próxima semana">›</button></div></div>
+    <div class="dias dias-semana" role="group" aria-label="Dia da semana">${dias.map(d => `<button type="button" data-acao="dia-agenda" data-dia="${d}" data-foco="da-${d}" class="${U.expediente(d) ? '' : 'fechado'}" aria-pressed="${d === E.diaAgenda}" aria-label="${longo(d)}">${ds(d)}<b>${+d.slice(8)}</b></button>`).join('')}</div>
+    <div class="calendario"><div class="semana" style="--nv:${nv};--nl:${nl}"><div class="horas-coluna" aria-hidden="true"><div class="espaco"></div><ol>${Array.from({ length: nl }, (_, i) => `<li>${i % 2 ? '' : U.min2hm(a0 + i * passo)}</li>`).join('')}</ol></div>${colunas}</div></div>
+    <p class="legenda"><span><i></i>Agendado</span><span><i class="l2"></i>Em serviço</span><span><i class="l3"></i>Pronto</span><span><i class="l4"></i>Entregue</span></p>`;
+}
+
+/* ---------------- INUNDADOS ---------------- */
+function htmlInundados() {
+  const l = E.lista.filter(ehAgua), casa = l.filter(a => a.status === 'em_servico').sort((x, y) => agua(y).atraso - agua(x).atraso), ag = l.filter(a => a.status === 'agendado' && a.data >= U.somaDias(hoje(), -7));
+  const fim = l.filter(a => a.status === 'pronto' || a.status === 'entregue').reverse(), atr = casa.filter(a => agua(a).atraso).length;
+  const prazo = (U.servico('enchente') || { entrega: '2 a 3 dias' }).entrega;
+  const linha = a => `<a href="#/ficha/${esc(a.id)}">${placaHTML(a.carro.placa)}<b>${esc(a.carro.modelo)}</b><span>${esc(a.cliente.nome)}</span><span>${a.status === 'agendado' ? `chega ${falado(a.data)} às ${a.hora}` : `${NOMES[a.status].toLowerCase()} ${dm(dataCaixa(a))}, ${agua(a).dia} ${agua(a).dia === 1 ? 'dia' : 'dias'} na loja`}</span></a>`;
+  return `<div class="vista-topo"><div><h1>Carros inundados</h1><p>${casa.length} na loja agora${atr ? `, ${atr} com atraso` : ''}. Prazo combinado: ${esc(prazo)}.</p></div><button type="button" class="btn btn-acao" data-acao="nova-agua">${ic('mais')} Registrar entrada</button></div>
+  ${casa.length ? casa.map(htmlAgua).join('') : '<div class="quadro-papel vazio"><h2>Nenhum carro secando agora</h2><p>Quando um carro inundado entrar em serviço, os dias e o prazo dele aparecem aqui.</p></div>'}
+  ${ag.length ? `<h2 class="sub">Para chegar</h2><div class="agua-lista">${ag.map(linha).join('')}</div>` : ''}
+  ${fim.length ? `<h2 class="sub">Já terminados</h2><div class="agua-lista">${fim.slice(0, 12).map(linha).join('')}</div>` : ''}`;
+}
+function htmlAgua(a) {
+  const g = agua(a), p = progresso(a), t = tempoServico(a), h = hoje(), msg = E.bilhetes && E.bilhetes[a.id] || mensagemAgua(a);
+  const ate = h > g.max ? h : g.max, dias = []; for (let d = g.entrada, i = 0; d <= ate && i < 12; d = U.somaDias(d, 1), i++) dias.push(d);
+  return `<article class="folha-agua" aria-label="${esc(a.carro.placa)}"><header class="agua-topo">${placaHTML(a.carro.placa)}<div><h2>${esc(a.carro.modelo)}</h2><p>${esc(a.cliente.nome)}${a.data === h ? ', ' + vagaNome(a.box).toLowerCase() : ''}</p></div>
+    <span class="carimbo ${g.atraso ? 'carimbo-atraso' : ''}"><b>${g.atraso ? `Atrasado ${g.atraso} ${g.atraso === 1 ? 'dia' : 'dias'}` : g.venceHoje ? 'Entregar hoje' : 'No prazo'}</b></span></header>
+    <div class="agua-corpo"><div><h3>Dias na loja</h3><ol class="regua">${dias.map((d, i) => `<li class="${d < h ? 'foi' : d === h ? 'hoje' : ''} ${d >= g.min && d <= g.max ? 'prazo' : ''}">${ds(d)}<b>${i + 1}</b>${d === g.max ? '<em>prazo</em>' : dm(d)}</li>`).join('')}</ol>
+      <dl class="agua-dados"><div><dt>Secagem</dt><dd>${g.secagem ? (g.secagem.pronta ? 'terminou em ' : 'há ') + fmtDur(g.secagem.min) : 'não começou'}</dd></div><div><dt>Na loja</dt><dd data-tempo="${esc(a.id)}">${t ? fmtDur(t.min) : '-'}</dd></div>
+      <div><dt>Entrou em</dt><dd>${curto(g.entrada)}</dd></div><div><dt>Entregar até</dt><dd class="${g.atraso ? 'passou' : ''}">${curto(g.max)}</dd></div></dl>${a.obs ? `<p class="nota-passos">Anotado: ${esc(a.obs)}</p>` : ''}</div>
+      <div><h3>Passos: ${p.n} de ${p.total}</h3>${rodo(a, true)}<ol class="agua-passos" style="margin-top:10px">${p.passos.map(x => `<li class="${p.m[x] ? 'feito' : ''}"><span class="mini-caixa" aria-hidden="true"></span>${esc(x)}<span class="so-leitor">${p.m[x] ? ' feito' : ' falta'}</span>${p.m[x] ? `<time>${dm(dataDe(p.m[x]))} ${horaDe(p.m[x])}</time>` : ''}</li>`).join('')}</ol><div class="agua-acoes"><a class="btn" href="#/ficha/${esc(a.id)}">Abrir ficha e dar vistos</a></div></div>
+      <div><h3><label for="msg-${esc(a.id)}">Notícia para o cliente</label></h3><textarea class="bilhete" id="msg-${esc(a.id)}" data-bilhete="${esc(a.id)}" data-foco="m-${esc(a.id)}" rows="9">${esc(msg)}</textarea><div class="agua-acoes">${temZap(a) ? `<a class="btn btn-grafite" target="_blank" rel="noopener" data-zap="${esc(a.id)}" href="${esc(linkZap(a, msg))}">${ic('balao')} Enviar no WhatsApp</a>` : '<p class="nota-passos">Sem WhatsApp na ficha.</p>'}</div></div></div></article>`;
+}
+
+/* ---------------- CLIENTES ---------------- */
+function pintarClientes(forcar) {
+  const l = carros(), arg = E.rota.arg, c = arg ? l.find(x => x.chave === arg) : largo.matches ? l.slice().sort((a, b) => b.visitas - a.visitas)[0] : null;
+  $('#dois').dataset.detalhe = arg ? 'sim' : 'nao';
+  if (!$('#filtro-clientes')) {
+    $('#fila-topo').innerHTML = `<h1>Clientes</h1><p class="fila-resumo" id="resumo-clientes"></p><label class="campo" style="margin-top:8px"><span class="so-leitor">Filtrar clientes</span><input id="filtro-clientes" type="search" autocomplete="off" placeholder="Filtrar esta lista" value="${esc(E.filtroClientes)}" style="font-size:1rem"></label>`;
+  }
+  $('#resumo-clientes').textContent = `${l.length} ${l.length === 1 ? 'carro na ficha' : 'carros no fichário'}`;
+  const f = norm(E.filtroClientes).replace(/-/g, ''), m = f ? l.filter(x => norm(x.placa + ' ' + x.nome + ' ' + x.modelo).replace(/-/g, '').includes(f)) : l;
+  pintar($('#fila-lista'), m.length ? `<ul>${m.map(x => `<li><a class="cartao" style="min-height:66px" href="#/clientes/${encodeURIComponent(x.chave)}" data-foco="cl-${esc(x.chave)}" ${c && c.chave === x.chave ? 'aria-current="true"' : ''}>${placaHTML(x.placa)}<span class="cartao-modelo">${esc(x.nome)}</span><span class="cartao-hora">${x.visitas ? x.visitas + 'x' : 'novo'}</span><span class="cartao-servico">${esc(x.modelo)}</span><span class="cartao-vaga">${x.ultima ? dm(x.ultima) : x.proxima ? 'marcado' : x.fichas.some(a => a.status === 'em_servico' || a.status === 'pronto') ? 'na loja' : ''}</span></a></li>`).join('')}</ul>` : `<div class="vazio"><h2>${l.length ? 'Ninguém com esse nome ou placa' : 'Fichário vazio'}</h2><p>${l.length ? 'Confira a placa ou apague o filtro.' : 'Cada carro atendido ganha o histórico dele aqui.'}</p></div>`);
+  const el = $('#detalhe');
+  if (!c) { pintar(el, `<div class="volta"><a class="btn btn-linha" href="#/clientes">${ic('volta')} Clientes</a></div><div class="prancheta"><div class="rolagem"><div class="folha"><div class="vazio" style="padding:70px 20px"><h2>Nenhum carro para mostrar</h2><p>Escolha um carro na lista.</p></div></div></div></div>`); return; }
+  const vis = c.fichas.slice().reverse(), cont = {}; c.fichas.filter(a => a.status === 'entregue').forEach(a => cont[a.servico.tipo] = (cont[a.servico.tipo] || 0) + 1);
+  const fav = Object.keys(cont).sort((a, b) => cont[b] - cont[a])[0], zap = temZap({ cliente: { telefone: c.telefone } });
+  const oi = `Oi, ${c.nome.split(' ')[0]}! Aqui é da ${C.nome}. Quer marcar a próxima lavagem do ${c.modelo}?`;
+  const r = $('.rolagem', el), topo = r && !forcar ? r.scrollTop : 0;
+  pintar(el, `<div class="volta"><a class="btn btn-linha" href="#/clientes">${ic('volta')} Clientes</a><strong>${esc(c.placa || c.modelo)}</strong></div>
+  <div class="prancheta"><div class="rolagem" tabindex="-1"><article class="folha"><header class="folha-topo"><div class="folha-ident">${placaHTML(c.placa, 'placa-g')}<div><h1 tabindex="-1">${esc(c.nome)}</h1><p>${esc(c.modelo)}</p><small>${esc((C.portes[c.porte] || {}).nome || '')}</small></div></div></header>
+    <div class="cliente-acoes"><button type="button" class="btn btn-grafite" data-acao="nova-carro" data-chave="${esc(c.chave)}">Nova ficha deste carro</button>${zap ? `<a class="btn" target="_blank" rel="noopener" href="${esc(U.linkWhats(c.telefone, oi))}">${ic('balao')} Chamar no WhatsApp</a>` : ''}</div>
+    <dl class="campos"><div><dt>WhatsApp</dt><dd>${zap ? esc(U.formatarTelefone(c.telefone)) : 'não anotado'}</dd></div><div><dt>Visitas</dt><dd>${c.visitas}</dd></div><div><dt>Última visita</dt><dd>${c.fichas.some(a => a.status === 'em_servico' || a.status === 'pronto') ? 'está na loja' : c.ultima ? curto(c.ultima) : 'ainda não veio'}</dd></div>${ehDono() ? `<div><dt>Total gasto</dt><dd>${brl(c.gasto)}</dd></div>` : `<div><dt>Próxima</dt><dd>${c.proxima ? curto(c.proxima.data) : 'não marcada'}</dd></div>`}</dl>
+    <section class="bloco"><div class="bloco-topo"><h2>Histórico de lavagens</h2>${fav ? `<span>costuma fazer: ${esc((U.servico(fav) || {}).curto || '')}</span>` : ''}</div><ul class="visitas">${vis.map(a => `<li><a href="#/ficha/${esc(a.id)}"><time>${curto(a.data)}</time><span><b>${esc(servicoDe(a).nome)}</b>${a.servico.extras.length ? `<small>${esc(nomesExtras(a).join(', '))}</small>` : ''}</span><em>${num(a.servico.valorTotal)}<small style="display:block">${NOMES[a.status].toLowerCase()}</small></em></a></li>`).join('')}</ul></section></article></div></div>`);
+  const r2 = $('.rolagem', el); if (r2) r2.scrollTop = topo;
+}
+
+/* ---------------- CAIXA (só dono) ---------------- */
+function contas(l) {
+  const val = l.filter(a => a.status !== 'cancelado'), rec = val.filter(a => a.pagamento.pago), s = x => x.reduce((t, a) => t + a.servico.valorTotal, 0);
+  const aberto = val.filter(a => !a.pagamento.pago && a.status !== 'agendado'), prev = val.filter(a => !a.pagamento.pago && a.status === 'agendado');
+  return { rec, total: s(rec), aberto, aReceber: s(aberto), prev, previsto: s(prev), ticket: rec.length ? s(rec) / rec.length : 0 };
+}
+function agrupar(l, chave, nome) {
+  const m = {}; l.forEach(a => { const k = chave(a); (m[k] = m[k] || { nome: nome(k), n: 0, v: 0 }).n++; m[k].v += a.servico.valorTotal; });
+  return Object.values(m).sort((a, b) => b.v - a.v);
+}
+function barras(linhas, o) {
+  o = o || {}; const max = Math.max(1, ...linhas.map(x => x.v));
+  if (!linhas.some(x => x.v)) return '<p class="nota-passos">Nada recebido neste período.</p>';
+  return `<table class="barras"><tbody>${linhas.map(x => `<tr><th scope="row">${esc(x.nome)}<small>${x.n} ${x.n === 1 ? 'carro' : 'carros'}</small></th><td><span class="barra ${x.hoje ? 'barra-hoje' : ''} ${x.v ? '' : 'barra-zero'}" style="width:${x.v ? Math.max(3, x.v / max * 100).toFixed(1) : 0}%"></span></td><td>${num(x.v)}</td></tr>`).join('')}</tbody></table>`;
+}
+function reciboHTML(dia) {
+  const l = E.lista.filter(a => dataCaixa(a) === dia), c = contas(l), pg = agrupar(c.rec, a => a.pagamento.forma || '', k => k ? nomeForma(k) : 'Sem forma anotada');
+  return `<section class="recibo" aria-label="Caixa do dia ${dm(dia)}"><div class="recibo-topo"><img src="${LOGO}" alt="Auto Limpo" width="66" height="66"><strong>Caixa do dia</strong><small>${longo(dia)}/${dia.slice(0, 4)}</small><small>${esc(C.endereco.split(',').slice(0, 2).join(','))}</small></div>
+  <table><tbody>${c.rec.length ? c.rec.map(a => `<tr><td>${a.hora} <b>${esc(a.carro.placa || a.carro.modelo)}</b><br><small>${esc(servicoDe(a).nome)}${a.pagamento.forma ? ', ' + nomeForma(a.pagamento.forma).toLowerCase() : ''}</small></td><td>${num(a.servico.valorTotal)}</td></tr>`).join('') : '<tr class="folga"><td colspan="2">Nenhum valor recebido ainda.</td></tr>'}
+  <tr class="corte totalzao folga"><th scope="row">RECEBIDO</th><td>${num(c.total)}</td></tr>
+  ${pg.map((x, i) => `<tr class="${i ? '' : 'corte'}"><th scope="row">${esc(x.nome)}</th><td>${num(x.v)}</td></tr>`).join('')}
+  <tr class="corte"><th scope="row">Carros pagos</th><td>${c.rec.length}</td></tr><tr><th scope="row">Ticket médio</th><td>${num(c.ticket)}</td></tr>
+  <tr><th scope="row">A receber (${c.aberto.length})</th><td>${num(c.aReceber)}</td></tr><tr><th scope="row">Ainda vão chegar (${c.prev.length})</th><td>${num(c.previsto)}</td></tr></tbody></table></section>`;
+}
+function fichasPeriodo() {
+  if (E.periodo === 'dia') return E.lista.filter(a => dataCaixa(a) === E.diaCaixa);
+  const s = segundaDe(E.diaCaixa), f = U.somaDias(s, 6);
+  return E.lista.filter(a => { const d = dataCaixa(a); return d >= s && d <= f; });
+}
+function htmlCaixa() {
+  const dia = E.diaCaixa, seg = segundaDe(dia), h = hoje();
+  const sem = Array.from({ length: 7 }, (_, i) => U.somaDias(seg, i)).map(d => { const l = contas(E.lista.filter(a => dataCaixa(a) === d)); return { d, nome: curto(d), n: l.rec.length, v: l.total, hoje: d === dia }; }).filter(x => U.expediente(x.d) || x.v);
+  const csem = contas(E.lista.filter(a => { const d = dataCaixa(a); return d >= seg && d <= U.somaDias(seg, 6); }));
+  const pas = contas(E.lista.filter(a => { const d = dataCaixa(a); return d >= U.somaDias(seg, -7) && d < seg; }));
+  const per = contas(fichasPeriodo()), nomePer = E.periodo === 'dia' ? falado(dia) : 'semana de ' + dm(seg);
+  return `<div class="vista-topo"><div><h1>Caixa</h1><p>O valor entra no dia em que o carro é entregue.</p></div>
+    <div class="passa-dia"><button type="button" data-acao="dia-caixa" data-n="-1" data-foco="c-" aria-label="Dia anterior">‹</button><button type="button" data-acao="dia-caixa" data-n="0" data-foco="c0" aria-label="Voltar para hoje">${dia === h ? 'hoje ' + dm(dia) : curto(dia)}</button><button type="button" data-acao="dia-caixa" data-n="1" data-foco="c+" aria-label="Próximo dia">›</button></div></div>
+  <div class="caixa-grade"><div style="display:grid;gap:14px;min-width:0">${reciboHTML(dia)}<div class="outras" style="max-width:400px;width:100%;justify-self:center"><button type="button" class="btn" data-acao="imprimir-caixa">${ic('imprimir')} Imprimir ou PDF</button><button type="button" class="btn" data-acao="baixar-csv">Baixar planilha</button></div></div>
+  <div class="analise"><section class="quadro-papel cheio"><h2>Semana de ${dm(seg)} a ${dm(U.somaDias(seg, 5))}</h2><dl class="numeros" style="margin:12px 0 8px"><div><dt>Recebido</dt><dd>${brl(csem.total)}</dd></div><div><dt>Ticket médio</dt><dd>${brl(csem.ticket)}</dd></div><div><dt>Semana anterior</dt><dd>${brl(pas.total)}</dd></div></dl>${barras(sem)}</section>
+    <div class="cheio" style="display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between"><h2 style="font:italic 800 1.16rem/1.2 var(--titulo)">De onde veio o dinheiro, ${nomePer}</h2><div class="troca" role="group" aria-label="Período"><button type="button" data-acao="periodo" data-p="dia" data-foco="pd" aria-pressed="${E.periodo === 'dia'}">Dia</button><button type="button" data-acao="periodo" data-p="semana" data-foco="ps" aria-pressed="${E.periodo === 'semana'}">Semana</button></div></div>
+    <section class="quadro-papel cheio"><h2>Por serviço</h2>${barras(agrupar(per.rec, a => a.servico.tipo, k => (U.servico(k) || { nome: k }).nome))}</section>
+    <section class="quadro-papel"><h2>Por pagamento</h2>${barras(agrupar(per.rec, a => a.pagamento.forma || '', k => k ? nomeForma(k) : 'Sem forma'))}</section>
+    <section class="quadro-papel"><h2>Por origem</h2>${barras(agrupar(per.rec, a => a.origem, k => ORIGEM[k] || k))}</section></div></div>`;
+}
+function baixarCSV() {
+  const q = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
+  const seg = segundaDe(E.diaCaixa), l = E.lista.filter(a => { const d = dataCaixa(a); return d >= seg && d <= U.somaDias(seg, 6) && a.status !== 'cancelado'; });
+  const csv = [['Data no caixa', 'Hora', 'Placa', 'Modelo', 'Cliente', 'Serviço', 'Adicionais', 'Desconto', 'Total', 'Forma', 'Pago', 'Status', 'Origem'].map(q).join(';')]
+    .concat(l.map(a => [dataCaixa(a), a.hora, a.carro.placa, a.carro.modelo, a.cliente.nome, servicoDe(a).nome, nomesExtras(a).join(', '), num(a.servico.desconto), num(a.servico.valorTotal), a.pagamento.forma ? nomeForma(a.pagamento.forma) : '', a.pagamento.pago ? 'sim' : 'não', NOMES[a.status], ORIGEM[a.origem]].map(q).join(';'))).join('\r\n');
+  const u = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' })), k = document.createElement('a');
+  k.href = u; k.download = `caixa-auto-limpo-semana-${seg}.csv`; document.body.appendChild(k); k.click(); k.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+  avisar('Planilha da semana baixada.');
+}
+
+/* ---------------- EQUIPE (só dono) ---------------- */
+function carregarEquipe() { D.listarMembros().then(m => { E.membros = m; if (E.rota.nome === 'equipe') pintarTudo(); }).catch(falhou); }
+function htmlEquipe() {
+  const m = E.membros;
+  return `<div class="vista-topo"><div><h1>Equipe</h1><p>Funcionário vê a fila, a agenda, os inundados e os clientes. Caixa e equipe ficam só com o dono.</p></div></div>
+  ${m ? `<div class="crachas">${m.map(x => { const eu = E.usuario && (x.id === E.usuario.uid || (x.email || '').toLowerCase() === (E.usuario.email || '').toLowerCase()); return `<article class="cracha"><h2>${esc(x.nome || x.email)}</h2><p>${esc(x.email || x.id)}</p><span class="papel ${x.papel === 'dono' ? 'papel-dono' : ''}">${x.papel === 'dono' ? 'Dono' : 'Funcionário'}${x.convite ? ', convite enviado' : ''}</span><br>${eu ? '<span class="btn btn-linha" style="text-decoration:none;cursor:default">Você</span>' : `<button type="button" class="btn btn-linha btn-perigo" data-acao="tirar-membro" data-id="${esc(x.id)}">Tirar da equipe</button>`}</article>`; }).join('')}</div>` : '<p>Abrindo a lista...</p>'}
+  <form class="form-equipe" id="form-equipe" novalidate><h2 class="form-legenda" style="float:none">Adicionar pessoa</h2><div class="grade-campos"><label class="campo"><span>Nome</span><input name="nome" maxlength="60" autocomplete="off" required></label><label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="off" autocapitalize="none" required></label>
+    <div class="cheio"><span class="campo-rotulo" id="r-papel">O que essa pessoa pode ver</span><div class="ops ops-2" role="radiogroup" aria-labelledby="r-papel"><label class="op"><input type="radio" name="papel" value="funcionario" checked><span>Funcionário<small>Fila, agenda, inundados e clientes</small></span></label><label class="op"><input type="radio" name="papel" value="dono"><span>Dono<small>Tudo, com caixa e equipe</small></span></label></div></div></div>
+    <p class="erro" id="equipe-erro" role="alert"></p><button class="btn btn-acao" type="submit">Adicionar à equipe</button></form>`;
+}
+
+/* ---------------- impressão ---------------- */
+function htmlImpressao(a) {
+  const s = servicoDe(a), p = progresso(a), sub = U.valor(a.servico.tipo, a.carro.porte, a.servico.extras), aj = a.servico.valorTotal - (sub - a.servico.desconto);
+  return `<div class="imp"><div class="imp-topo"><img src="${LOGO}" alt=""><div><strong>Ficha do carro</strong><small>${esc(C.nome)}, ${esc(C.endereco)}<br>WhatsApp ${esc(C.whatsappExibicao)} · Instagram @${esc(C.instagram)}</small></div><div>Ficha ${esc(a.id.slice(-5).toUpperCase())}<br>${curto(a.data)}/${a.data.slice(0, 4)}<br>${a.hora}</div></div>
+  <div class="imp-carro">${placaHTML(a.carro.placa, 'placa-g')}<div><h2>${esc(a.carro.modelo)}</h2>${esc(s.nome)}</div><span class="carimbo carimbo-${a.status}"><b>${NOMES[a.status]}</b></span></div>
+  <dl class="campos"><div><dt>Dono do carro</dt><dd>${esc(a.cliente.nome)}</dd></div><div><dt>WhatsApp</dt><dd>${esc(U.formatarTelefone(a.cliente.telefone) || '-')}</dd></div><div><dt>Porte</dt><dd>${esc((C.portes[a.carro.porte] || {}).nome || '')}</dd></div><div><dt>${esc(C.rotuloBox)}</dt><dd>${a.box || '-'}</dd></div></dl>
+  <div class="imp-duas"><div><h3>Passo a passo</h3><ol class="imp-passos">${p.passos.map(x => `<li class="${p.m[x] || p.semAnotar ? 'feito' : ''}"><span class="mini-caixa"></span>${esc(x)}${p.m[x] ? `<time>${dm(dataDe(p.m[x]))} ${horaDe(p.m[x])}</time>` : ''}</li>`).join('')}</ol></div>
+  <div><h3>Valor</h3><table class="valores"><tbody><tr><td>${esc(s.nome)}</td><td>${num(s.preco[a.carro.porte])}</td></tr>${a.servico.extras.map(x => `<tr><td>+ ${esc((U.extra(x) || { nome: x }).nome)}</td><td>${num(U.precoExtra(x, a.carro.porte))}</td></tr>`).join('')}${a.servico.desconto ? `<tr><td>Desconto</td><td>- ${num(a.servico.desconto)}</td></tr>` : ''}${Math.abs(aj) > 0.009 ? `<tr><td>Valor combinado</td><td>${aj > 0 ? '+ ' : '- '}${num(Math.abs(aj))}</td></tr>` : ''}</tbody><tfoot><tr><td>Total</td><td>${brl(a.servico.valorTotal)}</td></tr></tfoot></table>
+  <p style="margin-top:8px">${a.pagamento.pago ? `Pago${a.pagamento.forma ? ' em ' + nomeForma(a.pagamento.forma).toLowerCase() : ''}` : 'A receber'}</p></div></div>
+  <h3>Observações</h3><div class="imp-obs">${esc(a.obs)}</div><div class="imp-assina"><span>Assinatura do cliente na entrega</span><span>Conferido por</span></div></div>`;
+}
+function prepararImpressao() {
+  const el = $('#impressao'), n = E.rota.nome, a = achar(idAberto() || '');
+  if (!E.usuario) return;
+  if (n === 'caixa' && ehDono()) el.innerHTML = `<div class="imp">${reciboHTML(E.diaCaixa)}</div>`;
+  else if (a) el.innerHTML = htmlImpressao(a);
+  else if (n === 'clientes') el.innerHTML = `<div class="imp">${($('#detalhe .folha') || { outerHTML: '' }).outerHTML}</div>`;
+  else { const l = $('#larga'); el.innerHTML = `<div class="imp">${l ? l.innerHTML : ''}</div>`; }
+}
+window.addEventListener('beforeprint', prepararImpressao);
+async function imprimir() { prepararImpressao(); await Promise.race([Promise.all($$('#impressao img').map(i => i.decode ? i.decode().catch(() => {}) : 0)), new Promise(r => setTimeout(r, 400))]); window.print(); }
+
+/* ---------------- BUSCA ---------------- */
+let opSel = -1;
+function buscar() {
+  const v = $('#busca').value, cx = $('#busca-lista'), b = norm(v).trim(), bp = b.replace(/[^a-z0-9]/g, '');
+  opSel = -1;
+  if (bp.length < 2) return fecharBusca();
+  const bate = (placa, nome, modelo) => norm(placa).replace('-', '').includes(bp) || norm(nome).includes(b) || norm(modelo).startsWith(b);
+  const ab = E.lista.filter(a => !['entregue', 'cancelado'].includes(a.status) && bate(a.carro.placa, a.cliente.nome, a.carro.modelo)).slice(0, 5);
+  const cs = carros().filter(c => bate(c.placa, c.nome, c.modelo)).slice(0, 6), placa = U.formatarPlaca(v);
+  let i = 0;
+  const op = (h, pl, t, s) => `<div class="busca-op" role="option" id="op-${i++}" aria-selected="false" data-acao="abrir-busca" data-ir="${esc(h)}">${pl}<span class="txt">${t}<small>${s}</small></span></div>`;
+  cx.innerHTML = (ab.length ? '<h3>Fichas abertas</h3>' + ab.map(a => op('#/ficha/' + a.id, placaHTML(a.carro.placa), `${esc(a.carro.modelo)}, ${esc(a.cliente.nome)}`, `${NOMES[a.status].toLowerCase()}, ${falado(a.data)} ${a.hora}`)).join('') : '') +
+    (cs.length ? '<h3>Histórico do carro</h3>' + cs.map(c => op('#/clientes/' + encodeURIComponent(c.chave), placaHTML(c.placa), esc(c.nome), `${esc(c.modelo)}, ${c.visitas} ${c.visitas === 1 ? 'visita' : 'visitas'}`)).join('') : '') +
+    (!ab.length && !cs.length ? `<p class="busca-nada">Nada com "${esc(v)}".</p>` : '') + (placa && !ab.length ? op('nova:' + placa, '', `Abrir ficha nova para ${placa}`, 'a placa já vai preenchida') : '');
+  cx.hidden = false; $('#busca').setAttribute('aria-expanded', 'true');
+}
+function fecharBusca() { $('#busca-lista').hidden = true; const b = $('#busca'); b.setAttribute('aria-expanded', 'false'); b.removeAttribute('aria-activedescendant'); opSel = -1; }
+function abrirBusca(el) {
+  const h = el.dataset.ir; $('#busca').value = ''; $('#busca').blur(); fecharBusca();
+  if (h.startsWith('nova:')) { E.rascunho = { placa: h.slice(5) }; E.form = null; ir('#/nova'); } else ir(h);
+}
+$('#busca').addEventListener('input', buscar);
+$('#busca').addEventListener('focus', buscar);
+$('#busca').addEventListener('keydown', e => {
+  const ops = $$('#busca-lista .busca-op');
+  if (e.key === 'Escape') { $('#busca').value = ''; fecharBusca(); $('#busca').blur(); }
+  else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && ops.length) {
+    e.preventDefault(); opSel = (opSel + (e.key === 'ArrowDown' ? 1 : -1) + ops.length) % ops.length;
+    ops.forEach((o, i) => o.setAttribute('aria-selected', i === opSel)); ops[opSel].scrollIntoView({ block: 'nearest' }); $('#busca').setAttribute('aria-activedescendant', ops[opSel].id);
+  } else if (e.key === 'Enter' && ops.length) { e.preventDefault(); abrirBusca(ops[Math.max(0, opSel)]); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && E.usuario && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !$('#dialogo').open && $('#busca').offsetParent) { e.preventDefault(); $('#busca').focus(); }
+  if (e.key === 'Escape' && !$('#menu').hidden) { fecharMenu(); $('#btn-pessoa').focus(); }
+});
+
+/* ---------------- menu da pessoa ---------------- */
+function fecharMenu() { $('#menu').hidden = true; $('#btn-pessoa').setAttribute('aria-expanded', 'false'); }
+function pintarMenu() {
+  const u = E.usuario;
+  $('#btn-pessoa').textContent = (u.nome || u.email || '?').trim().split(/\s+/).filter(x => !/^d[aeo]s?$/i.test(x)).slice(0, 2).map(x => x[0]).join('').toUpperCase();
+  $('#btn-pessoa').setAttribute('aria-label', `Menu de ${u.nome}`);
+  $('#menu').innerHTML = `<div class="menu-quem"><strong>${esc(u.nome)}</strong><small>${ehDono() ? 'Dono' : 'Funcionário'}, ${esc(u.email)}</small></div>
+    <a href="../landing-page/">Página do cliente</a><a href="../whatsapp/">Atendimento automático</a>${D.modo === 'demo' ? '<hr><button type="button" data-acao="exemplo">Carregar dados de exemplo</button><button type="button" data-acao="limpar">Limpar dados</button>' : ''}<hr><button type="button" data-acao="sair">${ic('sair')} Sair</button>${D.modo === 'demo' ? '<p class="menu-pe">Protótipo de demonstração criado pela AVO Soluções Digitais.</p>' : ''}`;
+}
+
+/* ---------------- dados de exemplo ---------------- */
+async function carregarExemplo() {
+  if (E.lista.length) { const r = await perguntar('Já existem fichas na prancheta', `${E.lista.length === 1 ? 'Já tem 1 ficha' : 'Já são ' + E.lista.length + ' fichas'}. Os exemplos entram junto, sem apagar nada.`, [{ rotulo: 'Juntar os exemplos', valor: 1, classe: 'btn-grafite' }, { rotulo: 'Voltar', valor: 0, classe: 'btn-linha' }]); if (!r) return; }
+  E.semeando = true;
+  const antesN = E.lista.length, h = hoje(), agora = U.agoraMin(), cria = async d => { try { return await D.criarAgendamento(Object.assign({ origem: 'balcao' }, d)); } catch (e) { return null; } };
+  const vistos = (tipo, marcas) => { const ps = U.servico(tipo).passos, o = {}; marcas.forEach(([i, d, hr]) => { const em = isoEm(d, hr); if (new Date(em) < new Date()) o[ps[i]] = em; }); return o; };
+  const antes = (d, n) => { let x = U.somaDias(d, -n); while (!U.expediente(x)) x = U.somaDias(x, -1); return x; };
+  try {
+    /* três carros inundados: um atrasado, um no prazo, um que chega no próximo dia útil */
+    const a1 = antes(h, 5), b1 = antes(h, 1), dep = d => proximoAberto(U.somaDias(d, 1)), a2 = dep(a1), a3 = dep(a2);
+    await cria({ cliente: { nome: 'Sérgio Machado', telefone: '51900001187' }, carro: { placa: 'IZR9C05', modelo: 'Prisma', porte: 'M' }, servico: { tipo: 'enchente', extras: [] }, data: a1, hora: '08:00', status: 'em_servico', criadoEm: isoEm(a1, '08:10'), obs: 'Água: chegou no banco. Espuma do carona ainda úmida.',
+      passos: vistos('enchente', [[0, a1, '09:40'], [1, a1, '10:30'], [2, a1, '14:20'], [3, a2, '10:15'], [4, a2, '15:30'], [5, a3, '09:50']]) });
+    await cria({ cliente: { nome: 'Natália Rocha', telefone: '51900004472' }, carro: { placa: 'IYX4B27', modelo: 'Onix', porte: 'P' }, servico: { tipo: 'enchente', extras: [] }, data: b1, hora: '08:30', status: 'em_servico', criadoEm: isoEm(b1, '08:35'), obs: 'Água: só molhou o tapete.',
+      passos: vistos('enchente', [[0, b1, '10:05'], [1, b1, '11:10'], [2, b1, '15:45'], [3, h, '09:10']]) });
+    await cria({ origem: 'whatsapp', cliente: { nome: 'Marcelo Nunes', telefone: '51900006630' }, carro: { placa: 'JAK-7316', modelo: 'Duster', porte: 'M' }, servico: { tipo: 'enchente', extras: ['motor'] }, data: dep(h), hora: '08:00', obs: 'Água: chegou no banco.' });
+    /* um carro pronto e um na vaga agora, se a loja estiver aberta */
+    const ex = U.expediente(h);
+    if (ex && agora < U.hm2min(ex.fecha)) {
+      const ini = m => U.min2hm(Math.max(U.hm2min(ex.abre), Math.floor(m / 30) * 30)), i1 = ini(agora - 65), i2 = ini(agora - 75);
+      if (agora > U.hm2min(ex.abre) + 62) { const p = await cria({ cliente: { nome: 'Camila Becker', telefone: '51900002291' }, carro: { placa: 'IVT2G84', modelo: 'HB20', porte: 'P' }, servico: { tipo: 'geral', extras: [] }, data: h, hora: i1, status: 'em_servico', criadoEm: isoEm(h, i1), passos: vistos('geral', U.servico('geral').passos.map((_, i) => [i, h, U.min2hm(Math.min(agora - 1, U.hm2min(i1) + 9 + i * 9))])) }); if (p) await D.atualizarStatus(p.id, 'pronto'); }
+      await cria({ cliente: { nome: 'Otávio Pereira', telefone: '51900003358' }, carro: { placa: 'IXB7H19', modelo: 'Corolla', porte: 'M' }, servico: { tipo: 'detalhada', extras: ['farois'] }, data: h, hora: i2, status: 'em_servico', criadoEm: isoEm(h, i2), obs: 'Chave reserva no painel.', passos: vistos('detalhada', [0, 1, 2, 3].map(i => [i, h, U.min2hm(Math.min(agora - 1, U.hm2min(i2) + 14 + i * 16))])) });
+    }
+    const ja = {}; (await D.listarAgendamentos()).forEach(a => ja[a.id] = 1);
+    /* movimento mais leve só enquanto sorteia: sobra horário livre para mostrar a agenda e o balcão */
+    const mov = C.movimento && C.movimento.dia;
+    if (mov) { C.movimento.dia = {}; Object.keys(mov).forEach(k => C.movimento.dia[k] = mov[k] * 0.4); }
+    try { await D.carregarExemplo(); } finally { if (mov) C.movimento.dia = mov; }
+    /* vistos plausíveis nas fichas sorteadas */
+    for (const a of await D.listarAgendamentos()) {
+      if (ja[a.id] || a.passos || !['em_servico', 'pronto', 'entregue'].includes(a.status)) continue;
+      const ps = U.servico(a.servico.tipo).passos, i0 = new Date(isoEm(a.data, a.hora)).getTime(), ps2 = {};
+      ps.forEach((x, i) => { const em = i0 + a.duracaoMin * 6e4 * (i + 1) / (ps.length + .3); if (a.status !== 'em_servico' || em < Date.now()) ps2[x] = new Date(em).toISOString(); });
+      await D.atualizarAgendamento(a.id, { passos: ps2 });
+    }
+    E.semeando = false; E.dia = h; ir('#/fila'); avisar(`${E.lista.length - antesN} fichas de exemplo na prancheta.`);
+  } catch (e) { E.semeando = false; falhou(e); }
+  E.lista.forEach(a => E.vistos[a.id] = 1); E.novas = {};
+  pintarTudo(true);
+}
+async function limpar() {
+  const r = await perguntar('Apagar todas as fichas?', 'Some tudo deste navegador, inclusive o que foi marcado pela página do cliente e pelo robô. Não dá para desfazer.', [{ rotulo: 'Apagar tudo', valor: 1, classe: 'btn-perigo' }, { rotulo: 'Voltar', valor: 0, classe: 'btn-grafite' }]);
+  if (!r) return;
+  try { await D.limparDados(); E.novas = {}; ir('#/fila'); avisar('Prancheta em branco.'); } catch (e) { falhou(e); }
+}
+
+/* ---------------- ações ---------------- */
+const aberta = () => achar(idAberto() || '');
+const novaCom = r => { E.rascunho = r; E.form = null; ir('#/nova'); };
+const ACOES = {
+  pular: () => $('#principal').focus(),
+  preencher: el => { const f = $('#form-login'); f.email.value = el.dataset.email; f.senha.value = 'demo1234'; $('#login-erro').hidden = true; $('#login-botao').focus(); },
+  esqueci: () => { const f = $('#form-login'), av = $('#login-aviso'); D.recuperarSenha(f.email.value).then(m => { av.textContent = m; av.hidden = false; $('#login-erro').hidden = true; }).catch(erroLogin); },
+  'primeiro-acesso': () => { E.primeiro = !E.primeiro; $('#login-botao').textContent = E.primeiro ? 'Criar senha e entrar' : 'Entrar'; $('#primeiro-acesso').textContent = E.primeiro ? 'Já tenho senha' : 'Primeiro acesso: criar minha senha'; $('#entrada-sub').textContent = E.primeiro ? 'Use o e-mail que o dono convidou e escolha uma senha.' : 'Entre para ver a fila do dia da Auto Limpo.'; },
+  menu: () => { const m = $('#menu'); m.hidden = !m.hidden; $('#btn-pessoa').setAttribute('aria-expanded', String(!m.hidden)); },
+  sair: () => { fecharMenu(); E.form = null; history.replaceState(null, '', '#/fila'); D.sair().catch(falhou); },
+  exemplo: () => { fecharMenu(); carregarExemplo(); },
+  limpar: () => { fecharMenu(); limpar(); },
+  'abrir-busca': abrirBusca,
+  nova: () => novaCom({ data: E.dia > hoje() && U.expediente(E.dia) ? E.dia : undefined }),
+  'nova-agua': () => novaCom({ tipo: 'enchente' }),
+  'nova-carro': el => { const c = carros().find(x => x.chave === el.dataset.chave); if (c) novaCom({ placa: c.placa, modelo: c.modelo, porte: c.porte, porteManual: true, nome: c.nome, telefone: U.formatarTelefone(c.telefone) }); },
+  repetir: () => { const a = aberta(); if (a) novaCom({ placa: a.carro.placa, modelo: a.carro.modelo, porte: a.carro.porte, porteManual: true, nome: a.cliente.nome, telefone: U.formatarTelefone(a.cliente.telefone) }); },
+  dia: el => { const n = +el.dataset.n; E.dia = n ? U.somaDias(E.dia, n) : hoje(); if (E.rota.nome === 'ficha') ir('#/fila'); else pintarTudo(true); },
+  avancar: () => { const a = aberta(); if (a) avancar(a); },
+  passo: el => {
+    const a = aberta(); if (!a) return;
+    const x = el.dataset.passo, ps = Object.assign({}, a.passos), campos = { passos: ps }, era = a.status;
+    if (ps[x]) delete ps[x]; else { ps[x] = new Date().toISOString(); E.riscar = x; }
+    a.passos = ps;
+    if (era === 'agendado') { campos.status = 'em_servico'; E.carimbar = a.id; }
+    const s = U.servico(a.servico.tipo).passos, tudo = s.every(k => ps[k]);
+    gravar(() => D.atualizarAgendamento(a.id, campos)).then(() => {
+      if (era === 'agendado') avisar('Serviço começou.', { rotulo: 'Desfazer', fn: () => gravar(() => D.atualizarAgendamento(a.id, { status: 'agendado', passos: {} })).catch(falhou) });
+      else if (tudo) { const sg = $('#detalhe .sugestao'); if (sg) sg.scrollIntoView({ block: largo.matches ? 'nearest' : 'center', behavior: 'smooth' }); }
+    }).catch(falhou);
+  },
+  forma: el => { const a = aberta(); if (a) gravar(() => D.atualizarAgendamento(a.id, { pagamento: { forma: a.pagamento.forma === el.dataset.id ? null : el.dataset.id } })).catch(falhou); },
+  pago: () => { const a = aberta(); if (a) gravar(() => D.atualizarAgendamento(a.id, { pagamento: { pago: !a.pagamento.pago } })).catch(falhou); },
+  imprimir, 'imprimir-caixa': imprimir, 'baixar-csv': baixarCSV,
+  'voltar-etapa': () => { const a = aberta(); if (a) mudarStatus(a, VOLTAR_PARA[a.status]); },
+  cancelar: async () => { const a = aberta(); if (!a) return; const r = await perguntar('Cancelar esta ficha?', `${a.carro.placa} ${a.carro.modelo}, ${falado(a.data)} às ${a.hora}. O horário volta a ficar livre.`, [{ rotulo: 'Cancelar ficha', valor: 1, classe: 'btn-perigo' }, { rotulo: 'Manter', valor: 0, classe: 'btn-grafite' }]); if (r) mudarStatus(a, 'cancelado'); },
+  'fechar-form': () => { const id = E.form && E.form.id; E.form = null; ir(id ? '#/ficha/' + id : '#/fila'); },
+  'form-dia': el => { E.form.data = el.dataset.dia; $('#f-data').value = el.dataset.dia; erroCampo('hora', ''); E.form.hora = null; atualizarForm(['horas']); },
+  'form-hora': el => { E.form.hora = el.dataset.hora; erroCampo('hora', ''); atualizarForm(['horas']); },
+  'form-forma': el => { E.form.forma = E.form.forma === el.dataset.id ? null : el.dataset.id; atualizarForm(['formas']); },
+  nivel: el => { const F = E.form; F.obs = ('Água: ' + el.dataset.nome + '. ' + F.obs.replace(/Água: [^.]*\.\s*/, '')).trim(); $('#f-obs').value = F.obs; atualizarForm(['servicos']); },
+  'agendar-em': el => novaCom({ data: el.dataset.data, hora: el.dataset.hora, vaga: +el.dataset.vaga }),
+  semana: el => { const n = +el.dataset.n; E.semana = n ? U.somaDias(E.semana, n) : segundaDe(hoje()); if (!n) E.diaAgenda = hoje(); else E.diaAgenda = U.somaDias(E.diaAgenda, n); pintarTudo(true); },
+  'dia-agenda': el => { E.diaAgenda = el.dataset.dia; pintarTudo(true); },
+  'dia-caixa': el => { const n = +el.dataset.n; E.diaCaixa = n ? U.somaDias(E.diaCaixa, n) : hoje(); pintarTudo(true); },
+  periodo: el => { E.periodo = el.dataset.p; pintarTudo(true); },
+  'tirar-membro': async el => {
+    const m = (E.membros || []).find(x => x.id === el.dataset.id); if (!m) return;
+    if (m.papel === 'dono' && E.membros.filter(x => x.papel === 'dono').length < 2) return avisar('A loja precisa ter pelo menos um dono.');
+    const r = await perguntar(`Tirar ${m.nome || m.email} da equipe?`, 'Essa pessoa deixa de entrar no sistema. As fichas dela continuam.', [{ rotulo: 'Tirar da equipe', valor: 1, classe: 'btn-perigo' }, { rotulo: 'Voltar', valor: 0, classe: 'btn-grafite' }]);
+    if (r) D.removerMembro(m).then(() => { avisar('Pronto, saiu da equipe.'); carregarEquipe(); }).catch(falhou);
+  }
+};
+document.addEventListener('click', e => {
+  if (!e.target.closest('#menu,#btn-pessoa')) fecharMenu();
+  if (!e.target.closest('.busca')) fecharBusca();
+  const el = e.target.closest('[data-acao]');
+  if (!el || el.disabled) return;
+  const f = ACOES[el.dataset.acao];
+  if (f) { e.preventDefault(); f(el, e); }
+});
+/* campos do formulário */
+document.addEventListener('input', e => {
+  const t = e.target, F = E.form;
+  if (t.id === 'filtro-clientes') { E.filtroClientes = t.value; pintarClientes(); return; }
+  if (t.dataset.bilhete) { (E.bilhetes = E.bilhetes || {})[t.dataset.bilhete] = t.value; const k = document.querySelector(`[data-zap="${CSS.escape(t.dataset.bilhete)}"]`), a = achar(t.dataset.bilhete); if (k && a) k.href = linkZap(a, t.value); return; }
+  if (!F || !t.form || t.form.id !== 'form-ficha') return;
+  if (t.name === 'placa') { F.placa = t.value = t.value.toUpperCase().replace(/[^A-Z0-9-]/g, ''); if (U.formatarPlaca(F.placa)) erroCampo('placa', ''); reconhecer(); }
+  else if (t.name === 'modelo') { F.modelo = t.value; if (t.value.trim().length > 1) erroCampo('modelo', ''); const p = porteDoModelo(t.value); if (p && !F.porteManual && p !== F.porte) { F.porte = p; erroCampo('porte', ''); atualizarForm(['portes', 'servicos', 'extras', 'total']); } }
+  else if (t.name === 'nome') { F.nome = t.value; if (t.value.trim().length > 1) erroCampo('nome', ''); }
+  else if (t.name === 'telefone') { F.telefone = t.value; }
+  else if (t.name === 'desconto') { F.desconto = lerNum(t.value) || 0; atualizarForm(['total']); }
+  else if (t.name === 'manual') { F.manual = lerNum(t.value); atualizarForm(['total']); }
+  else if (t.name === 'obs') F.obs = t.value;
+});
+document.addEventListener('change', e => {
+  const t = e.target, F = E.form;
+  if (t.id === 'obs') {
+    const a = achar($('#detalhe').dataset.id); if (!a || a.obs === t.value) return;
+    E.segurar = Date.now() + 350;
+    gravar(() => D.atualizarAgendamento(a.id, { obs: t.value })).then(() => avisar('Observação salva.')).catch(falhou); return;
+  }
+  if (!F || !t.form || t.form.id !== 'form-ficha') return;
+  if (t.name === 'porte') { F.porte = t.value; F.porteManual = true; erroCampo('porte', ''); atualizarForm(['servicos', 'extras', 'total']); }
+  else if (t.name === 'tipo') { F.tipo = t.value; F.extras = U.extrasValidos(F.tipo, F.extras); atualizarForm(['servicos', 'extras', 'horas', 'total']); }
+  else if (t.name === 'extra') { F.extras = t.checked ? F.extras.concat(t.value) : F.extras.filter(x => x !== t.value); atualizarForm(['horas', 'total']); }
+  else if (t.name === 'data') { if (t.value) { F.data = t.value; erroCampo('hora', ''); F.hora = null; atualizarForm(['horas']); } }
+  else if (t.name === 'vaga') { F.vaga = +t.value; atualizarForm(['horas']); }
+  else if (t.name === 'telefone') { F.telefone = t.value = U.formatarTelefone(t.value); const n = U.soDigitos(t.value).length; erroCampo('telefone', !n || n === 10 || n === 11 ? '' : 'Número incompleto. Use DDD e número.'); }
+  else if (t.name === 'placa') { const p = U.formatarPlaca(F.placa); if (p) F.placa = t.value = p; else if (F.placa) erroCampo('placa', 'Confira a placa: ABC-1234 ou ABC1D23.'); }
+  else if (t.name === 'pago') F.pago = t.checked;
+  else if (t.name === 'origem') F.origem = t.value;
+  else if (t.name === 'comecar') F.comecar = t.checked;
+});
+document.addEventListener('submit', e => {
+  const f = e.target;
+  if (f.id === 'form-ficha') { e.preventDefault(); salvarForm(); }
+  else if (f.id === 'form-equipe') {
+    e.preventDefault(); const er = $('#equipe-erro');
+    if (f.nome.value.trim().length < 2) { er.textContent = 'Escreva o nome da pessoa.'; f.nome.focus(); return; }
+    D.salvarMembro({ nome: f.nome.value, email: f.email.value, papel: f.papel.value }).then(m => { if (document.activeElement) document.activeElement.blur(); avisar(m, { tempo: 8000 }); carregarEquipe(); f.reset(); }).catch(x => { er.textContent = x.message; });
+  } else if (f.id === 'form-login') { e.preventDefault(); entrarPeloForm(f); }
+});
+
+/* ---------------- login ---------------- */
+function erroLogin(e) { const el = $('#login-erro'); el.textContent = e && e.message || 'Não deu para entrar.'; el.hidden = false; $('#login-aviso').hidden = true; }
+function entrarPeloForm(f) {
+  const em = f.email.value.trim(), se = f.senha.value;
+  if (!em || !se) return erroLogin({ message: 'Preencha o e-mail e a senha.' });
+  const b = $('#login-botao'); b.disabled = true;
+  (E.primeiro ? D.criarConta(em, se) : D.login(em, se, f.lembrar.checked)).then(entrar).catch(erroLogin).then(() => { b.disabled = false; });
+}
+function entrar(u) {
+  if (!u || !u.papel) return;
+  if (E.usuario && E.usuario.uid === u.uid && E.usuario.papel === u.papel) return;
+  E.usuario = u; E.vista = null; E.dia = hoje();
+  $('#entrada').hidden = true; $('#app').hidden = false; $('#faixa').hidden = D.modo !== 'demo';
+  $('#form-login').reset(); $('#login-erro').hidden = true; $('#login-aviso').hidden = true;
+  pintarMenu();
+  if (E.parar) E.parar();
+  E.parar = D.ouvirMudancas(aoMudar);
+  aplicarRota();
+  if (!D.armazenamentoOk()) avisar('Este navegador não está guardando os dados. Eles somem ao fechar a página.', { tempo: 9000 });
+  clearInterval(E.timer); E.timer = setInterval(relogio, 20000);
+}
+function mostrarEntrada() {
+  if (E.parar) { E.parar(); E.parar = null; }
+  clearInterval(E.timer);
+  Object.assign(E, { usuario: null, lista: [], carregou: false, vistos: {}, novas: {}, vista: null, form: null });
+  $('#principal').innerHTML = ''; $('#impressao').innerHTML = ''; $('#avisos').innerHTML = '';
+  document.body.classList.remove('ficha-aberta');
+  $('#app').hidden = true; $('#entrada').hidden = false; document.title = 'Entrar · Auto Limpo';
+  $('#demo-acessos').hidden = D.modo !== 'demo'; $('#primeiro-acesso').hidden = D.modo === 'demo';
+}
+function aoMudar(lista) {
+  const primeira = !E.carregou;
+  E.lista = (lista || []).filter(a => a && a.id && a.carro && a.cliente && a.servico && a.data).map(a => { a.servico.extras = a.servico.extras || []; a.pagamento = a.pagamento || {}; a.obs = a.obs || ''; return a; })
+    .sort((x, y) => (x.data + x.hora).localeCompare(y.data + y.hora));
+  E.carregou = true;
+  const novas = E.lista.filter(a => !E.vistos[a.id]); novas.forEach(a => E.vistos[a.id] = 1);
+  if (!primeira && !E.semeando && !E.criando) {
+    const de = novas.filter(a => !E.minhas[a.id]);
+    de.slice(0, 40).forEach(a => E.novas[a.id] = 1);
+    if (de.length > 2) avisar(`${de.length} fichas novas entraram na agenda.`, { ficha: true });
+    else de.forEach(a => avisar(`${{ site: 'Marcou pelo site', whatsapp: 'Marcou pelo WhatsApp', balcao: 'Ficha nova no balcão' }[a.origem]}: ${a.carro.placa || a.carro.modelo || a.cliente.nome}, ${servicoDe(a).curto}, ${falado(a.data)} às ${a.hora}`, { ficha: true, rotulo: 'Abrir', tempo: 12000, fn: () => ir('#/ficha/' + a.id) }));
+  }
+  if (primeira && E.rota.nome === 'ficha') aplicarRota(); else pedirPintura();
+}
+function relogio() {
+  if (E.hojeVisto !== hoje()) { E.hojeVisto = hoje(); E.dia = hoje(); E.diaCaixa = hoje(); pedirPintura(); return; }
+  $$('[data-tempo]').forEach(el => { const a = achar(el.dataset.tempo), t = a && tempoServico(a); if (t) el.textContent = fmtDur(t.min); });
+}
+window.addEventListener('hashchange', aplicarRota);
+const trocaLargura = () => { if (E.usuario) pintarTudo(true); };
+if (largo.addEventListener) largo.addEventListener('change', trocaLargura); else largo.addListener(trocaLargura);
+
+D.pronto().catch(e => { mostrarEntrada(); erroLogin(e); });
+D.aoMudarUsuario(u => { if (u && u.papel) entrar(u); else mostrarEntrada(); });
+})();
+</script>
+</body>
+</html>

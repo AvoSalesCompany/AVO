@@ -1,0 +1,78 @@
+rules_version = '2';
+
+// Auto Limpo — regras do Cloud Firestore (plano gratuito Spark).
+// Estrutura: lojas/{LOJA_ID}/agendamentos | ocupacao | membros | convites  (LOJA_ID = "05-auto-limpo")
+// • Público (landing page e robô do WhatsApp): só CRIA agendamento com status "agendado" e campos válidos,
+//   e a ocupação do horário (data, hora, box), se ela ainda não existir. Lê só a ocupação (sem dado pessoal).
+// • Membros (dono e funcionários): leem e atualizam agendamentos. Só o dono gerencia a equipe e apaga.
+// • Se mudar os ids de serviço em comum/config.js, atualize a lista de "servico.tipo" abaixo.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function logado() { return request.auth != null; }
+    function caminho(loja, col, id) { return /databases/$(database)/documents/lojas/$(loja)/$(col)/$(id); }
+    function membro(loja) { return logado() && exists(caminho(loja, 'membros', request.auth.uid)); }
+    function dono(loja) { return membro(loja) && get(caminho(loja, 'membros', request.auth.uid)).data.papel == 'dono'; }
+    function texto(s, max) { return s is string && s.size() <= max; }
+
+    function agendamentoPublicoValido(d, id) {
+      return d.keys().hasOnly(['id', 'criadoEm', 'origem', 'cliente', 'carro', 'servico', 'data', 'hora', 'duracaoMin', 'box', 'status', 'pagamento', 'obs', 'historicoStatus'])
+        && d.keys().hasAll(['id', 'origem', 'cliente', 'carro', 'servico', 'data', 'hora', 'duracaoMin', 'box', 'status', 'pagamento', 'historicoStatus'])
+        && d.id == id
+        && d.status == 'agendado'
+        && d.origem in ['site', 'whatsapp']
+        && d.data is string && d.data.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && d.hora is string && d.hora.matches('^[0-9]{2}:[0-9]{2}$')
+        && d.box is int && d.box >= 1 && d.box <= 10
+        && d.duracaoMin is int && d.duracaoMin >= 15 && d.duracaoMin <= 600
+        && texto(d.cliente.nome, 80) && d.cliente.nome.size() >= 2
+        && texto(d.cliente.telefone, 13)
+        && texto(d.carro.placa, 8) && texto(d.carro.modelo, 40)
+        && d.carro.porte in ['P', 'M', 'G']
+        && d.servico.tipo in ['geral', 'detalhada', 'higienizacao', 'enchente']
+        && d.servico.extras is list && d.servico.extras.size() <= 6
+        && d.servico.valorTotal is number && d.servico.valorTotal >= 0 && d.servico.valorTotal <= 3000
+        && d.pagamento.pago == false
+        && texto(d.obs, 500)
+        && d.historicoStatus is list && d.historicoStatus.size() == 1;
+    }
+
+    function ocupacaoValida(loja, d, slot) {
+      return d.keys().hasOnly(['data', 'hora', 'box', 'agendamentoId'])
+        && d.data is string && d.hora is string && d.box is int && d.agendamentoId is string
+        && slot == d.data + '_' + d.hora.replace(':', '') + '_' + string(d.box)
+        // a ocupação só nasce junto com o agendamento correspondente (mesmo lote de escrita)
+        && existsAfter(caminho(loja, 'agendamentos', d.agendamentoId));
+    }
+
+    match /lojas/{loja} {
+
+      match /agendamentos/{id} {
+        allow create: if membro(loja) || agendamentoPublicoValido(request.resource.data, id);
+        allow read, update: if membro(loja);
+        allow delete: if dono(loja);
+      }
+
+      match /ocupacao/{slot} {
+        allow read: if true;                                  // só data, hora e box: sem dado pessoal
+        allow create: if ocupacaoValida(loja, request.resource.data, slot);  // "create" falha se o horário já existe
+        allow update, delete: if membro(loja);
+      }
+
+      match /membros/{uid} {
+        allow read: if membro(loja) || (logado() && request.auth.uid == uid);
+        // o dono cadastra; ou a própria pessoa entra no "Primeiro acesso" se houver convite para o e-mail dela
+        allow create: if dono(loja)
+          || (logado() && request.auth.uid == uid
+              && exists(caminho(loja, 'convites', request.auth.token.email))
+              && request.resource.data.papel == get(caminho(loja, 'convites', request.auth.token.email)).data.papel);
+        allow update, delete: if dono(loja);
+      }
+
+      match /convites/{email} {
+        allow read: if dono(loja) || (logado() && request.auth.token.email == email);
+        allow write: if dono(loja);
+      }
+    }
+  }
+}
